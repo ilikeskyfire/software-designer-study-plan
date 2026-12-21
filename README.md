@@ -32,7 +32,7 @@ npx serve .
 
 ## 部署
 
-推送到 `main` 分支后，由 `.github/workflows/pages.yml` 自动发布到 GitHub Pages。
+仓库 Settings → Pages → Build and deployment → Source 选择 `Deploy from a branch`，Branch 选 `main` / `(root)` 并保存。推送到 `main` 后 GitHub Pages 自动重新发布。
 
 ## 设计
 
