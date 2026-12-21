@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>软件设计师备考航线 · 2027 下半年</title>
+<meta name="description" content="软件设计师（软考中级）2027 下半年 46 周备考航线：逐周计划、里程碑、贯穿项目与资料库。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23bf3f26'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Georgia,serif' text-anchor='middle' fill='%23f5f0e6'%3ESD%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{
+  font-family:"Instrument Serif";
+  src:url("assets/fonts/InstrumentSerif-Regular.ttf") format("truetype");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  --paper:#f5f0e6;
+  --paper-deep:#ece4d4;
+  --surface:#fbf8f1;
+  --ink:#1b1a17;
+  --ink-2:#565145;
+  --ink-3:#6b6456;
+  --line:rgba(27,26,23,.13);
+  --line-strong:rgba(27,26,23,.3);
+  --grid:rgba(27,26,23,.045);
+  --accent:#b2371f;
+  --accent-dark:#8f2915;
+  --accent-soft:#f4dcd4;
+  --green:#2f5d50;
+  --green-soft:#dbe6e0;
+  --gold:#7d5f24;
+  --serif:"Instrument Serif","Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Code","JetBrains Mono",Consolas,"Courier New",monospace;
+  --wrap:min(1180px,calc(100% - 48px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+button{font:inherit}
+::selection{background:var(--accent);color:#fff8f2}
+.skip{
+  position:absolute;left:-999px;top:8px;z-index:100;
+  background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;font-size:13px;text-decoration:none;
+}
+.skip:focus{left:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:var(--wrap);margin-inline:auto}
+section[id]{scroll-margin-top:84px}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(245,240,230,.9);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{height:64px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.seal{
+  width:30px;height:30px;flex:none;display:grid;place-items:center;
+  background:var(--accent);color:#fff8f2;border-radius:6px;
+  font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:.04em;
+}
+.brand-name{font-size:14px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.brand-sub{font-family:var(--mono);font-size:11px;color:var(--ink-2);letter-spacing:.08em;white-space:nowrap}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{
+  position:relative;font-size:13px;color:var(--ink-2);text-decoration:none;padding:4px 0;white-space:nowrap;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.active{color:var(--ink);font-weight:600}
+.nav-links a.active::after{
+  content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);border-radius:2px;
+}
+.nav-right{display:flex;align-items:center;gap:16px}
+.progress-pill{display:flex;align-items:center;gap:9px}
+.pbar{width:76px;height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+.pcount{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.nav-gh{
+  font-family:var(--mono);font-size:11.5px;text-decoration:none;color:var(--ink);
+  border:1px solid var(--line-strong);border-radius:999px;padding:6px 12px;white-space:nowrap;
+  transition:border-color .2s,background .2s;
+}
+.nav-gh:hover{border-color:var(--ink);background:var(--surface)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:140px;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(245,240,230,0),var(--paper));
+}
+.hero-inner{position:relative;z-index:1;padding:48px 0 8px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px;align-items:center}
+.kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;color:var(--ink-2);text-transform:uppercase;
+}
+.kicker::before{content:"";width:9px;height:9px;background:var(--accent);border-radius:1px;flex:none}
+h1{
+  margin:18px 0 20px;
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(46px,6.4vw,84px);line-height:1.12;letter-spacing:-.015em;
+}
+h1 .num{
+  font-family:"Instrument Serif",var(--serif);font-weight:400;
+  color:var(--accent);font-size:1.16em;line-height:.8;letter-spacing:0;
+  display:inline-block;padding:0 .04em;
+}
+.lede{max-width:34em;margin:0 0 26px;font-size:16.5px;color:var(--ink-2);line-height:1.85}
+.lede strong{color:var(--ink);font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--accent);color:#fff8f2;text-decoration:none;
+  padding:13px 22px;border-radius:10px;font-size:14px;font-weight:600;letter-spacing:.01em;
+  border:1px solid transparent;cursor:pointer;
+  transition:background .2s,transform .2s,box-shadow .2s;
+  box-shadow:0 14px 24px -16px rgba(191,63,38,.75);
+}
+.btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.btn .arrow{transition:transform .2s}
+.btn:hover .arrow{transform:translateX(3px)}
+.link-quiet{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:none;
+  padding:4px 0;border-bottom:1px solid var(--line-strong);transition:border-color .2s,color .2s;
+}
+.link-quiet:hover{border-color:var(--accent);color:var(--accent)}
+.hero-fine{
+  margin:26px 0 0;font-family:var(--mono);font-size:11.5px;color:var(--ink-3);letter-spacing:.02em;
+  display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;
+}
+.hero-fine span{display:inline-flex;align-items:center;gap:14px}
+.hero-fine span + span::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--ink-3)}
+
+.dossier{
+  position:relative;background:var(--surface);border-radius:22px;
+  padding:26px 28px 22px;
+  box-shadow:0 30px 70px -42px rgba(27,26,23,.45);
+}
+.dossier-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.dossier-label{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink-2);padding-top:8px}
+.stamp{
+  flex:none;transform:rotate(3deg);
+  border:1.5px solid var(--accent);color:var(--accent);
+  font-size:11px;font-weight:700;letter-spacing:.14em;
+  padding:4px 9px;border-radius:6px;white-space:nowrap;
+}
+.count{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+.count-num{
+  font-family:"Instrument Serif",var(--serif);font-weight:400;
+  font-size:clamp(92px,9.4vw,132px);line-height:.86;letter-spacing:-.02em;color:var(--ink);
+}
+.count-unit{font-size:14px;font-weight:600;color:var(--ink-2)}
+.ticks{display:grid;grid-template-columns:repeat(46,1fr);gap:3px;align-items:end;height:26px;margin-top:14px}
+.tick{height:9px;border-radius:1.5px;background:rgba(27,26,23,.16);transition:height .3s,background .3s}
+.tick.is-done{height:15px;background:var(--green)}
+.tick.is-now{height:24px;background:var(--accent)}
+.ticks-cap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:8px;letter-spacing:.03em}
+.dossier dl{margin:16px 0 0;border-top:1px solid var(--line)}
+.dossier dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.dossier dl div:last-child{border-bottom:0;padding-bottom:2px}
+.dossier dt{color:var(--ink-3);flex:none}
+.dossier dd{margin:0;color:var(--ink);font-weight:500;text-align:right}
+
+.stats{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  margin-top:36px;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);
+}
+.stat{padding:16px 4px 15px}
+.stat + .stat{border-left:1px solid var(--line);padding-left:26px}
+.stat-num{font-family:"Instrument Serif",var(--serif);font-size:36px;line-height:1.05;letter-spacing:-.01em}
+.stat-num small{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--ink-2);margin-left:5px;letter-spacing:0}
+.stat-label{font-size:12px;color:var(--ink-3);margin-top:4px;letter-spacing:.02em}
+
+/* this week dark block */
+.thisweek-wrap{padding:26px 0 0}
+.thisweek{
+  position:relative;overflow:hidden;
+  background:var(--ink);color:var(--paper);border-radius:22px;
+  padding:30px 34px;
+  display:grid;grid-template-columns:200px minmax(0,1.5fr) auto;gap:34px;align-items:center;
+}
+.thisweek::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(245,240,230,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(245,240,230,.055) 1px,transparent 1px);
+  background-size:36px 36px;
+  mask-image:linear-gradient(to right,rgba(0,0,0,.9),rgba(0,0,0,.15));
+  -webkit-mask-image:linear-gradient(to right,rgba(0,0,0,.9),rgba(0,0,0,.15));
+}
+.thisweek > *{position:relative}
+.tw-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#e99783}
+.tw-title{font-family:var(--serif);font-size:31px;font-weight:700;line-height:1.2;margin:8px 0 6px}
+.tw-date{font-family:var(--mono);font-size:11.5px;color:#a9a190;letter-spacing:.02em}
+.tw-body div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;padding:7px 0}
+.tw-body div + div{border-top:1px solid rgba(245,240,230,.1)}
+.tw-body dt{font-size:11px;color:#a9a190;letter-spacing:.06em;padding-top:2px;white-space:nowrap}
+.tw-body dd{margin:0;font-size:14px;line-height:1.65;color:#f5f0e6}
+.tw-toggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  background:transparent;color:var(--paper);
+  border:1px solid rgba(245,240,230,.38);border-radius:11px;
+  padding:12px 18px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.tw-toggle:hover{background:rgba(245,240,230,.09);border-color:rgba(245,240,230,.65)}
+.tw-toggle.is-done{background:var(--green);border-color:var(--green);color:#f3f7f4}
+.tw-toggle .tm{font-family:var(--mono);font-size:12px}
+.tw-toggle:disabled{opacity:.6;cursor:default}
+
+/* ---------- sections ---------- */
+.section{padding-top:96px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:34px}
+.sec-eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;
+}
+.sec-eyebrow::after{content:"";width:34px;height:1px;background:var(--accent);opacity:.5}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.4vw,44px);line-height:1.2;margin:10px 0 10px;letter-spacing:-.01em}
+.sec-lede{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.8;max-width:46em}
+.sec-note{flex:none;font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.04em;padding-bottom:6px;text-align:right;line-height:1.8}
+
+/* route */
+.route-list{border-top:1px solid var(--line-strong)}
+.phase{
+  display:grid;grid-template-columns:92px minmax(0,1.05fr) minmax(0,1.4fr) 86px;
+  gap:24px;align-items:start;
+  padding:26px 4px;border-bottom:1px solid var(--line);
+  transition:background .2s;position:relative;
+}
+.phase:hover{background:rgba(251,248,241,.65)}
+.phase-no{font-family:"Instrument Serif",var(--serif);font-size:46px;line-height:.9;color:var(--ink-3)}
+.phase-title{font-size:20px;font-weight:700;line-height:1.3;margin:0}
+.phase-en{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink-3);margin-top:6px}
+.phase-dates{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-top:9px}
+.phase-goal{margin:0;font-size:14.5px;color:var(--ink-2);line-height:1.75;padding-top:2px}
+.phase-meta{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-top:8px;letter-spacing:.02em}
+.phase-ms{justify-self:end;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ms-badge{
+  width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);
+  display:grid;place-items:center;font-family:"Instrument Serif",var(--serif);font-size:19px;line-height:1;
+}
+.phase-ms small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink-3)}
+.phase.current{background:var(--surface);box-shadow:inset 3px 0 0 var(--accent);padding-left:18px}
+.phase.current .phase-no{color:var(--accent)}
+.now-pill{
+  display:inline-block;vertical-align:middle;margin-left:10px;
+  background:var(--accent);color:#fff8f2;font-family:var(--sans);
+  font-size:11px;font-weight:600;letter-spacing:.06em;padding:3px 8px;border-radius:999px;
+}
+
+/* weeks */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line-strong);background:transparent;color:var(--ink-2);
+  padding:7px 14px;border-radius:999px;font-size:12.5px;cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.pill:hover{border-color:var(--ink);color:var(--ink)}
+.pill sup{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--ink-2)}
+.pill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.pill[aria-pressed="true"] sup{color:var(--paper-deep)}
+.week-list{border-top:1px solid var(--line-strong)}
+.week-row{
+  display:grid;grid-template-columns:158px minmax(0,1fr);gap:26px;
+  padding:20px 4px;border-bottom:1px solid var(--line);
+  transition:background .2s;
+}
+.week-row[hidden]{display:none}
+.week-row:hover{background:rgba(251,248,241,.7)}
+.week-row.current{background:var(--surface);box-shadow:inset 3px 0 0 var(--accent);padding-left:18px}
+.week-row.done{box-shadow:inset 3px 0 0 var(--green);padding-left:18px}
+.week-meta{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.week-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.week-no{font-family:var(--mono);font-weight:700;font-size:12.5px;letter-spacing:.06em;color:var(--ink)}
+.week-date{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);letter-spacing:.01em}
+.week-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{display:inline-block;font-size:11px;line-height:1.6;padding:1px 8px;border-radius:999px;letter-spacing:.02em;white-space:nowrap}
+.week-phase{font-size:11.5px;color:var(--ink-2);letter-spacing:.02em;white-space:nowrap}
+.now-tag{background:var(--accent);color:#fff8f2;font-weight:600}
+.ms-tag{border:1px solid rgba(154,118,56,.5);color:var(--gold);font-family:var(--mono);padding:0 7px}
+.check{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);cursor:pointer;user-select:none;margin-top:3px;position:relative}
+.check input{position:absolute;opacity:0;width:18px;height:18px;margin:0;cursor:pointer}
+.check .box{
+  width:18px;height:18px;flex:none;border:1.5px solid var(--line-strong);border-radius:5px;
+  display:grid;place-items:center;background:transparent;transition:background .2s,border-color .2s;
+}
+.check:hover .box{border-color:var(--ink)}
+.check input:checked + .box{background:var(--green);border-color:var(--green)}
+.check input:checked + .box::after{
+  content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;
+  transform:rotate(-45deg) translate(0,-1px);
+}
+.check input:focus-visible + .box{outline:2px solid var(--accent);outline-offset:2px}
+.week-row.done .wline .v{color:var(--ink-2)}
+.week-row.done .week-no{color:var(--green)}
+.week-body{display:flex;flex-direction:column;gap:7px;min-width:0;transition:opacity .2s}
+.wline{display:grid;grid-template-columns:66px minmax(0,1fr);gap:14px;align-items:baseline}
+.wline .k{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.04em;white-space:nowrap}
+.wline .v{margin:0;font-size:14.5px;line-height:1.7;color:var(--ink)}
+
+/* milestones */
+.ms-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line-strong)}
+.ms-card{
+  padding:22px 20px 6px 0;
+  display:flex;flex-direction:column;min-width:0;
+}
+.ms-card + .ms-card{border-left:1px solid var(--line);padding-left:20px;padding-right:0}
+.ms-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ms-id{font-family:"Instrument Serif",var(--serif);font-size:38px;line-height:1;color:var(--accent)}
+.ms-when{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.02em}
+.ms-name{font-size:14.5px;font-weight:700;margin:12px 0 10px;line-height:1.4}
+.ms-card ul{list-style:none;margin:0;padding:0}
+.ms-card li{position:relative;padding-left:13px;font-size:12.6px;line-height:1.6;color:var(--ink-2)}
+.ms-card li + li{margin-top:6px}
+.ms-card li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--ink-3)}
+
+/* project */
+.proj-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:52px;align-items:start}
+.proj-copy p{margin:0 0 16px;font-size:14.5px;color:var(--ink-2);line-height:1.85}
+.proj-copy p strong{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line-strong);border-radius:999px;padding:5px 11px;
+  font-family:var(--mono);font-size:11px;color:var(--ink-2);letter-spacing:.01em;
+}
+.proj-facts{margin:0;border-top:1px solid var(--line-strong)}
+.proj-facts div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12.8px}
+.proj-facts dt{color:var(--ink-3)}
+.proj-facts dd{margin:0;color:var(--ink);font-weight:500}
+.iter-list{border-top:1px solid var(--line-strong)}
+.iter-row{
+  display:grid;grid-template-columns:74px 88px minmax(0,1fr);gap:14px;align-items:baseline;
+  padding:11px 2px;border-bottom:1px solid var(--line);font-size:13.5px;
+}
+.iter-head{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.1em;padding-bottom:8px}
+.iter-id{font-family:var(--mono);font-size:11.5px;color:var(--accent);font-weight:700}
+.iter-w{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.iter-d{color:var(--ink);line-height:1.6}
+
+/* materials */
+.mat-summary{
+  display:flex;flex-wrap:wrap;gap:10px 30px;align-items:baseline;
+  margin:0 0 26px;padding:14px 18px;background:var(--surface);border-radius:12px;
+  font-size:13px;color:var(--ink-2);
+}
+.mat-summary b{font-family:"Instrument Serif",var(--serif);font-size:23px;font-weight:400;color:var(--ink);margin-right:3px;vertical-align:-2px}
+.mat-summary code{font-family:var(--mono);font-size:11.5px;color:var(--ink);background:var(--paper-deep);padding:1px 6px;border-radius:4px}
+.mat-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px;border-top:1px solid var(--line-strong)}
+.mat-item{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:15px 2px;border-bottom:1px solid var(--line)}
+.mat-no{font-family:var(--mono);font-size:11.5px;color:var(--accent);padding-top:3px;letter-spacing:.02em}
+.mat-name{font-size:14.5px;font-weight:700;line-height:1.45}
+.mat-meta{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:3px;letter-spacing:.02em}
+.mat-desc{margin:5px 0 0;font-size:12.8px;color:var(--ink-2);line-height:1.65}
+
+/* notes / glossary / adr */
+.notes-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:52px;align-items:start}
+.sub-h{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink-3);margin:0 0 12px;font-weight:400}
+.term-list{margin:0;border-top:1px solid var(--line-strong)}
+.term{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.term dt{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+.term dd{margin:0;font-size:12.7px;color:var(--ink-2);line-height:1.65}
+.adr-list{border-top:1px solid var(--line-strong)}
+.adr-row{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.adr-id{font-family:var(--mono);font-size:11px;color:var(--accent);padding-top:2px}
+.adr-title{font-size:13.5px;font-weight:700;line-height:1.5}
+.adr-note{margin:4px 0 0;font-size:12.6px;color:var(--ink-2);line-height:1.65}
+.file-note{margin:18px 0 0;font-size:12px;color:var(--ink-3);line-height:1.8}
+.file-note code{font-family:var(--mono);font-size:11px;color:var(--ink-2);background:var(--paper-deep);padding:1px 5px;border-radius:4px}
+
+/* entrance */
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .hero-grid > *{animation:riseIn .55s cubic-bezier(.2,.7,.2,1) both}
+  .hero-grid > *:nth-child(2){animation-delay:.08s}
+  .stats{animation:riseIn .55s cubic-bezier(.2,.7,.2,1) .14s both}
+}
+
+/* footer */
+.foot{margin-top:96px;border-top:1px solid var(--line-strong);padding:28px 0 42px}
+.foot-inner{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+.foot-left{display:flex;flex-direction:column;gap:4px}
+.foot-brand{font-size:13px;font-weight:700}
+.foot-note{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.02em}
+.foot-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.foot-right a{font-family:var(--mono);font-size:11px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:1px}
+.foot-right a:hover{color:var(--ink);border-color:var(--ink)}
+.reset{
+  background:none;border:1px solid var(--line-strong);border-radius:999px;
+  padding:6px 13px;font-size:11.5px;color:var(--ink-2);cursor:pointer;transition:border-color .2s,color .2s;
+}
+.reset:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .brand-sub{display:none}
+  .nav-links{gap:18px}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .dossier{max-width:560px}
+  .thisweek{grid-template-columns:1fr;gap:22px;padding:28px}
+  .tw-toggle{justify-self:start}
+  .ms-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ms-card{padding:20px 18px 18px 0}
+  .ms-card + .ms-card{padding-left:18px}
+  .ms-card:nth-child(3n+1){border-left:0;padding-left:0}
+  .ms-card:nth-child(n+4){border-top:1px solid var(--line);margin-top:4px;padding-top:20px}
+  .proj-grid,.notes-grid{grid-template-columns:1fr;gap:38px}
+  .phase{grid-template-columns:64px minmax(0,1fr) 76px;gap:8px 18px}
+  .phase-no{grid-column:1;grid-row:1}
+  .phase > div:nth-child(2){grid-column:2;grid-row:1;min-width:0}
+  .phase > div:nth-child(3){grid-column:2 / 4;grid-row:2;min-width:0}
+  .phase-goal{padding-top:0}
+  .phase-ms{grid-row:1;grid-column:3;justify-self:end;align-self:start}
+}
+@media (max-width:760px){
+  :root{--wrap:calc(100% - 36px)}
+  .nav-inner{height:58px;gap:10px}
+  .nav-links{display:none}
+  .pbar{width:48px}
+  .hero-inner{padding-top:36px}
+  h1{margin:16px 0 16px}
+  .lede{font-size:15.6px;margin-bottom:26px}
+  .hero-fine{gap:4px 16px}
+  .hero-fine span + span::before{display:none}
+  .stats{grid-template-columns:repeat(2,1fr);margin-top:30px}
+  .stat{padding:16px 4px 14px}
+  .stat:nth-child(odd){border-left:0;padding-left:4px}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .stat + .stat{border-left:1px solid var(--line);padding-left:20px}
+  .stat:nth-child(odd){border-left:0;padding-left:4px}
+  .stat-num{font-size:31px}
+  .section{padding-top:70px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:26px}
+  .sec-note{text-align:left;padding-bottom:0}
+  .phase{grid-template-columns:44px minmax(0,1fr);gap:8px 14px;padding:22px 2px}
+  .phase-no{grid-column:1;grid-row:1 / 3;align-self:start;font-size:36px}
+  .phase > div:nth-child(2){grid-column:2;grid-row:1;min-width:0}
+  .phase > div:nth-child(3){grid-column:2;grid-row:2;min-width:0}
+  .phase-title{font-size:18px;padding-right:48px}
+  .phase-ms{grid-column:2;grid-row:1;justify-self:end;align-self:start;flex-direction:row;align-items:center;margin-top:0}
+  .phase-ms small{display:none}
+  .ms-badge{width:36px;height:36px;font-size:15px}
+  .phase.current{padding-left:14px}
+  .week-row{grid-template-columns:1fr;gap:12px;padding:18px 2px}
+  .week-row.current{padding-left:14px}
+  .week-meta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px}
+  .week-top{gap:8px}
+  .week-tags{order:2}
+  .check{margin-top:0;margin-left:auto;order:3}
+  .week-body{gap:6px}
+  .wline{grid-template-columns:60px minmax(0,1fr);gap:10px}
+  .wline .v{font-size:14px;line-height:1.65}
+  .ms-grid{grid-template-columns:1fr}
+  .ms-card,
+  .ms-card + .ms-card,
+  .ms-card:nth-child(3n+1){border-left:0;padding:16px 2px 18px}
+  .ms-card + .ms-card{border-top:1px solid var(--line)}
+  .ms-card:nth-child(n+4){margin-top:0;padding-top:16px}
+  .iter-row{grid-template-columns:58px 74px minmax(0,1fr);gap:10px;font-size:13px}
+  .iter-d{font-size:13px}
+  .mat-list{grid-template-columns:1fr}
+  .mat-summary{padding:12px 14px;gap:6px 18px;font-size:12.5px}
+  .term{grid-template-columns:1fr;gap:2px}
+  .foot{margin-top:70px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#weeks">跳到周计划</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="seal" aria-hidden="true">SD</span>
+      <span class="brand-name">软件设计师 · 备考航线</span>
+      <span class="brand-sub">2027 H2 / 46 WEEKS</span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#route">航线</a>
+      <a href="#weeks">周计划</a>
+      <a href="#milestones">里程碑</a>
+      <a href="#project">项目</a>
+      <a href="#materials">资料</a>
+      <a href="#notes">术语</a>
+    </nav>
+    <div class="nav-right">
+      <div class="progress-pill" title="已完成打卡的周数">
+        <div class="pbar" aria-hidden="true"><i id="navBar"></i></div>
+        <span class="pcount" id="navCount">0 / 46</span>
+      </div>
+      <a class="nav-gh" href="https://github.com/ilikeskyfire/software-designer-study-plan" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">软考中级 · 2027 下半年批次 · 预计 11.06 开考</p>
+          <h1 id="hero-title">把 <span class="num">46</span> 周，<br>排成一条航线。</h1>
+          <p class="lede">从 2026 年 12 月到 2027 年 11 月，每周 10–15 小时。<strong>真题驱动、薄弱先行、一个 Java 项目贯穿到底。</strong>这不是愿望清单，是一张可以逐周打卡的航线图。</p>
+          <div class="hero-actions">
+            <a class="btn" href="#thisweek">看本周任务 <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="link-quiet" href="#weeks">浏览 46 周计划</a>
+          </div>
+          <p class="hero-fine">
+            <span>2026.12.21 启程</span>
+            <span>2027.11.06 考试</span>
+            <span>综合知识 + 案例分析</span>
+          </p>
+        </div>
+
+        <aside class="dossier" aria-label="考试倒计时与概况">
+          <div class="dossier-top">
+            <span class="dossier-label">距 2027-11-06 预计开考</span>
+            <span class="stamp">2027 下半年</span>
+          </div>
+          <div class="count">
+            <span class="count-num" id="countDays">—</span>
+            <span class="count-unit" id="countUnit">天</span>
+          </div>
+          <div class="ticks" id="ticks" aria-hidden="true"></div>
+          <div class="ticks-cap">
+            <span id="tickNow">W01 · 本周</span>
+            <span id="tickDone">已打卡 0 / 46</span>
+          </div>
+          <dl>
+            <div><dt>综合知识</dt><dd>75 题 · 75 分 · 45 及格</dd></div>
+            <div><dt>案例分析</dt><dd>5 大题 · 75 分 · 45 及格</dd></div>
+            <div><dt>机考形式</dt><dd>两科连考 240 分钟</dd></div>
+            <div><dt>每周投入</dt><dd>10–15 小时</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="stats reveal" aria-label="计划关键数字">
+        <div class="stat"><div class="stat-num">46<small>周</small></div><div class="stat-label">从启动到考试，含春节缓冲</div></div>
+        <div class="stat"><div class="stat-num">10–15<small>h / 周</small></div><div class="stat-label">保底 7 小时，留出弹性</div></div>
+        <div class="stat"><div class="stat-num">75+75<small>分</small></div><div class="stat-label">两科各 45 分及格，同次通过</div></div>
+        <div class="stat"><div class="stat-num">7<small>套真题</small></div><div class="stat-label">2020下–2024上，另刷最新回忆版</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="thisweek-wrap wrap" id="thisweek" aria-labelledby="tw-title">
+    <div class="thisweek reveal">
+      <div>
+        <div class="tw-kicker" id="twKicker">THIS WEEK · W01</div>
+        <h3 class="tw-title" id="tw-title">本周任务</h3>
+        <div class="tw-date" id="twDate">12.21 – 12.27 · 启动摸底</div>
+      </div>
+      <dl class="tw-body" id="twBody">
+        <div><dt>上午主线</dt><dd id="twAm">—</dd></div>
+        <div><dt>下午·其他</dt><dd id="twPm">—</dd></div>
+        <div><dt>项目</dt><dd id="twPj">—</dd></div>
+      </dl>
+      <button class="tw-toggle" id="twToggle" type="button" aria-pressed="false">
+        <span class="tm" aria-hidden="true">✓</span><span id="twToggleText">完成本周</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="section route" id="route">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-eyebrow">01 / Route</div>
+          <h2>六个阶段，一条航线</h2>
+          <p class="sec-lede">前松后紧，留出春节与国庆的缓冲。每个阶段只盯一个主要目标，阶段末用里程碑验收。</p>
+        </div>
+        <div class="sec-note">预计考试 2027-11-06/07<br>以官方年度安排为准</div>
+      </div>
+
+      <div class="route-list reveal" id="routeList">
+        <article class="phase" data-key="start">
+          <div class="phase-no">01</div>
+          <div>
+            <h3 class="phase-title">启动摸底</h3>
+            <span class="phase-en">IGNITION</span>
+            <div class="phase-dates">2026.12.21 – 2027.01.31</div>
+          </div>
+          <div>
+            <p class="phase-goal">摸底一次 2023 上综合知识；建立错题本与节奏；补计算机组成、操作系统、计算机网络各一轮；完成项目立项。</p>
+            <div class="phase-meta">W1 – W6 · 6 周 · 8–10h / 周</div>
+          </div>
+          <div class="phase-ms"><span class="ms-badge">M1</span><small>里程碑</small></div>
+        </article>
+
+        <article class="phase">
+          <div class="phase-no">02</div>
+          <div>
+            <h3 class="phase-title">春节缓冲</h3>
+            <span class="phase-en">INTERLUDE</span>
+            <div class="phase-dates">2027.02.01 – 02.07</div>
+          </div>
+          <div>
+            <p class="phase-goal">只翻错题本与专业英语词汇，不学新章，项目暂停。允许减量 50%，休息也是计划的一部分。</p>
+            <div class="phase-meta">W7 · 1 周 · 2–4h / 周</div>
+          </div>
+          <div class="phase-ms"></div>
+        </article>
+
+        <article class="phase" data-key="topics">
+          <div class="phase-no">03</div>
+          <div>
+            <h3 class="phase-title">专题突破</h3>
+            <span class="phase-en">CLIMB</span>
+            <div class="phase-dates">2027.02.08 – 06.13</div>
+          </div>
+          <div>
+            <p class="phase-goal">12 个知识模块一轮 + 下午 5 大题型专项；薄弱模块多给一周；项目迭代 1–9 把题型落到工程里。</p>
+            <div class="phase-meta">W8 – W25 · 18 周 · 10–15h / 周</div>
+          </div>
+          <div class="phase-ms"><span class="ms-badge">M2</span><small>里程碑</small></div>
+        </article>
+
+        <article class="phase" data-key="boost">
+          <div class="phase-no">04</div>
+          <div>
+            <h3 class="phase-title">强化提升</h3>
+            <span class="phase-en">BOOST</span>
+            <div class="phase-dates">2027.06.14 – 08.22</div>
+          </div>
+          <div>
+            <p class="phase-goal">2020下–2023上 六套真题限时；薄弱模块二轮回补；8 月完成报名；项目 V1.0 冻结。</p>
+            <div class="phase-meta">W26 – W35 · 10 周 · 10–15h / 周</div>
+          </div>
+          <div class="phase-ms"><span class="ms-badge">M3</span><small>里程碑</small></div>
+        </article>
+
+        <article class="phase" data-key="sprint">
+          <div class="phase-no">05</div>
+          <div>
+            <h3 class="phase-title">真题冲刺</h3>
+            <span class="phase-en">SPRINT</span>
+            <div class="phase-dates">2027.08.23 – 10.17</div>
+          </div>
+          <div>
+            <p class="phase-goal">2024 上 + 刷题平台 2024下–2026下 回忆版全真限时；全真模拟卷；2020–2026 错题总清算。</p>
+            <div class="phase-meta">W36 – W43 · 8 周 · 10–15h / 周</div>
+          </div>
+          <div class="phase-ms"><span class="ms-badge">M4</span><small>里程碑</small></div>
+        </article>
+
+        <article class="phase" data-key="final">
+          <div class="phase-no">06</div>
+          <div>
+            <h3 class="phase-title">考前收口</h3>
+            <span class="phase-en">LANDING</span>
+            <div class="phase-dates">2027.10.18 – 11.07</div>
+          </div>
+          <div>
+            <p class="phase-goal">错题二刷与三刷；学霸笔记、三色笔记通览；整理并背「考前几页纸」；官方机考模拟；不刷新题。</p>
+            <div class="phase-meta">W44 – W46 · 3 周 · 8–10h / 周</div>
+          </div>
+          <div class="phase-ms"><span class="ms-badge">M5</span><small>里程碑</small></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section weeks" id="weeks">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-eyebrow">02 / Weekly Plan</div>
+          <h2>46 周，逐周可打卡</h2>
+          <p class="sec-lede">周二晚专题、周四晚下午专项、周六上午套题、周日上午项目与复盘。勾选完成会自动保存在本机浏览器里，下次打开还在。</p>
+        </div>
+        <div class="sec-note">进度保存在本地 localStorage<br>换设备不同步</div>
+      </div>
+
+      <div class="pills reveal" role="group" aria-label="按阶段筛选周计划">
+        <button class="pill" type="button" data-filter="all" aria-pressed="true">全部 <sup>46</sup></button>
+        <button class="pill" type="button" data-filter="start" aria-pressed="false">启动 <sup>7</sup></button>
+        <button class="pill" type="button" data-filter="topics" aria-pressed="false">专题 <sup>18</sup></button>
+        <button class="pill" type="button" data-filter="boost" aria-pressed="false">强化 <sup>10</sup></button>
+        <button class="pill" type="button" data-filter="sprint" aria-pressed="false">冲刺 <sup>8</sup></button>
+        <button class="pill" type="button" data-filter="final" aria-pressed="false">收口 <sup>3</sup></button>
+      </div>
+
+      <div class="week-list" id="weekList"></div>
+    </div>
+  </section>
+
+  <section class="section milestones" id="milestones">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-eyebrow">03 / Milestones</div>
+          <h2>五个里程碑，用标准验收</h2>
+          <p class="sec-lede">不靠感觉判断学得怎么样。每个阶段末对照通过标准，没达到就按降级规则处理。</p>
+        </div>
+      </div>
+
+      <div class="ms-grid reveal">
+        <article class="ms-card">
+          <div class="ms-top"><span class="ms-id">M1</span><span class="ms-when">2027-01-31 · W6</span></div>
+          <div class="ms-name">摸底与节奏建立</div>
+          <ul>
+            <li>完成 2023 上综合知识摸底，得到各模块正确率</li>
+            <li>①组成 / ②OS / ⑨网络 各完成笔记 + 章节题一轮</li>
+            <li>项目完成需求说明 v1、DFD、用例图</li>
+            <li>专业英语词汇累计 100 词</li>
+          </ul>
+        </article>
+        <article class="ms-card">
+          <div class="ms-top"><span class="ms-id">M2</span><span class="ms-when">2027-06-13 · W25</span></div>
+          <div class="ms-name">专题一轮收口</div>
+          <ul>
+            <li>12 个模块一轮完成，章节题平均正确率 ≥ 70%</li>
+            <li>薄弱 ①②⑨ 章节题正确率 ≥ 65%</li>
+            <li>下午 5 题型各练 ≥ 3 题，C 与 Java 能独立手写</li>
+            <li>2023 上综合 ≥ 50、案例 ≥ 45；项目 V0.5 跑通</li>
+          </ul>
+        </article>
+        <article class="ms-card">
+          <div class="ms-top"><span class="ms-id">M3</span><span class="ms-when">2027-08-22 · W35</span></div>
+          <div class="ms-name">套题稳定与报名</div>
+          <ul>
+            <li>2020下–2023上 共 6 套限时完成，错题全部归类</li>
+            <li>综合稳定 ≥ 50、案例 ≥ 45</li>
+            <li>①②⑨ 二轮回补完成，报名缴费成功</li>
+            <li>项目 V1.0 冻结并打 tag</li>
+          </ul>
+        </article>
+        <article class="ms-card">
+          <div class="ms-top"><span class="ms-id">M4</span><span class="ms-when">2027-10-17 · W43</span></div>
+          <div class="ms-name">冲刺安全线</div>
+          <ul>
+            <li>2024 上 + 2024下–2026下 共 7 套限时完成</li>
+            <li>综合 55–60+、案例 50–55+</li>
+            <li>错题总清算完成，机考模拟 ≥ 2 次</li>
+          </ul>
+        </article>
+        <article class="ms-card">
+          <div class="ms-top"><span class="ms-id">M5</span><span class="ms-when">2027-11-06 · 考试</span></div>
+          <div class="ms-name">考前收口</div>
+          <ul>
+            <li>未消化高频错题 &lt; 10 个</li>
+            <li>完成 ≥ 3 次全流程机考模拟</li>
+            <li>准考证、证件、路线确认，正常发挥</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section project" id="project">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-eyebrow">04 / Project</div>
+          <h2>一个贯穿到底的 Java 小项目</h2>
+          <p class="sec-lede">不是为了做产品，而是把下午案例的五种题型落到一个能跑、能画图、能讲清楚的工程里。</p>
+        </div>
+        <div class="sec-note">每周 2–3 小时<br>冲刺阶段让位真题</div>
+      </div>
+
+      <div class="proj-grid">
+        <div class="proj-copy reveal">
+          <p><strong>一个小型 Web 应用</strong>（个人知识库 / 书签 + 待办）。需求说明、DFD、用例图、类图、状态图、时序图、E-R 与 3NF 表结构、SQL、设计模式、单元测试全部齐活。</p>
+          <p>后端由你实现，前端页面与评审由我协助。初始化用官方 Spring Initializr 生成骨架，不手写一堆配置。若某周综合真题低于 45 分，下一周项目暂停。</p>
+          <div class="chips" aria-label="技术栈">
+            <span class="chip">Java 21 / 17</span>
+            <span class="chip">Spring Boot 3.x</span>
+            <span class="chip">Maven</span>
+            <span class="chip">H2 / SQLite</span>
+            <span class="chip">JUnit 5</span>
+            <span class="chip">Spring Initializr</span>
+            <span class="chip">Git</span>
+          </div>
+          <dl class="proj-facts">
+            <div><dt>仓库位置</dt><dd>项目/（独立 git 仓库）</dd></div>
+            <div><dt>建议命名</dt><dd>softdes-hub</dd></div>
+            <div><dt>节奏</dt><dd>每 1–2 周一个迭代，交付代码 + 图 + 一页说明</dd></div>
+            <div><dt>冻结时间</dt><dd>W34 项目 V1.0 冻结，之后只维护</dd></div>
+          </dl>
+        </div>
+
+        <div class="iter-list reveal" aria-label="项目迭代表">
+          <div class="iter-row iter-head"><span>迭代</span><span>周次</span><span>交付物 · 对应题型</span></div>
+          <div class="iter-row"><span class="iter-id">立项</span><span class="iter-w">W3–W6</span><span class="iter-d">需求说明 v1、0/1 层 DFD、用例图、项目骨架 · 对应 DFD 与软件工程</span></div>
+          <div class="iter-row"><span class="iter-id">01</span><span class="iter-w">W8–W9</span><span class="iter-d">领域模型、E-R 图、3NF 表结构 · 对应数据库设计</span></div>
+          <div class="iter-row"><span class="iter-id">02</span><span class="iter-w">W10–W11</span><span class="iter-d">资源 CRUD REST API + JUnit 测试 · 对应 DFD、软件工程</span></div>
+          <div class="iter-row"><span class="iter-id">03</span><span class="iter-w">W12–W13</span><span class="iter-d">标签 / 搜索（排序、哈希）+ 单元测试 · 对应数据结构与算法</span></div>
+          <div class="iter-row"><span class="iter-id">04</span><span class="iter-w">W14–W15</span><span class="iter-d">导出模块（策略 + 工厂）、审计日志（观察者）· 对应 Java 设计模式</span></div>
+          <div class="iter-row"><span class="iter-id">05</span><span class="iter-w">W16–W17</span><span class="iter-d">类图、状态图、时序图 v1 + 设计说明 · 对应 UML 建模</span></div>
+          <div class="iter-row"><span class="iter-id">06</span><span class="iter-w">W18–W19</span><span class="iter-d">单元 / 集成测试 + 测试报告 · 对应软件工程</span></div>
+          <div class="iter-row"><span class="iter-id">07</span><span class="iter-w">W20–W21</span><span class="iter-d">认证 / 权限 + 接口文档 · 对应信息安全、计算机网络</span></div>
+          <div class="iter-row"><span class="iter-id">08</span><span class="iter-w">W22–W23</span><span class="iter-d">简单前端页（AI 协助前端，你写后端）</span></div>
+          <div class="iter-row"><span class="iter-id">09</span><span class="iter-w">W24–W25</span><span class="iter-d">V0.5 验收：README + 文档汇编 · 下午题型复述素材</span></div>
+          <div class="iter-row"><span class="iter-id">10</span><span class="iter-w">W26–W35</span><span class="iter-d">V1.0：补漏、代码自评、冻结打 tag</span></div>
+          <div class="iter-row"><span class="iter-id">维护</span><span class="iter-w">W36 起</span><span class="iter-d">只维护不新增（≤ 1h / 周，冲刺期可 0）</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section materials" id="materials">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-eyebrow">05 / Library</div>
+          <h2>本地资料库，按用途取用</h2>
+          <p class="sec-lede">不整本通读教程：学霸笔记与章节题是主线，官方教程当字典，真题用来暴露缺口。</p>
+        </div>
+        <div class="sec-note">资料不随网站托管<br>保存在本地工作区</div>
+      </div>
+
+      <div class="mat-summary reveal">
+        <span><b>74</b> 个文件</span>
+        <span><b>471.6</b> MB</span>
+        <span><b>41</b> 个 PDF 全部校验有效</span>
+        <span>路径 <code>e:/study/软件设计师/资料/</code></span>
+      </div>
+
+      <div class="mat-list reveal">
+        <div class="mat-item"><span class="mat-no">01</span><div><div class="mat-name">官方教材 + 教辅</div><div class="mat-meta">341.4 MB · 10 文件</div><p class="mat-desc">官方考试大纲、官方教程第 5 版（当字典）、32 小时通关、一本通、全程指导、课后习题、专业英语词汇。</p></div></div>
+        <div class="mat-item"><span class="mat-no">02</span><div><div class="mat-name">真题及解析（2020–2024）</div><div class="mat-meta">41.6 MB · 15 文件</div><p class="mat-desc">2020下–2024上 共 7 套真题与答案解析，含 2024 上空白卷与答案。</p></div></div>
+        <div class="mat-item"><span class="mat-no">03</span><div><div class="mat-name">视频（26 年 5 月更新中）</div><div class="mat-meta">README · 外部获取说明</div><p class="mat-desc">视频获取方式说明；只在卡壳章节看免费公开课，不整门跟课。</p></div></div>
+        <div class="mat-item"><span class="mat-no">04</span><div><div class="mat-name">章节练习题</div><div class="mat-meta">34.9 MB · 3 文件</div><p class="mat-desc">章节刷题题库有答案版 / 无答案版，日常练习主线；二刷用无答案版。</p></div></div>
+        <div class="mat-item"><span class="mat-no">05</span><div><div class="mat-name">软件设计师 学霸笔记</div><div class="mat-meta">25.8 MB · 4 文件</div><p class="mat-desc">学霸笔记 01–03、一本通三色笔记 130 页，知识点速查与回补。</p></div></div>
+        <div class="mat-item"><span class="mat-no">06</span><div><div class="mat-name">源代码</div><div class="mat-meta">20 文件</div><p class="mat-desc">24 种设计模式示例源码，配合下午 Java 题与贯穿项目。</p></div></div>
+        <div class="mat-item"><span class="mat-no">07</span><div><div class="mat-name">机考讲解及模拟</div><div class="mat-meta">14.0 MB · 5 文件</div><p class="mat-desc">官方机考绘图指南、机考模拟练习、在线模拟系统说明。</p></div></div>
+        <div class="mat-item"><span class="mat-no">08</span><div><div class="mat-name">考试报名流程</div><div class="mat-meta">7.9 MB · 4 文件</div><p class="mat-desc">报考流程指南、考试科目及时间介绍。</p></div></div>
+        <div class="mat-item"><span class="mat-no">09</span><div><div class="mat-name">学前必看</div><div class="mat-meta">1.5 MB · 2 文件</div><p class="mat-desc">2026 年软考安排、报考流程指南，了解年度节奏。</p></div></div>
+        <div class="mat-item"><span class="mat-no">10</span><div><div class="mat-name">2026 年软考实名认证</div><div class="mat-meta">4.5 MB · 2 文件</div><p class="mat-desc">实名认证操作流程、报名方式调整及常见问题说明。</p></div></div>
+        <div class="mat-item"><span class="mat-no">11</span><div><div class="mat-name">刷题软件</div><div class="mat-meta">README · 免费推荐</div><p class="mat-desc">ruankaodaren.com / 软考达人小程序，冲刺阶段刷 2024下之后的回忆版真题。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section notes" id="notes">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-eyebrow">06 / Language &amp; Decisions</div>
+          <h2>术语与决策记录</h2>
+          <p class="sec-lede">统一说法，也记下为什么这样安排。计划调整时先改学习计划，再更新决策记录。</p>
+        </div>
+      </div>
+
+      <div class="notes-grid">
+        <div class="reveal">
+          <h3 class="sub-h">GLOSSARY · 术语表</h3>
+          <dl class="term-list">
+            <div class="term"><dt>2027 下半年批次</dt><dd>目标考试批次，预计 2027-11-06/07 开考。</dd></div>
+            <div class="term"><dt>综合知识</dt><dd>上午科目，75 道单项选择题，满分 75 分，45 分及格。</dd></div>
+            <div class="term"><dt>案例分析</dt><dd>下午科目，5 道大题，满分 75 分，45 分及格。</dd></div>
+            <div class="term"><dt>真题</dt><dd>资料中 2020 下半年至 2024 上半年的历年考试 PDF，含空白卷、答案与解析。</dd></div>
+            <div class="term"><dt>章节题</dt><dd>《章节刷题题库》中按知识点章节组织的练习题。</dd></div>
+            <div class="term"><dt>摸底</dt><dd>未复习状态下用一套真题限时作答，产出各模块正确率的基线。</dd></div>
+            <div class="term"><dt>套题</dt><dd>按考试时长完整做完一套真题的综合知识与案例分析两科。</dd></div>
+            <div class="term"><dt>薄弱模块</dt><dd>当前明确较弱的四个方向：计算机组成、操作系统、计算机网络、专业英语。</dd></div>
+            <div class="term"><dt>错题本</dt><dd>按五类错因分栏记录的错题集合：概念不清、记忆混淆、审题偏差、计算失误、盲猜。</dd></div>
+            <div class="term"><dt>贯穿项目</dt><dd>备考全程推进的 Java Web 小应用，位于 项目/，用于把下午案例题型落到工程。</dd></div>
+          </dl>
+        </div>
+
+        <div class="reveal">
+          <h3 class="sub-h">ADR · 已确认的关键决定</h3>
+          <div class="adr-list">
+            <div class="adr-row"><span class="adr-id">0001</span><div><div class="adr-title">目标批次定为 2027 年下半年</div><p class="adr-note">放弃 2027 上半年：22 周会让理论补课与真题训练互相挤压。下半年有 46 周，容错更高。</p></div></div>
+            <div class="adr-row"><span class="adr-id">0002</span><div><div class="adr-title">采用真题驱动而非教材先行</div><p class="adr-note">用章节题和真题暴露缺口，再回补学霸笔记与官方教程；不整本通读教程、不整门跟课。</p></div></div>
+            <div class="adr-row"><span class="adr-id">0003</span><div><div class="adr-title">贯穿一个 Java Web 小项目</div><p class="adr-note">每周 2–3 小时，后端学员实现、前端与评审 AI 协助；阶段三末冻结 V1.0，冲刺阶段让位真题。</p></div></div>
+          </div>
+          <p class="file-note">配套文件：<code>学习计划.md</code> · <code>GLOSSARY.md</code> · <code>docs/adr/</code> · <code>资料/</code></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-left">
+      <div class="foot-brand">软件设计师 · 备考航线</div>
+      <div class="foot-note">基于 Oil UI 设计 · GitHub Pages 托管 · 考试日期以官方通知为准</div>
+    </div>
+    <div class="foot-right">
+      <a href="https://github.com/ilikeskyfire/software-designer-study-plan" target="_blank" rel="noopener">Source on GitHub ↗</a>
+      <button class="reset" id="resetBtn" type="button">重置打卡进度</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------------- data ---------------- */
+  var WEEKS = [
+    {w:1, d:'12.21 – 12.27', ph:'start', am:'摸底：用 2023 年上半年综合知识真题限时 120 分钟做 75 题，按模块统计正确率；浏览大纲与《学前必看》', pm:'建错题本（五类错因分栏）、复制本计划的打卡列', pj:'选题头脑风暴（知识库 / 书签 + 待办）'},
+    {w:2, d:'12.28 – 01.03', ph:'start', am:'① 计算机组成（上）：进制与编码、数据表示、浮点、校验码 · 学霸笔记 + 章节题', pm:'浏览 1 套案例真题与答案，认识 5 大题型，不掐时间', pj:'写需求说明草稿'},
+    {w:3, d:'01.04 – 01.10', ph:'start', am:'① 计算机组成（下）：CPU / 指令、存储与 Cache、总线、可靠性；② 操作系统（上）：进程线程、同步互斥、死锁', pm:'周六整理错题', pj:'用 Spring Initializr 生成骨架 + git init；需求说明 v1 + 0/1 层 DFD + 用例图'},
+    {w:4, d:'01.11 – 01.17', ph:'start', am:'② 操作系统（下）：内存分页分段、文件系统、IO；⑨ 计算机网络（上）：体系结构、OSI/TCP-IP、子网划分', pm:'机考模拟平台熟悉 1 次（07. 机考讲解及模拟）', pj:'领域模型草稿'},
+    {w:5, d:'01.18 – 01.24', ph:'start', am:'⑨ 计算机网络（下）：应用层协议、网络设备、网络安全；③ 数据结构热身：复杂度、线性表', pm:'错题回补', pj:'DFD + 用例图 v0.2'},
+    {w:6, d:'01.25 – 01.31', ph:'start', ms:'M1', am:'阶段复盘：①②⑨ 章节题错题重做；专业英语词汇第 1 轮', pm:'M1 验收：摸底报告 + 3 模块一轮 + 项目需求 / DFD / 用例图', pj:'需求 / DFD / 用例图 v1'},
+    {w:7, d:'02.01 – 02.07', ph:'start', rest:true, am:'春节减量：翻错题本 + 专业英语词汇，不学新章', pm:'休息', pj:'项目暂停'},
+
+    {w:8, d:'02.08 – 02.14', ph:'topics', am:'① 计算机组成：进制 / 数据表示 / 浮点 / 校验码', pm:'题型① DFD：外部实体、加工、数据存储、数据流', pj:'迭代 1：E-R 初稿'},
+    {w:9, d:'02.15 – 02.21', ph:'topics', am:'① 计算机组成：CPU / 指令 / 存储 / Cache / 总线 / 可靠性', pm:'DFD 2 题（2020下、2021上）', pj:'迭代 1 完成：E-R 转 3NF 表结构'},
+    {w:10, d:'02.22 – 02.28', ph:'topics', am:'② 操作系统：进程 / 线程 / 同步互斥 / 死锁', pm:'题型② 数据库设计：E-R 转关系模式、主键外键', pj:'迭代 2：建表 + 资源 CRUD'},
+    {w:11, d:'03.01 – 03.07', ph:'topics', am:'② 操作系统：内存管理 / 文件系统 / IO', pm:'数据库设计 2 题（2021下、2022上）+ SQL 规范', pj:'迭代 2 完成：REST API + JUnit'},
+    {w:12, d:'03.08 – 03.14', ph:'topics', am:'⑧ 数据库系统：关系代数、SQL、范式、事务、索引', pm:'数据库设计 1 题 + DFD 错题重做', pj:'迭代 3：标签 / 搜索（排序、哈希）'},
+    {w:13, d:'03.15 – 03.21', ph:'topics', am:'⑥ 面向对象与 UML：封装继承多态、类图、用例图、状态图、时序图', pm:'题型③ UML 建模（用例图、类图、状态图）', pj:'迭代 3 完成；更新类图'},
+    {w:14, d:'03.22 – 03.28', ph:'topics', am:'⑦ 设计模式：创建型（工厂、抽象工厂、单例、生成器、原型）', pm:'题型⑤ Java 设计模式（创建型代码填空）', pj:'迭代 4：导出模块（策略 + 工厂）'},
+    {w:15, d:'03.29 – 04.04', ph:'topics', am:'③ 数据结构与算法：复杂度、线性表、栈队列、串、递归', pm:'题型④ C 语言算法：线性表 / 字符串 / 递归', pj:'迭代 4 完成：审计日志（观察者）'},
+    {w:16, d:'04.05 – 04.11', ph:'topics', am:'③ 数据结构与算法：树与二叉树、图、查找、哈希', pm:'C 语言算法：树 / 图 / 查找', pj:'迭代 5：类图 / 状态图 / 时序图 v1'},
+    {w:17, d:'04.12 – 04.18', ph:'topics', am:'③ 数据结构与算法：排序、贪心、动态规划、回溯', pm:'C 语言算法：DP / 回溯 + 复杂度分析', pj:'迭代 5 完成：文档沉淀'},
+    {w:18, d:'04.19 – 04.25', ph:'topics', am:'⑤ 软件工程：开发模型、需求、设计、测试', pm:'软件工程 / 测试类案例题 1 题', pj:'迭代 6：单元 / 集成测试 + 测试报告'},
+    {w:19, d:'04.26 – 05.02', ph:'topics', am:'⑤ 软件工程：维护、配置管理、项目管理、质量', pm:'案例题 1 题 + 错题回补（劳动节弹性）', pj:'迭代 6 完成'},
+    {w:20, d:'05.03 – 05.09', ph:'topics', am:'⑨ 计算机网络：体系结构、OSI/TCP-IP、子网划分', pm:'Java 设计模式：结构型（适配器 / 装饰 / 代理 / 组合 / 桥接 / 享元 / 外观）', pj:'迭代 7：认证 / 权限'},
+    {w:21, d:'05.10 – 05.16', ph:'topics', am:'⑨ 计算机网络：应用层协议、网络设备、网络安全', pm:'Java 设计模式：行为型（观察者 / 策略 / 状态 / 责任链 / 命令 / 模板方法等）', pj:'迭代 7 完成：接口文档'},
+    {w:22, d:'05.17 – 05.23', ph:'topics', am:'④ 程序设计语言与编译：文法、自动机、编译过程', pm:'案例限时 1 套（2020下）+ 复盘', pj:'迭代 8：简单前端（AI 协助前端，你写后端）'},
+    {w:23, d:'05.24 – 05.30', ph:'topics', am:'⑩ 信息安全 + ⑪ 知识产权与标准化 + ⑫ 专业英语题型', pm:'案例限时 1 套（2022下）+ 复盘', pj:'迭代 8 完成'},
+    {w:24, d:'05.31 – 06.06', ph:'topics', am:'⑩ 多媒体 + 新技术（云 / AI / 大数据 / 区块链等）', pm:'案例限时 1 套（2023上）+ 复盘', pj:'迭代 9：V0.5 验收（README + 文档汇编）'},
+    {w:25, d:'06.07 – 06.13', ph:'topics', ms:'M2', am:'M2 阶段测试：2023 上综合知识限时 + 错题回补', pm:'M2：2023 上案例分析限时 + 复盘', pj:'迭代 9 完成；阶段复盘'},
+
+    {w:26, d:'06.14 – 06.20', ph:'boost', am:'2020 下半年 套题（限时）', pm:'错题入本，按模块统计正确率', pj:'迭代 10：V1.0 补漏'},
+    {w:27, d:'06.21 – 06.27', ph:'boost', am:'2021 上半年 套题', pm:'① 计算机组成 二轮回补', pj:'V1.0 缺陷修复'},
+    {w:28, d:'06.28 – 07.04', ph:'boost', am:'2021 下半年 套题', pm:'② 操作系统 二轮回补', pj:'V1.0 缺陷修复'},
+    {w:29, d:'07.05 – 07.11', ph:'boost', am:'2022 上半年 套题', pm:'⑨ 计算机网络 二轮回补', pj:'V1.0 文档更新'},
+    {w:30, d:'07.12 – 07.18', ph:'boost', am:'2022 下半年 套题', pm:'错题重做（2020下–2022上）', pj:'V1.0 待办清理'},
+    {w:31, d:'07.19 – 07.25', ph:'boost', am:'2023 上半年 套题', pm:'⑫ 英语 + ⑪ 知识产权 / 标准化 补漏', pj:'V1.0 代码自评'},
+    {w:32, d:'07.26 – 08.01', ph:'boost', am:'章节题错题章二刷', pm:'2020下–2022下 案例错题重做', pj:'V1.0 收口'},
+    {w:33, d:'08.02 – 08.08', ph:'boost', am:'全真模拟卷（版本 1 试题 1）限时', pm:'关注报名通知（预计 8 月）', pj:'V1.0 冻结准备'},
+    {w:34, d:'08.09 – 08.15', ph:'boost', am:'全真模拟卷（版本 1 试题 2）限时', pm:'报名：实名认证、信息填写、缴费（以官方入口为准）', pj:'项目 V1.0 冻结（打 tag / 归档）'},
+    {w:35, d:'08.16 – 08.22', ph:'boost', ms:'M3', am:'M3 阶段测试：全真模拟卷（版本 1 试题 3）', pm:'阶段复盘；达线：综合 ≥50、案例 ≥45', pj:'项目转入维护（≤1h / 周）'},
+
+    {w:36, d:'08.23 – 08.29', ph:'sprint', am:'2024 上半年 套题（先用空白试卷，再对答案解析）', pm:'对照解析总结采分点与答题格式', pj:'维持 ≤1h / 周'},
+    {w:37, d:'08.30 – 09.05', ph:'sprint', am:'刷题平台：2024 下半年（综合 + 案例回忆版）', pm:'错题回补；周四晚专题 1.5h', pj:'维持'},
+    {w:38, d:'09.06 – 09.12', ph:'sprint', am:'刷题平台：2025 上半年', pm:'错题回补', pj:'维持'},
+    {w:39, d:'09.13 – 09.19', ph:'sprint', am:'刷题平台：2025 下半年', pm:'错题回补', pj:'维持'},
+    {w:40, d:'09.20 – 09.26', ph:'sprint', am:'刷题平台：2026 上半年', pm:'错题回补', pj:'维持'},
+    {w:41, d:'09.27 – 10.03', ph:'sprint', am:'刷题平台：2026 下半年', pm:'错题回补（国庆弹性：出行可减量，顺延 W43）', pj:'暂停'},
+    {w:42, d:'10.04 – 10.10', ph:'sprint', am:'全真模拟卷（版本 2 上午 / 下午各 1 套）', pm:'国庆弹性，保底 7h', pj:'暂停'},
+    {w:43, d:'10.11 – 10.17', ph:'sprint', am:'2020–2026 错题总清算（二刷）', pm:'官方机考模拟系统 1 次（绘图、标记功能）', pj:'暂停'},
+
+    {w:44, d:'10.18 – 10.24', ph:'final', am:'学霸笔记 + 三色笔记通览', pm:'全真模拟卷 1 套按机考流程限时；错题三刷', pj:'—'},
+    {w:45, d:'10.25 – 10.31', ph:'final', am:'背「考前几页纸」：公式、口诀、设计模式对比、案例答题模板', pm:'官方机考模拟 1 次；打印准考证（考前一周）、证件 / 交通确认', pj:'—'},
+    {w:46, d:'11.01 – 11.07', ph:'final', ms:'M5', am:'只翻错题本与答题模板，周三起减量、保证睡眠', pm:'考试：2027-11-06/07（以准考证为准）', pj:'—'}
+  ];
+
+  var PHASE_NAME = {start:'启动摸底', topics:'专题突破', boost:'强化提升', sprint:'真题冲刺', final:'考前收口'};
+  var TOTAL = WEEKS.length;
+  var KEY = 'softdes-progress-v1';
+  var START = new Date(2026, 11, 21, 0, 0, 0);
+  var EXAM = new Date(2027, 10, 6, 8, 30, 0);
+  var DAY = 86400000;
+
+  /* ---------------- state ---------------- */
+  var done = new Set();
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+    if (Array.isArray(saved)) saved.forEach(function(n){ if (n >= 1 && n <= TOTAL) done.add(Number(n)); });
+  } catch (e) {}
+
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(Array.from(done))); } catch (e) {}
+  }
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function now(){ return new Date(); }
+  function examPassed(){ return now() >= EXAM; }
+  function currentWeek(){
+    var diff = Math.floor((now() - START) / DAY);
+    if (diff < 0) return 1;
+    return Math.min(TOTAL, Math.floor(diff / 7) + 1);
+  }
+  var curWeek = currentWeek();
+
+  function phaseLabel(w){
+    return w.rest ? '春节缓冲' : (PHASE_NAME[w.ph] || '');
+  }
+
+  /* ---------------- render weeks ---------------- */
+  var weekList = document.getElementById('weekList');
+  var filter = 'all';
+
+  function weekHTML(w){
+    var isCur = w.w === curWeek;
+    var isDone = done.has(w.w);
+    var cls = 'week-row' + (isCur ? ' current' : '') + (isDone ? ' done' : '');
+    var hidden = (filter === 'all' || w.ph === filter) ? '' : ' hidden';
+    return '<article class="' + cls + '" data-phase="' + w.ph + '" data-week="' + w.w + '"' + hidden + '>' +
+      '<div class="week-meta">' +
+        '<div class="week-top"><span class="week-no">W' + pad(w.w) + '</span><span class="week-date">' + w.d + '</span></div>' +
+        '<div class="week-tags">' +
+          '<span class="week-phase">' + phaseLabel(w) + '</span>' +
+          (isCur ? '<span class="tag now-tag">本周</span>' : '') +
+          (w.ms ? '<span class="tag ms-tag">' + w.ms + '</span>' : '') +
+        '</div>' +
+        '<label class="check"><input type="checkbox" data-week="' + w.w + '" aria-label="第 ' + w.w + ' 周完成打卡"' + (isDone ? ' checked' : '') + '><span class="box" aria-hidden="true"></span><span class="check-text">' + (isDone ? '已完成' : '完成打卡') + '</span></label>' +
+      '</div>' +
+      '<div class="week-body">' +
+        '<div class="wline"><span class="k">上午主线</span><p class="v">' + w.am + '</p></div>' +
+        '<div class="wline"><span class="k">下午·其他</span><p class="v">' + w.pm + '</p></div>' +
+        '<div class="wline"><span class="k">项目</span><p class="v">' + w.pj + '</p></div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderWeeks(){
+    weekList.innerHTML = WEEKS.map(weekHTML).join('');
+  }
+
+  /* ---------------- ticks ---------------- */
+  var ticksEl = document.getElementById('ticks');
+  function renderTicks(){
+    var html = '';
+    for (var i = 1; i <= TOTAL; i++){
+      var cls = 'tick';
+      if (done.has(i)) cls += ' is-done';
+      if (i === curWeek) cls += ' is-now';
+      html += '<span class="' + cls + '"></span>';
+    }
+    ticksEl.innerHTML = html;
+  }
+  function updateTicks(){
+    var spans = ticksEl.children;
+    for (var i = 1; i <= TOTAL; i++){
+      var el = spans[i - 1];
+      if (!el) continue;
+      el.classList.toggle('is-done', done.has(i));
+      el.classList.toggle('is-now', i === curWeek);
+    }
+  }
+
+  /* ---------------- progress ---------------- */
+  function updateProgress(){
+    var n = done.size;
+    var pct = Math.round(n / TOTAL * 100);
+    document.getElementById('navCount').textContent = n + ' / ' + TOTAL;
+    document.getElementById('navBar').style.width = pct + '%';
+    document.getElementById('navCount').style.color = n ? 'var(--green)' : '';
+    document.getElementById('tickDone').textContent = '已打卡 ' + n + ' / ' + TOTAL;
+    updateTicks();
+    syncTwToggle();
+  }
+
+  /* ---------------- this week ---------------- */
+  var twToggle = document.getElementById('twToggle');
+  var twToggleText = document.getElementById('twToggleText');
+
+  function renderThisWeek(){
+    var w = WEEKS[curWeek - 1];
+    document.getElementById('twKicker').textContent = 'THIS WEEK · W' + pad(w.w);
+    document.getElementById('twDate').textContent = w.d + ' · ' + phaseLabel(w);
+    document.getElementById('twAm').textContent = w.am;
+    document.getElementById('twPm').textContent = w.pm;
+    document.getElementById('twPj').textContent = w.pj;
+    document.getElementById('tickNow').textContent = 'W' + pad(curWeek) + ' · 本周';
+    if (examPassed()){
+      twToggle.disabled = true;
+      twToggle.classList.remove('is-done');
+      twToggleText.textContent = '考试已结束';
+      twToggle.setAttribute('aria-pressed', 'false');
+    }
+  }
+
+  function syncTwToggle(){
+    if (examPassed()) return;
+    var on = done.has(curWeek);
+    twToggle.classList.toggle('is-done', on);
+    twToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    twToggleText.textContent = on ? '已完成本周' : '完成本周';
+  }
+
+  twToggle.addEventListener('click', function(){
+    if (examPassed()) return;
+    if (done.has(curWeek)) done.delete(curWeek); else done.add(curWeek);
+    save();
+    var row = weekList.querySelector('[data-week="' + curWeek + '"]');
+    if (row){
+      row.classList.toggle('done', done.has(curWeek));
+      var cb = row.querySelector('input[type="checkbox"]');
+      if (cb) cb.checked = done.has(curWeek);
+    }
+    updateProgress();
+  });
+
+  /* ---------------- countdown ---------------- */
+  function updateCountdown(){
+    var el = document.getElementById('countDays');
+    var unit = document.getElementById('countUnit');
+    var diff = EXAM - now();
+    if (diff <= 0){
+      el.textContent = '0';
+      unit.textContent = '考试已结束，静候成绩';
+      return;
+    }
+    el.textContent = String(Math.ceil(diff / DAY));
+    unit.textContent = '天';
+  }
+
+  /* ---------------- week interactions ---------------- */
+  weekList.addEventListener('change', function(e){
+    var input = e.target;
+    if (!input || input.type !== 'checkbox') return;
+    var w = Number(input.getAttribute('data-week'));
+    if (!w) return;
+    if (input.checked) done.add(w); else done.delete(w);
+    save();
+    var row = input.closest('.week-row');
+    if (row){
+      row.classList.toggle('done', input.checked);
+      var txt = row.querySelector('.check-text');
+      if (txt) txt.textContent = input.checked ? '已完成' : '完成打卡';
+    }
+    updateProgress();
+  });
+
+  document.querySelectorAll('.pill').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filter = btn.getAttribute('data-filter');
+      document.querySelectorAll('.pill').forEach(function(b){
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      weekList.querySelectorAll('.week-row').forEach(function(row){
+        var show = filter === 'all' || row.getAttribute('data-phase') === filter;
+        if (show) row.removeAttribute('hidden'); else row.setAttribute('hidden', '');
+      });
+    });
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    if (done.size === 0) return;
+    if (!window.confirm('确定清空全部 ' + done.size + ' 周的打卡记录吗？')) return;
+    done.clear();
+    save();
+    weekList.querySelectorAll('input[type="checkbox"]').forEach(function(cb){ cb.checked = false; });
+    weekList.querySelectorAll('.week-row').forEach(function(row){
+      row.classList.remove('done');
+      var txt = row.querySelector('.check-text');
+      if (txt) txt.textContent = '完成打卡';
+    });
+    updateProgress();
+  });
+
+  /* ---------------- route current phase ---------------- */
+  function markCurrentPhase(){
+    var w = WEEKS[curWeek - 1];
+    var target = document.querySelector('.phase[data-key="' + w.ph + '"]');
+    if (!target) return;
+    target.classList.add('current');
+    var title = target.querySelector('.phase-title');
+    if (title){
+      var pill = document.createElement('span');
+      pill.className = 'now-pill';
+      pill.textContent = '当前';
+      title.appendChild(pill);
+    }
+  }
+
+  /* ---------------- reveal + scrollspy ---------------- */
+  function initObservers(){
+    if (!('IntersectionObserver' in window)) return;
+    var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+    var map = {};
+    links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        links.forEach(function(a){ a.classList.remove('active'); });
+        var a = map[en.target.id];
+        if (a) a.classList.add('active');
+      });
+    }, {rootMargin: '-40% 0px -55% 0px', threshold: 0});
+    Object.keys(map).forEach(function(id){
+      var sec = document.getElementById(id);
+      if (sec) so.observe(sec);
+    });
+  }
+
+  /* ---------------- init ---------------- */
+  renderWeeks();
+  renderTicks();
+  renderThisWeek();
+  updateProgress();
+  updateCountdown();
+  markCurrentPhase();
+  initObservers();
+  setInterval(updateCountdown, 60000);
+})();
+</script>
+</body>
+</html>
