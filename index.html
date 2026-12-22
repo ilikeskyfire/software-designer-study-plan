@@ -170,7 +170,7 @@ h1 .num{
   font-size:clamp(92px,9.4vw,132px);line-height:.86;letter-spacing:-.02em;color:var(--ink);
 }
 .count-unit{font-size:14px;font-weight:600;color:var(--ink-2)}
-.ticks{display:grid;grid-template-columns:repeat(46,1fr);gap:3px;align-items:end;height:26px;margin-top:14px}
+.ticks{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;align-items:end;height:26px;margin-top:14px}
 .tick{height:9px;border-radius:1.5px;background:rgba(27,26,23,.16);transition:height .3s,background .3s}
 .tick.is-done{height:15px;background:var(--green)}
 .tick.is-now{height:24px;background:var(--accent)}
@@ -191,6 +191,36 @@ h1 .num{
 .stat-num{font-family:"Instrument Serif",var(--serif);font-size:36px;line-height:1.05;letter-spacing:-.01em}
 .stat-num small{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--ink-2);margin-left:5px;letter-spacing:0}
 .stat-label{font-size:12px;color:var(--ink-3);margin-top:4px;letter-spacing:.02em}
+
+/* schedule config */
+.plan-config{
+  position:relative;z-index:1;margin-top:24px;
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px 14px;
+  display:flex;flex-direction:column;gap:9px;
+}
+.pc-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 18px}
+.pc-field{display:flex;flex-direction:column;gap:5px}
+.pc-label{font-family:var(--mono);font-size:11px;color:var(--ink-2);letter-spacing:.02em}
+.pc-field input{
+  font-family:var(--mono);font-size:13px;color:var(--ink);background:var(--paper);
+  border:1px solid var(--line-strong);border-radius:9px;padding:7px 10px;min-width:165px;
+}
+.pc-field input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.pc-result{flex:1;min-width:260px;font-size:13px;line-height:1.65;color:var(--ink)}
+.pc-result b{font-weight:700}
+.pc-flag{
+  display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;
+  font-family:var(--mono);font-size:11px;border:1px solid var(--line-strong);color:var(--ink-2);vertical-align:1px;
+}
+.pc-flag.is-compress{border-color:var(--accent);color:var(--accent)}
+.pc-flag.is-extend{border-color:var(--green);color:var(--green)}
+.pc-reset{
+  background:none;border:1px solid var(--line-strong);border-radius:999px;
+  padding:6px 12px;font-size:11.5px;color:var(--ink-2);cursor:pointer;white-space:nowrap;transition:border-color .2s,color .2s;
+}
+.pc-reset:hover{border-color:var(--ink);color:var(--ink)}
+.pc-hint{margin:0;font-size:12px;line-height:1.65;color:var(--ink-2)}
+.merge-tag{border-color:var(--accent)!important;color:var(--accent)!important}
 
 /* this week dark block */
 .thisweek-wrap{padding:26px 0 0}
@@ -562,6 +592,11 @@ body.modal-open{overflow:hidden}
   .tw-days{gap:4px}
   .tw-day{padding:6px 2px;border-radius:8px}
   .tw-day .dn,.tw-day .dd{font-size:11px}
+  .plan-config{padding:13px 13px 12px}
+  .pc-field{flex:1 1 150px}
+  .pc-field input{min-width:0;width:100%}
+  .pc-result{min-width:0;flex-basis:100%;font-size:12.5px}
+  .pc-reset{padding:5px 10px}
   .tw-panel{padding:14px 14px 12px}
   .tw-task{grid-template-columns:38px minmax(0,1fr);gap:8px}
   .tw-task p{font-size:13.5px}
@@ -609,7 +644,7 @@ body.modal-open{overflow:hidden}
     <a class="brand" href="#top" aria-label="回到顶部">
       <span class="seal" aria-hidden="true">SD</span>
       <span class="brand-name">软件设计师 · 备考航线</span>
-      <span class="brand-sub">2027 H2 / 46 WEEKS</span>
+      <span class="brand-sub" id="brandSub">2027 H2 / 45 WEEKS</span>
     </a>
     <nav class="nav-links" aria-label="页面导航">
       <a href="#route">航线</a>
@@ -622,7 +657,7 @@ body.modal-open{overflow:hidden}
     <div class="nav-right">
       <div class="progress-pill" title="已完成打卡的周数">
         <div class="pbar" aria-hidden="true"><i id="navBar"></i></div>
-        <span class="pcount" id="navCount">0 / 46</span>
+        <span class="pcount" id="navCount">0 / 45</span>
       </div>
       <a class="nav-gh" href="https://github.com/ilikeskyfire/software-designer-study-plan" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
@@ -634,24 +669,24 @@ body.modal-open{overflow:hidden}
     <div class="wrap hero-inner">
       <div class="hero-grid">
         <div>
-          <p class="kicker">软考中级 · 2027 下半年批次 · 预计 11.06 开考</p>
-          <h1 id="hero-title">把 <span class="num">46</span> 周，<br>排成一条航线。</h1>
-          <p class="lede">从 2026 年 12 月到 2027 年 11 月，每周 10–15 小时。<strong>真题驱动、薄弱先行、一个 Java 项目贯穿到底。</strong>这不是愿望清单，是一张可以逐周打卡的航线图。</p>
+          <p class="kicker" id="heroKicker">软考中级 · 2027 下半年批次 · 预计 11.06 开考</p>
+          <h1 id="hero-title">把 <span class="num" id="heroWeeks">45</span> 周，<br>排成一条航线。</h1>
+          <p class="lede" id="heroLede">从 2026 年 12 月到 2027 年 11 月，每周 10–15 小时。<strong>真题驱动、薄弱先行、一个 Java 项目贯穿到底。</strong>这不是愿望清单，是一张可以逐周打卡的航线图。</p>
           <div class="hero-actions">
             <a class="btn" href="#thisweek">看本周任务 <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="link-quiet" href="#weeks">浏览 46 周计划</a>
+            <a class="link-quiet" href="#weeks" id="heroBrowse">浏览 45 周计划</a>
           </div>
           <p class="hero-fine">
-            <span>2026.12.21 启程</span>
-            <span>2027.11.06 考试</span>
+            <span id="fineStart">2026.12.28 启程</span>
+            <span id="fineExam">2027.11.06 考试（预计）</span>
             <span>综合知识 + 案例分析</span>
           </p>
         </div>
 
         <aside class="dossier" aria-label="考试倒计时与概况">
           <div class="dossier-top">
-            <span class="dossier-label">距 2027-11-06 预计开考</span>
-            <span class="stamp">2027 下半年</span>
+            <span class="dossier-label" id="examLabel">距 2027-11-06 预计开考</span>
+            <span class="stamp" id="examStamp">2027 下半年</span>
           </div>
           <div class="count">
             <span class="count-num" id="countDays">—</span>
@@ -672,10 +707,22 @@ body.modal-open{overflow:hidden}
       </div>
 
       <div class="stats reveal" aria-label="计划关键数字">
-        <div class="stat"><div class="stat-num">46<small>周</small></div><div class="stat-label">从启动到考试，含春节缓冲</div></div>
-        <div class="stat"><div class="stat-num">10–15<small>h / 周</small></div><div class="stat-label">保底 7 小时，留出弹性</div></div>
+        <div class="stat"><div class="stat-num" id="statWeeksNum">45<small>周</small></div><div class="stat-label" id="statWeeksLabel">从启动到考试，含春节缓冲</div></div>
+        <div class="stat"><div class="stat-num" id="statHoursNum">10–15<small>h / 周</small></div><div class="stat-label" id="statHoursLabel">保底 7 小时，留出弹性</div></div>
         <div class="stat"><div class="stat-num">75+75<small>分</small></div><div class="stat-label">两科各 45 分及格，同次通过</div></div>
         <div class="stat"><div class="stat-num">7<small>套真题</small></div><div class="stat-label">2020下–2024上，另刷最新回忆版</div></div>
+      </div>
+
+      <div class="plan-config reveal" id="planConfig">
+        <div class="pc-row">
+          <label class="pc-field" for="startInput">
+            <span class="pc-label">起跑日（按所在周的周一计）</span>
+            <input type="date" id="startInput">
+          </label>
+          <div class="pc-result" id="pcResult">—</div>
+          <button class="pc-reset" id="startReset" type="button">恢复默认起跑日</button>
+        </div>
+        <p class="pc-hint" id="pcHint">—</p>
       </div>
     </div>
   </section>
@@ -710,9 +757,9 @@ body.modal-open{overflow:hidden}
         <div>
           <div class="sec-eyebrow">01 / Route</div>
           <h2>六个阶段，一条航线</h2>
-          <p class="sec-lede">前松后紧，留出春节与国庆的缓冲。每个阶段只盯一个主要目标，阶段末用里程碑验收。</p>
+          <p class="sec-lede">前松后紧，阶段之间留出缓冲。每个阶段只盯一个主要目标，阶段末用里程碑验收。</p>
         </div>
-        <div class="sec-note">预计考试 2027-11-06/07<br>以官方年度安排为准</div>
+        <div class="sec-note" id="routeNote">预计考试 2027-11-06<br>以官方年度安排为准</div>
       </div>
 
       <div class="route-list reveal" id="routeList">
@@ -730,12 +777,12 @@ body.modal-open{overflow:hidden}
           <div class="phase-ms"><span class="ms-badge">M1</span><small>里程碑</small></div>
         </article>
 
-        <article class="phase">
+        <article class="phase" data-key="rest">
           <div class="phase-no">02</div>
           <div>
             <h3 class="phase-title">春节缓冲</h3>
             <span class="phase-en">INTERLUDE</span>
-            <div class="phase-dates">2027.02.01 – 02.07</div>
+            <div class="phase-dates">2027.02.08 – 02.14</div>
           </div>
           <div>
             <p class="phase-goal">只翻错题本与专业英语词汇，不学新章，项目暂停。允许减量 50%，休息也是计划的一部分。</p>
@@ -808,16 +855,16 @@ body.modal-open{overflow:hidden}
       <div class="sec-head reveal">
         <div>
           <div class="sec-eyebrow">02 / Weekly Plan</div>
-          <h2>46 周，逐周可打卡</h2>
+          <h2 id="weeksTitle">45 周，逐周可打卡</h2>
           <p class="sec-lede">周二晚专题、周四晚下午专项、周六上午套题、周日上午项目与复盘。点开每周的「每日安排」看 7 天任务与对应资料；勾选完成会自动保存在本机浏览器里。</p>
         </div>
         <div class="sec-note">进度保存在本地 localStorage<br>换设备不同步</div>
       </div>
 
       <div class="pills reveal" role="group" aria-label="按阶段筛选周计划">
-        <button class="pill" type="button" data-filter="all" aria-pressed="true">全部 <sup>46</sup></button>
+        <button class="pill" type="button" data-filter="all" aria-pressed="true">全部 <sup>45</sup></button>
         <button class="pill" type="button" data-filter="start" aria-pressed="false">启动 <sup>7</sup></button>
-        <button class="pill" type="button" data-filter="topics" aria-pressed="false">专题 <sup>18</sup></button>
+        <button class="pill" type="button" data-filter="topics" aria-pressed="false">专题 <sup>17</sup></button>
         <button class="pill" type="button" data-filter="boost" aria-pressed="false">强化 <sup>10</sup></button>
         <button class="pill" type="button" data-filter="sprint" aria-pressed="false">冲刺 <sup>8</sup></button>
         <button class="pill" type="button" data-filter="final" aria-pressed="false">收口 <sup>3</sup></button>
@@ -839,7 +886,7 @@ body.modal-open{overflow:hidden}
 
       <div class="ms-grid reveal">
         <article class="ms-card">
-          <div class="ms-top"><span class="ms-id">M1</span><span class="ms-when">2027-01-31 · W6</span></div>
+          <div class="ms-top"><span class="ms-id">M1</span><span class="ms-when" data-ms="M1">2027-01-31 · W6</span></div>
           <div class="ms-name">摸底与节奏建立</div>
           <ul>
             <li>完成 2023 上综合知识摸底，得到各模块正确率</li>
@@ -849,7 +896,7 @@ body.modal-open{overflow:hidden}
           </ul>
         </article>
         <article class="ms-card">
-          <div class="ms-top"><span class="ms-id">M2</span><span class="ms-when">2027-06-13 · W25</span></div>
+          <div class="ms-top"><span class="ms-id">M2</span><span class="ms-when" data-ms="M2">2027-06-13 · W25</span></div>
           <div class="ms-name">专题一轮收口</div>
           <ul>
             <li>12 个模块一轮完成，章节题平均正确率 ≥ 70%</li>
@@ -859,7 +906,7 @@ body.modal-open{overflow:hidden}
           </ul>
         </article>
         <article class="ms-card">
-          <div class="ms-top"><span class="ms-id">M3</span><span class="ms-when">2027-08-22 · W35</span></div>
+          <div class="ms-top"><span class="ms-id">M3</span><span class="ms-when" data-ms="M3">2027-08-22 · W35</span></div>
           <div class="ms-name">套题稳定与报名</div>
           <ul>
             <li>2020下–2023上 共 6 套限时完成，错题全部归类</li>
@@ -869,7 +916,7 @@ body.modal-open{overflow:hidden}
           </ul>
         </article>
         <article class="ms-card">
-          <div class="ms-top"><span class="ms-id">M4</span><span class="ms-when">2027-10-17 · W43</span></div>
+          <div class="ms-top"><span class="ms-id">M4</span><span class="ms-when" data-ms="M4">2027-10-17 · W43</span></div>
           <div class="ms-name">冲刺安全线</div>
           <ul>
             <li>2024 上 + 2024下–2026下 共 7 套限时完成</li>
@@ -878,7 +925,7 @@ body.modal-open{overflow:hidden}
           </ul>
         </article>
         <article class="ms-card">
-          <div class="ms-top"><span class="ms-id">M5</span><span class="ms-when">2027-11-06 · 考试</span></div>
+          <div class="ms-top"><span class="ms-id">M5</span><span class="ms-when" data-ms="M5">2027-11-06 · 考试</span></div>
           <div class="ms-name">考前收口</div>
           <ul>
             <li>未消化高频错题 &lt; 10 个</li>
@@ -979,7 +1026,7 @@ body.modal-open{overflow:hidden}
         <div class="reveal">
           <h3 class="sub-h">GLOSSARY · 术语表</h3>
           <dl class="term-list">
-            <div class="term"><dt>2027 下半年批次</dt><dd>目标考试批次，预计 2027-11-06/07 开考。</dd></div>
+            <div class="term"><dt id="termTargetDt">2027 下半年批次</dt><dd id="termTargetDd">目标考试批次，预计 2027-11-06/07 开考。</dd></div>
             <div class="term"><dt>综合知识</dt><dd>上午科目，75 道单项选择题，满分 75 分，45 分及格。</dd></div>
             <div class="term"><dt>案例分析</dt><dd>下午科目，5 道大题，满分 75 分，45 分及格。</dd></div>
             <div class="term"><dt>真题</dt><dd>资料中 2020 下半年至 2024 上半年的历年考试 PDF，含空白卷、答案与解析。</dd></div>
@@ -1039,7 +1086,7 @@ body.modal-open{overflow:hidden}
   'use strict';
 
   /* ---------------- data ---------------- */
-  var WEEKS = [
+  var TEMPLATE = [
     {w:1, d:'12.21 – 12.27', ph:'start', am:'摸底：用 2023 年上半年综合知识真题限时 120 分钟做 75 题，按模块统计正确率；浏览大纲与《学前必看》', pm:'建错题本（五类错因分栏）、复制本计划的打卡列', pj:'选题头脑风暴（知识库 / 书签 + 待办）'},
     {w:2, d:'12.28 – 01.03', ph:'start', am:'① 计算机组成（上）：进制与编码、数据表示、浮点、校验码 · 学霸笔记 + 章节题', pm:'浏览 1 套案例真题与答案，认识 5 大题型，不掐时间', pj:'写需求说明草稿'},
     {w:3, d:'01.04 – 01.10', ph:'start', am:'① 计算机组成（下）：CPU / 指令、存储与 Cache、总线、可靠性；② 操作系统（上）：进程线程、同步互斥、死锁', pm:'周六整理错题', pj:'用 Spring Initializr 生成骨架 + git init；需求说明 v1 + 0/1 层 DFD + 用例图'},
@@ -1093,34 +1140,262 @@ body.modal-open{overflow:hidden}
   ];
 
   var PHASE_NAME = {start:'启动摸底', topics:'专题突破', boost:'强化提升', sprint:'真题冲刺', final:'考前收口'};
-  var TOTAL = WEEKS.length;
-  var KEY = 'softdes-progress-v1';
-  var START = new Date(2026, 11, 21, 0, 0, 0);
-  var EXAM = new Date(2027, 10, 6, 8, 30, 0);
   var DAY = 86400000;
+  var MIN_WEEKS = 28;
+  var DEFAULT_START = new Date(2026, 11, 28, 0, 0, 0);
+  var START_KEY = 'softdes-start-v1';
 
-  /* ---------------- state ---------------- */
-  var done = new Set();
-  try {
-    var saved = JSON.parse(localStorage.getItem(KEY) || '[]');
-    if (Array.isArray(saved)) saved.forEach(function(n){ if (n >= 1 && n <= TOTAL) done.add(Number(n)); });
-  } catch (e) {}
-
-  function save(){
-    try { localStorage.setItem(KEY, JSON.stringify(Array.from(done))); } catch (e) {}
-  }
   function pad(n){ return n < 10 ? '0' + n : '' + n; }
   function now(){ return new Date(); }
+  function fmtYMD(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function fmtMD(d){ return pad(d.getMonth() + 1) + '.' + pad(d.getDate()); }
+  function fmtYMDot(d){ return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()); }
+  function addDays(d, n){ return new Date(d.getTime() + n * DAY); }
+  function mondayOf(d){
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var wd = (x.getDay() + 6) % 7;
+    x.setDate(x.getDate() - wd);
+    return x;
+  }
+  function weeksToExam(startMon, examDate){
+    return Math.round((mondayOf(examDate) - startMon) / (7 * DAY)) + 1;
+  }
+  function nthSaturday(year, month, n){
+    var first = new Date(year, month, 1);
+    var offset = (6 - first.getDay() + 7) % 7;
+    return new Date(year, month, 1 + offset + 7 * (n - 1));
+  }
+  function lastSaturday(year, month){
+    var last = new Date(year, month + 1, 0);
+    return new Date(year, month, last.getDate() - ((last.getDay() - 6 + 7) % 7));
+  }
+  function buildExamSessions(){
+    var list = [];
+    for (var y = 2027; y <= 2040; y++){
+      var spring = y === 2027 ? new Date(2027, 4, 22) : lastSaturday(y, 4);
+      var autumn = nthSaturday(y, 10, 1);
+      list.push({key: y + 'H1', year: y, half: '上半年', short: y + ' H1', label: y + ' 上半年', date: spring, time: new Date(spring.getFullYear(), spring.getMonth(), spring.getDate(), 8, 30, 0)});
+      list.push({key: y + 'H2', year: y, half: '下半年', short: y + ' H2', label: y + ' 下半年', date: autumn, time: new Date(autumn.getFullYear(), autumn.getMonth(), autumn.getDate(), 8, 30, 0)});
+    }
+    return list;
+  }
+  var EXAM_SESSIONS = buildExamSessions();
+  var TEMPLATE_MAP = {};
+  TEMPLATE.forEach(function(t){ TEMPLATE_MAP[t.w] = t; });
+
+  function loadStart(){
+    try {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(localStorage.getItem(START_KEY) || '');
+      if (m){
+        var d = new Date(+m[1], +m[2] - 1, +m[3]);
+        if (!isNaN(d.getTime())) return d;
+      }
+    } catch (e) {}
+    return null;
+  }
+  function signupMonth(target){
+    return target.half === '上半年' ? target.year + ' 年 3 月前后' : target.year + ' 年 8 月';
+  }
+  function nearCNY(monday){
+    var cny = new Date(2027, 1, 6);
+    var diff = monday - cny;
+    return diff >= -7 * DAY && diff <= 7 * DAY;
+  }
+  function weekTouchesHoliday(mon, month, day){
+    var h = new Date(mon.getFullYear(), month, day);
+    return h >= addDays(mon, -10) && h <= addDays(mon, 12);
+  }
+  function mergeField(srcWeeks, field){
+    var vals = [];
+    srcWeeks.forEach(function(s){
+      var v = s[field];
+      if (v && vals.indexOf(v) === -1) vals.push(v);
+    });
+    return vals.join('；');
+  }
+  function mergePj(srcWeeks){
+    var vals = [];
+    srcWeeks.forEach(function(s){
+      var v = s.pj;
+      if (v && v !== '—' && vals.indexOf(v) === -1) vals.push(v);
+    });
+    if (!vals.length) return '—';
+    return vals.slice(-2).join('；');
+  }
+  function stripHoliday(text){
+    return text
+      .replace(/（国庆弹性：出行可减量，顺延 W43）/g, '（弹性：可减量）')
+      .replace(/（劳动节弹性）/g, '（弹性：可减量）')
+      .replace(/国庆弹性/g, '弹性周');
+  }
+  function classifyKind(srcs){
+    if (!srcs.length) return 'buffer';
+    if (srcs.length === 1){
+      var k = {1:'week1', 7:'rest', 25:'week25', 33:'m33', 34:'m34', 35:'m35', 36:'week36', 42:'week42', 43:'week43', 46:'week46'}[srcs[0]];
+      if (k) return k;
+    }
+    if (srcs.indexOf(46) !== -1) return 'week46';
+    if (srcs.indexOf(7) !== -1) return 'rest';
+    return 'regular';
+  }
+  function makeCompiledWeek(idx, srcs, ph, start, target){
+    var srcWeeks = srcs.map(function(n){ return TEMPLATE_MAP[n]; }).filter(Boolean);
+    var am = mergeField(srcWeeks, 'am');
+    var pm = mergeField(srcWeeks, 'pm');
+    var pj = mergePj(srcWeeks);
+    var ms = null, rest = false;
+    srcWeeks.forEach(function(s){ if (s.ms) ms = s.ms; if (s.rest) rest = true; });
+    var mon = addDays(start, (idx - 1) * 7);
+    var sun = addDays(mon, 6);
+    var near = nearCNY(mon);
+    if (srcs.indexOf(46) !== -1){
+      pm = '考试：' + fmtYMD(target.date) + '（以准考证为准，分批安排见准考证）';
+    }
+    if (srcs.indexOf(33) !== -1){
+      pm = pm.replace(/关注报名通知（预计 8 月）/, '关注报名通知（预计 ' + signupMonth(target) + '，以官方通知为准）');
+    }
+    if (rest && !near){
+      am = '减量缓冲：翻错题本 + 专业英语词汇，不学新章';
+      pm = '休息 / 补齐落下的任务';
+      pj = '项目暂停';
+    }
+    if (!weekTouchesHoliday(mon, 4, 1)) pm = stripHoliday(pm);
+    if (!weekTouchesHoliday(mon, 9, 1)){
+      am = stripHoliday(am);
+      pm = stripHoliday(pm);
+      pj = stripHoliday(pj);
+    }
+    var kind = classifyKind(srcs);
+    return {
+      w: idx, d: fmtMD(mon) + ' – ' + fmtMD(sun), ph: ph, src: srcs, kind: kind,
+      am: am, pm: pm, pj: pj, ms: ms, rest: rest,
+      restLabel: rest ? (near ? '春节缓冲' : '减量缓冲') : '',
+      merged: srcs.length > 1, buffer: false
+    };
+  }
+  var BUFFER_TYPES = [
+    {am:'错题本二刷 + ①②⑨ 薄弱模块回补', pm:'下午题型专项 2 题（DFD / 数据库设计 / UML 轮换）', pj:'项目维护（≤1h）'},
+    {am:'套题 1 套（2020–2024 任选未二刷套题，限时）', pm:'下午案例限时 1 套 + 错题复盘', pj:'项目维护（≤1h）'},
+    {am:'三色笔记通览 + 公式 / 口诀卡片', pm:'错题本重做 + 案例答题模板整理', pj:'—'}
+  ];
+  function makeBufferWeek(idx, b, start){
+    var t = BUFFER_TYPES[b % BUFFER_TYPES.length];
+    var mon = addDays(start, (idx - 1) * 7);
+    var sun = addDays(mon, 6);
+    return {
+      w: idx, d: fmtMD(mon) + ' – ' + fmtMD(sun), ph: 'sprint', src: [], kind: 'buffer',
+      am: t.am, pm: t.pm, pj: t.pj, ms: null, rest: false, restLabel: '',
+      merged: false, buffer: true, bufType: b
+    };
+  }
+  function partition(arr, slots){
+    var out = [], L = arr.length, base = Math.floor(L / slots), r = L % slots, idx = 0;
+    for (var s = 0; s < slots; s++){
+      var size = base + (s < r ? 1 : 0);
+      out.push(arr.slice(idx, idx + size));
+      idx += size;
+    }
+    return out;
+  }
+  function intRange(a, b){
+    var out = [];
+    for (var i = a; i <= b; i++) out.push(i);
+    return out;
+  }
+  function buildCompiledWeeks(start, target, avail){
+    var list = [];
+    function push(srcs, ph){ list.push(makeCompiledWeek(list.length + 1, srcs, ph, start, target)); }
+    if (avail > 46){
+      for (var i = 1; i <= 43; i++) push([i], TEMPLATE_MAP[i].ph);
+      for (var b = 0; b < avail - 46; b++){
+        list.push(makeBufferWeek(list.length + 1, b, start));
+      }
+      for (var j = 44; j <= 46; j++) push([j], TEMPLATE_MAP[j].ph);
+      return list;
+    }
+    var phases = [
+      {ph:'start', pre:[1], reg:[2,5], post:[6,7], min:5, max:7},
+      {ph:'topics', pre:[], reg:[8,24], post:[25], min:10, max:18},
+      {ph:'boost', pre:[], reg:[26,32], post:[33,34,35], min:6, max:10},
+      {ph:'sprint', pre:[36], reg:[37,41], post:[42,43], min:5, max:8},
+      {ph:'final', pre:[], reg:[44,45], post:[46], min:2, max:3}
+    ];
+    var minSum = 0, capSum = 0;
+    phases.forEach(function(p){ minSum += p.min; capSum += p.max - p.min; });
+    var extra = Math.floor(avail) - minSum;
+    var add = [], rems = [];
+    phases.forEach(function(p, i){
+      var raw = extra * (p.max - p.min) / capSum;
+      var fl = Math.floor(raw);
+      add[i] = fl;
+      rems.push({i: i, rem: raw - fl});
+    });
+    var used = add.reduce(function(a, b){ return a + b; }, 0);
+    rems.sort(function(a, b){ return (b.rem - a.rem) || (b.i - a.i); });
+    var k = 0;
+    while (used < extra){ add[rems[k % rems.length].i]++; used++; k++; }
+    phases.forEach(function(p, i){
+      var T = p.min + add[i];
+      var slots = T - p.pre.length - p.post.length;
+      var groups = partition(intRange(p.reg[0], p.reg[1]), slots);
+      p.pre.forEach(function(n){ push([n], p.ph); });
+      groups.forEach(function(g){ push(g, p.ph); });
+      p.post.forEach(function(n){ push([n], p.ph); });
+    });
+    return list;
+  }
+  function compilePlan(chosen){
+    var start = mondayOf(chosen);
+    var target = null, avail = 0, skipped = [];
+    for (var i = 0; i < EXAM_SESSIONS.length; i++){
+      var s = EXAM_SESSIONS[i];
+      if (s.date < start) continue;
+      var wks = weeksToExam(start, s.date);
+      if (wks >= MIN_WEEKS){ target = s; avail = wks; break; }
+      skipped.push({session: s, weeks: wks});
+    }
+    if (!target){
+      target = EXAM_SESSIONS[EXAM_SESSIONS.length - 1];
+      avail = Math.max(MIN_WEEKS, weeksToExam(start, target.date));
+    }
+    var weeks = buildCompiledWeeks(start, target, avail);
+    var mode = weeks.length > 46 ? 'extend' : (weeks.length < 46 ? 'compress' : 'standard');
+    return {
+      start: start, target: target, weeks: weeks, n: weeks.length, avail: avail,
+      mode: mode, skipped: skipped, extra: Math.max(0, avail - 46),
+      mergedCount: weeks.filter(function(w){ return w.merged; }).length,
+      sig: fmtYMD(start) + '_' + target.key + '_' + weeks.length
+    };
+  }
+
+  /* ---------------- state ---------------- */
+  var PLAN = compilePlan(loadStart() || DEFAULT_START);
+  var WEEKS = PLAN.weeks;
+  var TOTAL = WEEKS.length;
+  var KEY = 'softdes-progress-v1:' + PLAN.sig;
+  var START = PLAN.start;
+  var EXAM = PLAN.target.time;
+
   function examPassed(){ return now() >= EXAM; }
   function currentWeek(){
     var diff = Math.floor((now() - START) / DAY);
     if (diff < 0) return 1;
     return Math.min(TOTAL, Math.floor(diff / 7) + 1);
   }
+  var done = new Set();
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+    if (Array.isArray(saved)) saved.forEach(function(n){ if (n >= 1 && n <= TOTAL) done.add(Number(n)); });
+  } catch (e) {}
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(Array.from(done))); } catch (e) {}
+  }
   var curWeek = currentWeek();
 
   function phaseLabel(w){
-    return w.rest ? '春节缓冲' : (PHASE_NAME[w.ph] || '');
+    if (w.buffer) return '机动缓冲';
+    if (w.rest) return w.restLabel || '减量缓冲';
+    return PHASE_NAME[w.ph] || '';
   }
 
   /* ---------------- render weeks ---------------- */
@@ -1138,6 +1413,7 @@ body.modal-open{overflow:hidden}
         '<div class="week-tags">' +
           '<span class="week-phase">' + phaseLabel(w) + '</span>' +
           (isCur ? '<span class="tag now-tag">本周</span>' : '') +
+          (w.merged ? '<span class="tag merge-tag">合并周</span>' : '') +
           (w.ms ? '<span class="tag ms-tag">' + w.ms + '</span>' : '') +
         '</div>' +
         '<label class="check"><input type="checkbox" data-week="' + w.w + '" aria-label="第 ' + w.w + ' 周完成打卡"' + (isDone ? ' checked' : '') + '><span class="box" aria-hidden="true"></span><span class="check-text">' + (isDone ? '已完成' : '完成打卡') + '</span></label>' +
@@ -1197,7 +1473,7 @@ body.modal-open{overflow:hidden}
   var twPanelDate = document.getElementById('twPanelDate');
   var twPanelSum = document.getElementById('twPanelSum');
   var twTasksEl = document.getElementById('twTasks');
-  var twSelected = todayIdx();
+  var twSelected = now() < START ? 0 : todayIdx();
 
   function renderThisWeek(){
     var w = WEEKS[curWeek - 1];
@@ -1206,7 +1482,7 @@ body.modal-open{overflow:hidden}
     document.getElementById('tickNow').textContent = 'W' + pad(curWeek) + ' · 本周';
     if (twDaysEl){
       twDaysEl.innerHTML = DAYNAMES.map(function(name, idx){
-        var isToday = (w.w === curWeek) && (idx === todayIdx()) && !examPassed();
+        var isToday = isTodayInWeek(w, idx);
         return '<button class="tw-day' + (isToday ? ' is-today' : '') + '" type="button" role="tab" data-day="' + idx + '" aria-selected="' + (idx === twSelected ? 'true' : 'false') + '"><span class="dn">' + name + '</span><span class="dd">' + dayDate(w, idx) + '</span></button>';
       }).join('');
       renderTwPanel();
@@ -1224,7 +1500,7 @@ body.modal-open{overflow:hidden}
     var w = WEEKS[curWeek - 1];
     var days = buildWeekDays(w);
     var day = days[twSelected] || days[0];
-    var isToday = (w.w === curWeek) && (twSelected === todayIdx()) && !examPassed();
+    var isToday = isTodayInWeek(w, twSelected);
     twPanelDate.textContent = day.date + ' · ' + day.label + (isToday ? ' · 今天' : '');
     var sh = sumHours(day.tasks);
     twPanelSum.textContent = (sh ? '约 ' + sh + ' · ' : '') + day.tasks.length + ' 项任务';
@@ -1506,6 +1782,11 @@ body.modal-open{overflow:hidden}
   var CIRCLED = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫'];
 
   function todayIdx(){ return (now().getDay() + 6) % 7; }
+  function isTodayInWeek(w, idx){
+    var d = now();
+    var today = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    return today.getTime() === addDays(START, (w.w - 1) * 7 + idx).getTime();
+  }
   function dayDate(w, idx){
     var d = new Date(START.getTime() + ((w.w - 1) * 7 + idx) * DAY);
     return pad(d.getMonth() + 1) + '.' + pad(d.getDate());
@@ -1565,9 +1846,15 @@ body.modal-open{overflow:hidden}
     var out = [];
     text = text || '';
     if (code === '①'){
-      var basic = /进制|编码|数据表示|浮点|校验|码制/.test(text) && !/CPU|指令|存储|Cache|总线|中断|流水线|可靠性|寻址/.test(text);
-      addRef(out, refObj('notes3', basic ? '三色笔记 P1 数据表示' : '三色笔记 P7 体系结构', basic ? 1 : 7));
-      addRef(out, refObj('notes1', basic ? '学霸笔记① P2 数据表示' : '学霸笔记① P4 存储与体系结构', basic ? 2 : 4));
+      var hasBasic = /进制|编码|数据表示|浮点|校验|码制/.test(text);
+      var hasHard = /CPU|指令|存储|Cache|总线|中断|流水线|可靠性|寻址/.test(text);
+      if (hasBasic && hasHard){
+        addRef(out, refObj('notes3', '三色笔记 P1 计算机组成', 1));
+        addRef(out, refObj('notes1', '学霸笔记① P1 计算机系统', 1));
+      } else {
+        addRef(out, refObj('notes3', hasBasic ? '三色笔记 P1 数据表示' : '三色笔记 P7 体系结构', hasBasic ? 1 : 7));
+        addRef(out, refObj('notes1', hasBasic ? '学霸笔记① P2 数据表示' : '学霸笔记① P4 存储与体系结构', hasBasic ? 2 : 4));
+      }
     } else if (code === '②'){
       var io = /内存|存储|文件|IO|设备|磁盘/.test(text) && !/进程|线程|同步|互斥|死锁|PV/.test(text);
       addRef(out, refObj('notes3', '三色笔记 P61 操作系统', 61));
@@ -1742,9 +2029,8 @@ body.modal-open{overflow:hidden}
   }
   function weekDaysHTML(w){
     var days = buildWeekDays(w);
-    var today = todayIdx();
     return '<ol class="day-list">' + days.map(function(d, idx){
-      var isToday = (w.w === curWeek) && (idx === today) && !examPassed();
+      var isToday = isTodayInWeek(w, idx);
       var tasks = d.tasks.map(function(t){
         return '<li class="day-task"><span class="dt">' + esc(t.h) + '</span><div><p>' + esc(t.text) + '</p>' + refsHTML(t.refs) + '</div></li>';
       }).join('');
@@ -1764,18 +2050,29 @@ body.modal-open{overflow:hidden}
 
   function buildWeekDays(w){
     var raw;
-    if (w.w === 1) raw = week1Days();
-    else if (w.rest) raw = springDays();
-    else if (w.w >= 44) raw = finalDays(w);
-    else if (w.w >= 26) raw = boostSprintDays(w);
-    else if (w.w >= 8) raw = topicsDays(w);
+    if (w.kind === 'week1') raw = week1Days(w);
+    else if (w.kind === 'rest') raw = springDays(w);
+    else if (w.kind === 'buffer') raw = bufferDays(w);
+    else if (w.kind === 'week25') raw = week25Days(w);
+    else if (w.kind === 'm33' || w.kind === 'm34' || w.kind === 'm35') raw = milestone3Days(w);
+    else if (w.kind === 'week36') raw = week36Days(w);
+    else if (w.kind === 'week42') raw = week42Days(w);
+    else if (w.kind === 'week43') raw = week43Days(w);
+    else if (w.kind === 'week46') raw = week46Days();
+    else if (w.ph === 'final') raw = finalDays(w);
+    else if (w.ph === 'topics') raw = topicsDays(w);
+    else if (w.ph === 'boost') raw = boostDays(w);
+    else if (w.ph === 'sprint') raw = sprintPlatformDays(w);
     else raw = startDays(w);
+    if (w.merged){
+      raw[0] = [{h: '合并', text: '本周合并了原 W' + w.src.map(pad).join(' + W') + ' 的内容（压缩版）：建议按 15h+ 执行；做不完优先保「上午整套 + 下午案例 + 错题」。', refs: []}].concat(raw[0]);
+    }
     return finalizeDays(w, raw);
   }
 
   function week1Days(){
     return [
-      [engTask(), mkTask('30m', '启动：通读学习计划，收藏刷题平台，了解 2027 下半年考试安排', [refObj('readme11', '刷题平台说明'), refObj('plan2026', '2026年软考安排（参考）')])],
+      [engTask(), mkTask('30m', '启动：通读学习计划，收藏刷题平台，了解 ' + PLAN.target.label + ' 考试安排（预计 ' + fmtYMD(PLAN.target.date) + '）', [refObj('readme11', '刷题平台说明'), refObj('plan2026', '2026年软考安排（参考）')])],
       [mkTask('2h', '摸底：2023 年上半年综合知识 75 题，限时 120 分钟', [refObj('p2023a', '2023上 上午真题及答案解析')]), mkTask('30m', '对答案，按模块统计正确率；建错题本（五类错因）', [refObj('p2023a', '2023上 上午真题及答案解析')])],
       [mkTask('30m', '浏览 2023 上下午真题与参考答案，认识 5 大题型（不掐时间）', [refObj('p2023b', '2023上 下午真题及参考答案')]), mkTask('15m', '浏览官方考试大纲，了解科目结构', [refObj('outline', '官方考试大纲', 1)])],
       [engTask(), mkTask('30m', '整理各模块正确率，确认薄弱优先级：① ② ⑨ ⑫', [])],
@@ -1787,7 +2084,7 @@ body.modal-open{overflow:hidden}
 
   function springDays(){
     return [
-      [mkTask('20m', '春节周减量：翻错题本 10 页，不做新题；专业英语词汇 10 分钟', [refObj('english', '专业英语词汇', 1)])],
+      [mkTask('20m', '减量缓冲周：翻错题本 10 页，不做新题；专业英语词汇 10 分钟', [refObj('english', '专业英语词汇', 1)])],
       [mkTask('20m', '回看 W1–W6 错题本里标记最多的 10 题', [])],
       [mkTask('20m', '专业英语词汇 1 组 + 翻三色笔记目录回忆框架', [refObj('english', '专业英语词汇', 1), refObj('notes3', '三色笔记', 1)])],
       [mkTask('20m', '错题本二刷：只看仍不会的题', [])],
@@ -1811,7 +2108,6 @@ body.modal-open{overflow:hidden}
   }
 
   function topicsDays(w){
-    if (w.w === 25) return week25Days();
     var am = w.am, pm = w.pm, pj = w.pj;
     return [
       [engTask(), mkTask('15m', '预习周二主线：翻三色笔记 / 学霸笔记对应页，圈出 2 个疑问', topicRefs(am).slice(0, 1))],
@@ -1837,19 +2133,18 @@ body.modal-open{overflow:hidden}
   }
 
   function boostSprintDays(w){
-    var d = w.w;
-    if (d === 33 || d === 34 || d === 35) return milestone3Days(w);
-    if (d === 36) return week36Days(w);
-    if (d === 42) return week42Days(w);
-    if (d === 43) return week43Days(w);
-    if (d >= 37) return sprintPlatformDays(w);
+    if (w.kind === 'm33' || w.kind === 'm34' || w.kind === 'm35') return milestone3Days(w);
+    if (w.kind === 'week36') return week36Days(w);
+    if (w.kind === 'week42') return week42Days(w);
+    if (w.kind === 'week43') return week43Days(w);
+    if (w.ph === 'sprint') return sprintPlatformDays(w);
     return boostDays(w);
   }
 
   function boostDays(w){
     var am = w.am, pm = w.pm, pj = w.pj;
     var isPaper = /套题/.test(am);
-    var monNote = (w.w === 31) ? '核对阶段进度：本周应完成 2020下–2023上 六套；' : '';
+    var monNote = (w.src.indexOf(31) !== -1) ? '核对阶段进度：本周应完成 2020下–2023上 六套；' : '';
     return [
       [engTask(), mkTask('15m', monNote + '预习本周任务：翻错题本里对应薄弱模块标题', [])],
       [mkTask('2h', isPaper ? ('限时套题（上午）：' + am + '；对答案，按模块统计正确率') : (am + '：用无答案版限时二刷 + 对答案'), isPaper ? examRefs(am, 'morning') : [refObj('chapterB', '章节题·无答案版')])],
@@ -1862,19 +2157,19 @@ body.modal-open{overflow:hidden}
   }
 
   function milestone3Days(w){
-    var d = w.w;
-    if (d === 33){
+    var kind = w.kind;
+    if (kind === 'm33'){
       return [
-        [engTask(), mkTask('15m', '参考往年准备报名材料：身份证、学历信息、证件照（以 2027 官方通知为准）', [refObj('signupGuide', '软考报考流程指南')])],
+        [engTask(), mkTask('15m', '参考往年准备报名材料：身份证、学历信息、证件照（以 ' + PLAN.target.year + ' 官方通知为准）', [refObj('signupGuide', '软考报考流程指南')])],
         [mkTask('2h', '全真模拟卷（版本 1 试题 1）综合知识限时 + 对答案统计', [refObj('jikaoMock', '机考官方模拟练习'), refObj('jikaoNote', '机考系统说明')])],
         [engTask(), mkTask('15m', '周二错题入本，按模块统计正确率', [])],
-        [mkTask('1.5h', '关注报名通知（预计 8 月）；看往年报名流程、实名认证与报名方式调整说明', [refObj('signupGuide', '软考报考流程指南'), refObj('realname', '实名认证操作流程'), refObj('signupChange', '报名方式调整说明')])],
+        [mkTask('1.5h', '关注报名通知（预计 ' + signupMonth(PLAN.target) + '，以官方通知为准）；看往年报名流程、实名认证与报名方式调整说明', [refObj('signupGuide', '软考报考流程指南'), refObj('realname', '实名认证操作流程'), refObj('signupChange', '报名方式调整说明')])],
         [engTask(), mkTask('15m', '背公式 / 口诀卡片', [])],
         [mkTask('4h', '全真模拟卷（版本 1 试题 1）案例分析限时 + 错题复盘', [refObj('jikaoMock', '机考官方模拟练习'), refObj('jikaoDraw', '机考绘图指南')])],
         [mkTask('2h', '项目：V1.0 冻结准备（清理待办、补文档）', projectRefs(w.pj)), mkTask('30m', '周复盘 + 打卡', [])]
       ];
     }
-    if (d === 34){
+    if (kind === 'm34'){
       return [
         [engTask(), mkTask('15m', '准备报名信息：证件号、照片、学历信息（以官方入口为准）', [refObj('signupGuide', '软考报考流程指南')])],
         [mkTask('2h', '全真模拟卷（版本 1 试题 2）综合知识限时 + 对答案统计', [refObj('jikaoMock', '机考官方模拟练习'), refObj('jikaoNote', '机考系统说明')])],
@@ -1909,7 +2204,7 @@ body.modal-open{overflow:hidden}
   }
 
   function sprintPlatformDays(w){
-    var holiday = (w.w === 41) ? '国庆弹性：本周可减量 50%，未完成部分顺延到 W43。' : '';
+    var holiday = (w.src.indexOf(41) !== -1) ? '弹性周：本周可减量 50%，未完成部分顺延到冲刺收尾。' : '';
     return [
       [engTask(), mkTask('15m', holiday + '看刷题平台说明；把上周错题标成「待重做」', [refObj('readme11', '刷题平台说明')])],
       [mkTask('2h', '刷题平台限时：' + w.am + '；综合 + 案例各限时完成，晚上对答案解析', [refObj('readme11', '刷题平台说明')])],
@@ -1923,7 +2218,7 @@ body.modal-open{overflow:hidden}
 
   function week42Days(w){
     return [
-      [engTask(), mkTask('15m', '国庆弹性：本周保底 7h，按状态完成全真模拟卷（版本 2）', [refObj('jikaoMock', '机考官方模拟练习')])],
+      [engTask(), mkTask('15m', '弹性周：本周保底 7h，按状态完成全真模拟卷（版本 2）', [refObj('jikaoMock', '机考官方模拟练习')])],
       [mkTask('2h', '全真模拟卷（版本 2）综合知识限时 + 对答案统计', [refObj('jikaoMock', '机考官方模拟练习'), refObj('jikaoNote', '机考系统说明')])],
       [engTask(), mkTask('15m', '按模块统计错题，标出 2 个最弱模块', [])],
       [mkTask('1.5h', '看模拟卷错题解析，回补对应笔记；国庆可减量', [refObj('notes3', '三色笔记', 1)])],
@@ -1945,8 +2240,45 @@ body.modal-open{overflow:hidden}
     ];
   }
 
+  var BUFFER_PAIRS = [
+    ['p2020a', 'p2020b', '2020下'],
+    ['p2021a', 'p2021b', '2021上'],
+    ['p2021nA', 'p2021nB', '2021下'],
+    ['p2022a', 'p2022b', '2022上'],
+    ['p2022nA', 'p2022nB', '2022下'],
+    ['p2023a', 'p2023b', '2023上'],
+    ['p2024blankA', 'p2024blankB', '2024上']
+  ];
+  function bufferDays(w){
+    var t = (w.bufType || 0) % 3;
+    var pair = BUFFER_PAIRS[(w.bufType || 0) % BUFFER_PAIRS.length];
+    var tueRefs, thuRefs, satRefs;
+    if (t === 1){
+      tueRefs = [refObj(pair[0], pair[2] + ' 上午真题')];
+      thuRefs = [refObj(pair[1], pair[2] + ' 下午真题')];
+      satRefs = [refObj(pair[1], pair[2] + ' 下午真题'), refObj('chapterB', '章节题·无答案版')];
+    } else if (t === 0){
+      tueRefs = [refObj('notes3', '三色笔记', 1), refObj('chapterB', '章节题·无答案版')];
+      thuRefs = [refObj('notes3', '三色笔记 P118 下午题', 118), refObj('chapterB', '章节题·无答案版')];
+      satRefs = [refObj('chapterB', '章节题·无答案版'), refObj('notes3', '三色笔记', 1)];
+    } else {
+      tueRefs = [refObj('notes3', '三色笔记', 1), refObj('notes1', '学霸笔记①', 1)];
+      thuRefs = [refObj('chapterB', '章节题·无答案版'), refObj('notes3', '三色笔记 P118 下午题', 118)];
+      satRefs = [refObj('chapterB', '章节题·无答案版'), refObj('notes3', '三色笔记', 1)];
+    }
+    return [
+      [engTask(), mkTask('15m', '预习本周机动内容：先翻错题本对应模块', [refObj('notes3', '三色笔记', 1)])],
+      [mkTask('2.5h', '机动加练：' + w.am, tueRefs)],
+      [engTask(), mkTask('15m', '错题归档，标记仍不会的题', [])],
+      [mkTask('1.5h', '机动专项：' + w.pm, thuRefs)],
+      [engTask(), mkTask('15m', '背公式 / 口诀卡片', [])],
+      [mkTask('4h', t === 1 ? '本周套题下午案例限时 + 复盘错题' : '错题重做 + 薄弱模块 ①②⑨ 回补', satRefs)],
+      [mkTask('2h', '项目：' + w.pj + '；周复盘 + 打卡', combineRefs(projectRefs(w.pj), refObj('english', '专业英语词汇', 1)).slice(0, 2))]
+    ];
+  }
+
   function finalDays(w){
-    if (w.w === 46) return week46Days();
+    if (w.kind === 'week46') return week46Days();
     var am = w.am, pm = w.pm;
     return [
       [engTask(), mkTask('15m', '翻三色笔记目录，回忆各模块知识框架', [refObj('notes3', '三色笔记', 1)])],
@@ -1966,12 +2298,172 @@ body.modal-open{overflow:hidden}
       [mkTask('30m', '只看错题本与公式卡片，不刷新题；准备准考证、身份证、笔', [refObj('signupTime', '考试科目及时间介绍')])],
       [mkTask('45m', '回看答题模板与设计模式对比；22:30 前睡觉', [refObj('notes3', '三色笔记 P43 设计模式', 43)])],
       [mkTask('30m', '考试前一天：核对准考证时间 / 考点路线，备齐证件，早睡', [refObj('signupTime', '考试科目及时间介绍')])],
-      [mkTask('考试日', '考试：软件设计师综合知识与案例分析（以准考证时间为准），提前 30 分钟到场，带齐证件', [refObj('signupTime', '考试科目及时间介绍'), refObj('outline', '官方考试大纲', 1)])],
+      [mkTask('考试日', '考试：' + PLAN.target.label + '软件设计师综合知识与案例分析（' + fmtYMD(PLAN.target.date) + ' ' + DAYNAMES[(PLAN.target.date.getDay() + 6) % 7] + '，以准考证时间为准），提前 30 分钟到场，带齐证件', [refObj('signupTime', '考试科目及时间介绍'), refObj('outline', '官方考试大纲', 1)])],
       [mkTask('—', '若分批考试按准考证执行；考完不复盘、不刷题，好好休息', [])]
     ];
   }
 
+  /* ---------------- schedule meta & config ---------------- */
+  function setText(id, txt){
+    var el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  }
+  function weekStart(w){ return addDays(START, (w.w - 1) * 7); }
+  function weekEnd(w){ return addDays(START, (w.w - 1) * 7 + 6); }
+  function dateSpanLabel(ws){
+    var a = weekStart(ws[0]), b = weekEnd(ws[ws.length - 1]);
+    return fmtYMDot(a) + ' – ' + (b.getFullYear() === a.getFullYear() ? pad(b.getMonth() + 1) + '.' + pad(b.getDate()) : fmtYMDot(b));
+  }
+  function findWeekBySrc(n){
+    for (var i = 0; i < WEEKS.length; i++){
+      if (WEEKS[i].src.indexOf(n) !== -1) return WEEKS[i];
+    }
+    return null;
+  }
+  function updatePills(){
+    var counts = {all: TOTAL};
+    ['start', 'topics', 'boost', 'sprint', 'final'].forEach(function(k){
+      counts[k] = WEEKS.filter(function(w){ return w.ph === k; }).length;
+    });
+    document.querySelectorAll('.pill').forEach(function(btn){
+      var key = btn.getAttribute('data-filter');
+      var sup = btn.querySelector('sup');
+      if (sup && counts[key] != null) sup.textContent = counts[key];
+    });
+  }
+  function updatePhaseCard(key, ws, meta, title){
+    var box = document.querySelector('.phase[data-key="' + key + '"]');
+    if (!box || !ws.length) return;
+    var datesEl = box.querySelector('.phase-dates');
+    if (datesEl) datesEl.textContent = dateSpanLabel(ws);
+    var metaEl = box.querySelector('.phase-meta');
+    if (metaEl) metaEl.textContent = meta;
+    if (title){
+      var tt = box.querySelector('.phase-title');
+      if (tt) tt.textContent = title;
+    }
+  }
+  function wRange(ws){
+    if (ws.length === 1) return 'W' + pad(ws[0].w) + ' · 1 周';
+    return 'W' + pad(ws[0].w) + ' – W' + pad(ws[ws.length - 1].w) + ' · ' + ws.length + ' 周';
+  }
+  function renderScheduleMeta(){
+    var t = PLAN.target, st = PLAN.start;
+    var compress = PLAN.mode === 'compress';
+    var extend = PLAN.mode === 'extend';
+    var heavy = compress && TOTAL < 40;
+    var hoursWord = heavy ? '15 小时左右（压缩版）' : '10–15 小时';
+    document.title = '软件设计师备考航线 · ' + t.label;
+    setText('brandSub', t.short + ' / ' + TOTAL + ' WEEKS');
+    setText('heroKicker', '软考中级 · ' + t.label + '批次 · 预计 ' + fmtMD(t.date) + ' 开考');
+    setText('heroWeeks', String(TOTAL));
+    var lede = document.getElementById('heroLede');
+    if (lede){
+      lede.innerHTML = '从 ' + st.getFullYear() + ' 年 ' + (st.getMonth() + 1) + ' 月到 ' + t.date.getFullYear() + ' 年 ' + (t.date.getMonth() + 1) + ' 月，每周 ' + hoursWord + '。<strong>真题驱动、薄弱先行、一个 Java 项目贯穿到底。</strong>' +
+        (compress ? (heavy ? '深度压缩版合并了部分周内容，建议按 15h+ / 周执行。' : '轻压缩版合并了少量周内容，整体仍按 10–15h / 周。') : (extend ? '比标准 46 周多 ' + PLAN.extra + ' 周机动缓冲，节奏更从容。' : '这不是愿望清单，是一张可以逐周打卡的航线图。'));
+    }
+    setText('heroBrowse', '浏览 ' + TOTAL + ' 周计划');
+    setText('fineStart', fmtYMDot(st) + ' 启程');
+    setText('fineExam', fmtYMDot(t.date) + ' 考试（预计）');
+    setText('examLabel', '距 ' + fmtYMD(t.date) + ' 预计开考');
+    setText('examStamp', t.label);
+    var routeNote = document.getElementById('routeNote');
+    if (routeNote) routeNote.innerHTML = '预计考试 ' + fmtYMD(t.date) + '<br>以官方年度安排为准';
+    var sw = document.getElementById('statWeeksNum');
+    if (sw) sw.innerHTML = TOTAL + '<small>周</small>';
+    setText('statWeeksLabel', compress
+      ? (heavy ? '深度压缩：' + PLAN.mergedCount + ' 个合并周，建议 15h+' : '轻压缩：' + PLAN.mergedCount + ' 个合并周，其余按原节奏')
+      : (extend ? '标准 46 周 + ' + PLAN.extra + ' 周机动缓冲' : '从启动到考试，含春节缓冲'));
+    var sh = document.getElementById('statHoursNum');
+    if (sh) sh.innerHTML = heavy ? '15<small>h+ / 周</small>' : '10–15<small>h / 周</small>';
+    setText('statHoursLabel', heavy ? '保底 10 小时，留出弹性' : '保底 7 小时，留出弹性');
+    setText('weeksTitle', TOTAL + ' 周，逐周可打卡');
+    updatePills();
+
+    var startNonRest = WEEKS.filter(function(w){ return w.ph === 'start' && !w.rest && !w.buffer; });
+    var restWeeks = WEEKS.filter(function(w){ return w.rest; });
+    var topicsW = WEEKS.filter(function(w){ return w.ph === 'topics'; });
+    var boostW = WEEKS.filter(function(w){ return w.ph === 'boost'; });
+    var sprintW = WEEKS.filter(function(w){ return w.ph === 'sprint'; });
+    var finalW = WEEKS.filter(function(w){ return w.ph === 'final'; });
+    var bufferW = WEEKS.filter(function(w){ return w.buffer; });
+    var workHours = compress ? (heavy ? '15h+ / 周' : '10–15h / 周') : '10–15h / 周';
+    if (startNonRest.length) updatePhaseCard('start', startNonRest, wRange(startNonRest) + ' · ' + (compress ? (heavy ? '10–12h / 周' : '8–10h / 周') : '8–10h / 周'));
+    if (restWeeks.length) updatePhaseCard('rest', restWeeks, wRange(restWeeks) + ' · 2–4h / 周', restWeeks[0].restLabel || '减量缓冲');
+    if (topicsW.length) updatePhaseCard('topics', topicsW, wRange(topicsW) + ' · ' + workHours);
+    if (boostW.length) updatePhaseCard('boost', boostW, wRange(boostW) + ' · ' + workHours);
+    var boostGoal = document.querySelector('.phase[data-key="boost"] .phase-goal');
+    if (boostGoal){
+      boostGoal.textContent = '2020下–2023上 六套真题限时；薄弱模块二轮回补；' +
+        (t.half === '上半年' ? t.year + ' 年 3 月前后完成报名' : '8 月完成报名') + '；项目 V1.0 冻结。';
+    }
+    if (sprintW.length) updatePhaseCard('sprint', sprintW, wRange(sprintW) + (bufferW.length ? '（含机动 ' + bufferW.length + ' 周）' : '') + ' · ' + workHours);
+    if (finalW.length) updatePhaseCard('final', finalW, wRange(finalW) + ' · ' + (heavy ? '10h / 周' : '8–10h / 周'));
+
+    var msMap = {M1: findWeekBySrc(6), M2: findWeekBySrc(25), M3: findWeekBySrc(35), M4: findWeekBySrc(43)};
+    ['M1', 'M2', 'M3', 'M4'].forEach(function(k){
+      var el = document.querySelector('.ms-when[data-ms="' + k + '"]');
+      var w = msMap[k];
+      if (el && w) el.textContent = fmtYMD(weekEnd(w)) + ' · W' + pad(w.w);
+    });
+    var m5 = document.querySelector('.ms-when[data-ms="M5"]');
+    if (m5) m5.textContent = fmtYMD(t.date) + ' · 考试';
+
+    setText('termTargetDt', t.label + '批次');
+    setText('termTargetDd', '目标考试批次（预计 ' + fmtYMD(t.date) + ' 开考）；起跑日 ' + fmtYMD(st) + '（周一）。');
+
+    var input = document.getElementById('startInput');
+    var result = document.getElementById('pcResult');
+    var hint = document.getElementById('pcHint');
+    if (input) input.value = fmtYMD(st);
+    if (result){
+      var flag = compress ? ' is-compress' : (extend ? ' is-extend' : '');
+      var modeText = compress ? (heavy ? '深度压缩' : '轻压缩') : (extend ? '加长版' : '标准版');
+      result.innerHTML = '起跑 <b>' + fmtYMD(st) + '</b>（周一） → 目标 <b>' + t.label + '</b>（预计 ' + fmtYMD(t.date) + '） · 共 <b>' + TOTAL + ' 周</b> <span class="pc-flag' + flag + '">' + modeText + '</span>';
+    }
+    if (hint){
+      var lines = [];
+      if (PLAN.skipped.length){
+        var sk = PLAN.skipped[PLAN.skipped.length - 1];
+        lines.push('距 ' + sk.session.label + '（' + fmtYMD(sk.session.date) + '）仅 ' + sk.weeks + ' 周，低于最低 ' + MIN_WEEKS + ' 周，已自动顺延到下一场。');
+      }
+      if (compress){
+        lines.push('压缩模式：合并了 ' + PLAN.mergedCount + ' 个原周内容；' + (heavy ? '建议每周 15h+（保底 10h），做不完优先保套题与错题。' : '其余周按 10–15h 正常节奏，合并周建议 15h+。'));
+      } else if (extend){
+        lines.push('加长模式：标准 46 周之外多了 ' + PLAN.extra + ' 周机动缓冲，放在真题冲刺与考前收口之间。');
+      }
+      lines.push('规则：起跑日按所选日期所在周的周一起算；最低 ' + MIN_WEEKS + ' 周（约 7 个月），不足自动改报下一场考试；28–45 周为压缩版，超过 46 周自动加机动周。');
+      hint.textContent = lines.join(' ');
+    }
+  }
+  function initConfig(){
+    var input = document.getElementById('startInput');
+    var reset = document.getElementById('startReset');
+    var todayMon = mondayOf(now());
+    if (input){
+      input.min = fmtYMD(todayMon);
+      input.max = '2040-12-31';
+      input.addEventListener('change', function(){
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value || '');
+        if (!m) return;
+        var picked = mondayOf(new Date(+m[1], +m[2] - 1, +m[3]));
+        if (isNaN(picked.getTime())) return;
+        if (picked < todayMon) picked = todayMon;
+        try { localStorage.setItem(START_KEY, fmtYMD(picked)); } catch (e) {}
+        location.reload();
+      });
+    }
+    if (reset){
+      reset.addEventListener('click', function(){
+        try { localStorage.removeItem(START_KEY); } catch (e) {}
+        location.reload();
+      });
+    }
+  }
+
   /* ---------------- init ---------------- */
+  renderScheduleMeta();
+  initConfig();
   renderLibrary();
   renderWeeks();
   renderTicks();
