@@ -197,8 +197,7 @@ h1 .num{
 .thisweek{
   position:relative;overflow:hidden;
   background:var(--ink);color:var(--paper);border-radius:22px;
-  padding:30px 34px;
-  display:grid;grid-template-columns:200px minmax(0,1.5fr) auto;gap:34px;align-items:center;
+  padding:26px 30px 24px;
 }
 .thisweek::before{
   content:"";position:absolute;inset:0;pointer-events:none;
@@ -211,10 +210,34 @@ h1 .num{
 .tw-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#e99783}
 .tw-title{font-family:var(--serif);font-size:31px;font-weight:700;line-height:1.2;margin:8px 0 6px}
 .tw-date{font-family:var(--mono);font-size:11.5px;color:#a9a190;letter-spacing:.02em}
-.tw-body div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;padding:7px 0}
-.tw-body div + div{border-top:1px solid rgba(245,240,230,.1)}
-.tw-body dt{font-size:11px;color:#a9a190;letter-spacing:.06em;padding-top:2px;white-space:nowrap}
-.tw-body dd{margin:0;font-size:14px;line-height:1.65;color:#f5f0e6}
+.tw-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:16px}
+.tw-head .tw-title{margin:6px 0 4px}
+.tw-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.tw-day{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;
+  background:rgba(245,240,230,.05);border:1px solid rgba(245,240,230,.16);border-radius:10px;
+  color:#d9d2c3;padding:7px 4px;font-size:12px;font-weight:600;line-height:1.4;cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.tw-day:hover{border-color:rgba(245,240,230,.5);color:#fff}
+.tw-day .dn{font-size:11.5px}
+.tw-day .dd{font-family:var(--mono);font-size:11px;font-weight:400;color:#b8b0a0}
+.tw-day[aria-selected="true"]{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.tw-day[aria-selected="true"] .dd{color:var(--ink-2)}
+.tw-day.is-today::after{content:"";position:absolute;top:5px;right:6px;width:5px;height:5px;border-radius:50%;background:#e99783}
+.tw-day[aria-selected="true"].is-today::after{background:var(--accent)}
+.tw-panel{background:rgba(245,240,230,.055);border:1px solid rgba(245,240,230,.12);border-radius:14px;padding:16px 18px 14px}
+.tw-panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.tw-panel-date{font-family:var(--mono);font-size:11.5px;color:#e99783;letter-spacing:.02em}
+.tw-panel-sum{font-family:var(--mono);font-size:11px;color:#a9a190}
+.tw-tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.tw-task{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:baseline}
+.tw-task .tt{font-family:var(--mono);font-size:11px;color:#e99783;white-space:nowrap;padding-top:2px}
+.tw-task p{margin:0;font-size:14px;line-height:1.65;color:#f5f0e6}
+.tw-panel-hint{margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(245,240,230,.1);font-size:11.5px;color:#a9a190;line-height:1.6}
+.tw-panel .ref-btn{border-color:rgba(245,240,230,.28);background:rgba(245,240,230,.06);color:#f5f0e6}
+.tw-panel .ref-btn::after{color:#e99783}
+.tw-panel .ref-btn:hover{border-color:#f5f0e6;background:rgba(245,240,230,.14);color:#fff}
 .tw-toggle{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
   background:transparent;color:var(--paper);
@@ -318,6 +341,42 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.4vw,44px);lin
 .wline{display:grid;grid-template-columns:66px minmax(0,1fr);gap:14px;align-items:baseline}
 .wline .k{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.04em;white-space:nowrap}
 .wline .v{margin:0;font-size:14.5px;line-height:1.7;color:var(--ink)}
+.days-toggle{
+  display:inline-flex;align-items:center;gap:6px;
+  background:none;border:0;padding:2px 0;margin-top:2px;
+  font-size:11.5px;font-weight:600;color:var(--ink-2);cursor:pointer;white-space:nowrap;
+  transition:color .2s;
+}
+.days-toggle:hover{color:var(--accent)}
+.days-toggle .dt-plus{
+  display:inline-grid;place-items:center;width:16px;height:16px;flex:none;
+  border:1px solid var(--line-strong);border-radius:50%;
+  font-family:var(--mono);font-size:12px;line-height:1;transition:transform .2s;
+}
+.days-toggle[aria-expanded="true"] .dt-plus{transform:rotate(45deg)}
+.week-days{grid-column:1 / -1;border-top:1px dashed var(--line);padding:8px 0 2px}
+.week-days[hidden]{display:none}
+.day-list{list-style:none;margin:0;padding:0}
+.day-item{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.day-item:last-child{border-bottom:0;padding-bottom:2px}
+.day-item.is-today{background:rgba(244,220,212,.35);border-radius:8px;padding-left:8px;padding-right:8px}
+.day-head{display:flex;flex-direction:column;gap:1px}
+.day-name{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.5}
+.day-date{font-family:var(--mono);font-size:11px;color:var(--ink-2);line-height:1.5}
+.day-sum{font-family:var(--mono);font-size:11px;color:var(--ink-3);line-height:1.5}
+.day-tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.day-task{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:baseline}
+.day-task .dt{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap;padding-top:2px}
+.day-task p{margin:0;font-size:13.5px;line-height:1.65;color:var(--ink)}
+.refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ref-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  border:1px solid var(--line-strong);background:transparent;color:var(--ink);
+  border-radius:999px;padding:3px 10px;font-size:11.5px;line-height:1.6;
+  cursor:pointer;text-align:left;transition:border-color .2s,color .2s,background .2s;
+}
+.ref-btn::after{content:"↗";font-family:var(--mono);font-size:11px;color:var(--accent)}
+.ref-btn:hover{border-color:var(--accent);color:var(--accent)}
 
 /* milestones */
 .ms-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line-strong)}
@@ -448,8 +507,7 @@ body.modal-open{overflow:hidden}
   .nav-links{gap:18px}
   .hero-grid{grid-template-columns:1fr;gap:40px}
   .dossier{max-width:560px}
-  .thisweek{grid-template-columns:1fr;gap:22px;padding:28px}
-  .tw-toggle{justify-self:start}
+  .thisweek{padding:24px 24px 22px}
   .ms-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ms-card{padding:20px 18px 18px 0}
   .ms-card + .ms-card{padding-left:18px}
@@ -501,6 +559,19 @@ body.modal-open{overflow:hidden}
   .week-body{gap:6px}
   .wline{grid-template-columns:60px minmax(0,1fr);gap:10px}
   .wline .v{font-size:14px;line-height:1.65}
+  .tw-days{gap:4px}
+  .tw-day{padding:6px 2px;border-radius:8px}
+  .tw-day .dn,.tw-day .dd{font-size:11px}
+  .tw-panel{padding:14px 14px 12px}
+  .tw-task{grid-template-columns:38px minmax(0,1fr);gap:8px}
+  .tw-task p{font-size:13.5px}
+  .thisweek{padding:22px 16px 18px}
+  .days-toggle{margin-top:0;flex-basis:100%;order:4}
+  .week-days{padding-top:6px}
+  .day-item{grid-template-columns:1fr;gap:4px;padding:9px 2px}
+  .day-item.is-today{padding:9px 8px}
+  .day-head{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:8px}
+  .day-task{grid-template-columns:36px minmax(0,1fr);gap:8px}
   .ms-grid{grid-template-columns:1fr}
   .ms-card,
   .ms-card + .ms-card,
@@ -611,19 +682,25 @@ body.modal-open{overflow:hidden}
 
   <section class="thisweek-wrap wrap" id="thisweek" aria-labelledby="tw-title">
     <div class="thisweek reveal">
-      <div>
-        <div class="tw-kicker" id="twKicker">THIS WEEK · W01</div>
-        <h3 class="tw-title" id="tw-title">本周任务</h3>
-        <div class="tw-date" id="twDate">12.21 – 12.27 · 启动摸底</div>
+      <div class="tw-head">
+        <div>
+          <div class="tw-kicker" id="twKicker">THIS WEEK · W01</div>
+          <h3 class="tw-title" id="tw-title">本周 · 每日任务</h3>
+          <div class="tw-date" id="twDate">12.21 – 12.27 · 启动摸底</div>
+        </div>
+        <button class="tw-toggle" id="twToggle" type="button" aria-pressed="false">
+          <span class="tm" aria-hidden="true">✓</span><span id="twToggleText">完成本周</span>
+        </button>
       </div>
-      <dl class="tw-body" id="twBody">
-        <div><dt>上午主线</dt><dd id="twAm">—</dd></div>
-        <div><dt>下午·其他</dt><dd id="twPm">—</dd></div>
-        <div><dt>项目</dt><dd id="twPj">—</dd></div>
-      </dl>
-      <button class="tw-toggle" id="twToggle" type="button" aria-pressed="false">
-        <span class="tm" aria-hidden="true">✓</span><span id="twToggleText">完成本周</span>
-      </button>
+      <div class="tw-days" id="twDays" role="tablist" aria-label="选择本周的某一天"></div>
+      <div class="tw-panel" role="tabpanel" id="twPanel">
+        <div class="tw-panel-head">
+          <span class="tw-panel-date" id="twPanelDate">—</span>
+          <span class="tw-panel-sum" id="twPanelSum">—</span>
+        </div>
+        <ul class="tw-tasks" id="twTasks"></ul>
+        <p class="tw-panel-hint">点资料按钮即在页内打开对应 PDF 并跳到指定页；右上角可「新标签打开」。</p>
+      </div>
     </div>
   </section>
 
@@ -732,7 +809,7 @@ body.modal-open{overflow:hidden}
         <div>
           <div class="sec-eyebrow">02 / Weekly Plan</div>
           <h2>46 周，逐周可打卡</h2>
-          <p class="sec-lede">周二晚专题、周四晚下午专项、周六上午套题、周日上午项目与复盘。勾选完成会自动保存在本机浏览器里，下次打开还在。</p>
+          <p class="sec-lede">周二晚专题、周四晚下午专项、周六上午套题、周日上午项目与复盘。点开每周的「每日安排」看 7 天任务与对应资料；勾选完成会自动保存在本机浏览器里。</p>
         </div>
         <div class="sec-note">进度保存在本地 localStorage<br>换设备不同步</div>
       </div>
@@ -956,6 +1033,7 @@ body.modal-open{overflow:hidden}
 </div>
 
 <script src="materials-data.js"></script>
+<script src="resources-data.js"></script>
 <script>
 (function(){
   'use strict';
@@ -1063,12 +1141,14 @@ body.modal-open{overflow:hidden}
           (w.ms ? '<span class="tag ms-tag">' + w.ms + '</span>' : '') +
         '</div>' +
         '<label class="check"><input type="checkbox" data-week="' + w.w + '" aria-label="第 ' + w.w + ' 周完成打卡"' + (isDone ? ' checked' : '') + '><span class="box" aria-hidden="true"></span><span class="check-text">' + (isDone ? '已完成' : '完成打卡') + '</span></label>' +
+        '<button class="days-toggle" type="button" data-week="' + w.w + '" aria-expanded="false" aria-controls="wd-' + w.w + '"><span>每日安排</span><span class="dt-plus" aria-hidden="true">+</span></button>' +
       '</div>' +
       '<div class="week-body">' +
         '<div class="wline"><span class="k">上午主线</span><p class="v">' + w.am + '</p></div>' +
         '<div class="wline"><span class="k">下午·其他</span><p class="v">' + w.pm + '</p></div>' +
         '<div class="wline"><span class="k">项目</span><p class="v">' + w.pj + '</p></div>' +
       '</div>' +
+      '<div class="week-days" id="wd-' + w.w + '" hidden></div>' +
     '</article>';
   }
 
@@ -1113,21 +1193,54 @@ body.modal-open{overflow:hidden}
   /* ---------------- this week ---------------- */
   var twToggle = document.getElementById('twToggle');
   var twToggleText = document.getElementById('twToggleText');
+  var twDaysEl = document.getElementById('twDays');
+  var twPanelDate = document.getElementById('twPanelDate');
+  var twPanelSum = document.getElementById('twPanelSum');
+  var twTasksEl = document.getElementById('twTasks');
+  var twSelected = todayIdx();
 
   function renderThisWeek(){
     var w = WEEKS[curWeek - 1];
     document.getElementById('twKicker').textContent = 'THIS WEEK · W' + pad(w.w);
     document.getElementById('twDate').textContent = w.d + ' · ' + phaseLabel(w);
-    document.getElementById('twAm').textContent = w.am;
-    document.getElementById('twPm').textContent = w.pm;
-    document.getElementById('twPj').textContent = w.pj;
     document.getElementById('tickNow').textContent = 'W' + pad(curWeek) + ' · 本周';
+    if (twDaysEl){
+      twDaysEl.innerHTML = DAYNAMES.map(function(name, idx){
+        var isToday = (w.w === curWeek) && (idx === todayIdx()) && !examPassed();
+        return '<button class="tw-day' + (isToday ? ' is-today' : '') + '" type="button" role="tab" data-day="' + idx + '" aria-selected="' + (idx === twSelected ? 'true' : 'false') + '"><span class="dn">' + name + '</span><span class="dd">' + dayDate(w, idx) + '</span></button>';
+      }).join('');
+      renderTwPanel();
+    }
     if (examPassed()){
       twToggle.disabled = true;
       twToggle.classList.remove('is-done');
       twToggleText.textContent = '考试已结束';
       twToggle.setAttribute('aria-pressed', 'false');
     }
+  }
+
+  function renderTwPanel(){
+    if (!twTasksEl) return;
+    var w = WEEKS[curWeek - 1];
+    var days = buildWeekDays(w);
+    var day = days[twSelected] || days[0];
+    var isToday = (w.w === curWeek) && (twSelected === todayIdx()) && !examPassed();
+    twPanelDate.textContent = day.date + ' · ' + day.label + (isToday ? ' · 今天' : '');
+    var sh = sumHours(day.tasks);
+    twPanelSum.textContent = (sh ? '约 ' + sh + ' · ' : '') + day.tasks.length + ' 项任务';
+    twTasksEl.innerHTML = day.tasks.map(dayTaskHTML).join('');
+  }
+
+  if (twDaysEl){
+    twDaysEl.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('.tw-day') : null;
+      if (!btn) return;
+      twSelected = Number(btn.getAttribute('data-day')) || 0;
+      twDaysEl.querySelectorAll('.tw-day').forEach(function(b){
+        b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+      });
+      renderTwPanel();
+    });
   }
 
   function syncTwToggle(){
@@ -1180,6 +1293,28 @@ body.modal-open{overflow:hidden}
       if (txt) txt.textContent = input.checked ? '已完成' : '完成打卡';
     }
     updateProgress();
+  });
+
+  weekList.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.days-toggle') : null;
+    if (!btn) return;
+    var row = btn.closest('.week-row');
+    var box = row ? row.querySelector('.week-days') : null;
+    if (!box) return;
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    if (!open && !box.getAttribute('data-built')){
+      var wNum = Number(btn.getAttribute('data-week'));
+      var w = WEEKS[wNum - 1];
+      if (w) box.innerHTML = weekDaysHTML(w);
+      box.setAttribute('data-built', '1');
+    }
+    if (open){
+      box.setAttribute('hidden', '');
+      btn.setAttribute('aria-expanded', 'false');
+    } else {
+      box.removeAttribute('hidden');
+      btn.setAttribute('aria-expanded', 'true');
+    }
   });
 
   document.querySelectorAll('.pill').forEach(function(btn){
@@ -1296,11 +1431,13 @@ body.modal-open{overflow:hidden}
     viewerBody.innerHTML = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
-  function openViewer(file){
+  function openViewer(file, page){
     if (!viewer) return;
     lastFocus = document.activeElement;
+    page = Number(page) || 0;
     var url = fileURL(file.path);
-    viewerTitle.textContent = file.name;
+    if (page > 0) url += '#page=' + page;
+    viewerTitle.textContent = file.name + (page > 0 ? ' · P' + page : '');
     viewerOpen.href = url;
     viewerBody.innerHTML = '';
     if (file.kind === 'pdf'){
@@ -1347,6 +1484,491 @@ body.modal-open{overflow:hidden}
     viewerClose.addEventListener('click', closeViewer);
     viewer.addEventListener('click', function(e){ if (e.target === viewer) closeViewer(); });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeViewer(); });
+  }
+  function kindFromPath(path){
+    var m = /\.([a-z0-9]+)(?:[?#].*)?$/i.exec(path);
+    return m ? m[1].toLowerCase() : 'txt';
+  }
+  function openRef(r){
+    if (!r || !r.path) return;
+    openViewer({path: r.path, name: r.name || r.path.split('/').pop(), kind: r.kind || kindFromPath(r.path)}, r.page || 0);
+  }
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.ref-btn') : null;
+    if (!btn) return;
+    openRef({path: btn.getAttribute('data-path'), name: btn.getAttribute('data-name'), page: Number(btn.getAttribute('data-page')) || 0});
+  });
+
+  /* ---------------- daily plan ---------------- */
+  var RES = (window.RESOURCES && window.RESOURCES.files) || {};
+  var MODES = (window.RESOURCES && window.RESOURCES.modes) || {};
+  var DAYNAMES = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+  var CIRCLED = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫'];
+
+  function todayIdx(){ return (now().getDay() + 6) % 7; }
+  function dayDate(w, idx){
+    var d = new Date(START.getTime() + ((w.w - 1) * 7 + idx) * DAY);
+    return pad(d.getMonth() + 1) + '.' + pad(d.getDate());
+  }
+  function refObj(key, label, page, kind){
+    var path = RES[key];
+    if (!path) return null;
+    var o = {path: path, name: label || key, page: page || 0};
+    if (kind) o.kind = kind;
+    return o;
+  }
+  function addRef(list, r){
+    if (!r) return;
+    for (var i = 0; i < list.length; i++){
+      if (list[i].path === r.path && (list[i].page || 0) === (r.page || 0)) return;
+    }
+    list.push(r);
+  }
+  function addRefs(list, arr){
+    (arr || []).forEach(function(r){ addRef(list, r); });
+  }
+  function combineRefs(){
+    var out = [];
+    for (var i = 0; i < arguments.length; i++){
+      var a = arguments[i];
+      if (Array.isArray(a)) addRefs(out, a);
+      else addRef(out, a);
+    }
+    return out;
+  }
+  function mkTask(h, text, refs){ return {h: h, text: text, refs: combineRefs(refs || [])}; }
+  function engTask(h){ return mkTask(h || '15m', '专业英语词汇：背 1 组高频词', [refObj('english', '专业英语词汇', 1)]); }
+
+  function modeRefsFromText(text){
+    var out = [];
+    var names = ['简单工厂模式', '工厂方法模式', '抽象工厂模式', '生成器模式', '原型模式', '单例模式', '外观模式', '享元模式', '代理模式', '责任链模式', '命令模式', '解释器模式', '迭代器模式', '中介者模式', '备忘录模式', '观察者模式', '状态模式', '策略模式', '模板方法模式', '访问者模式'];
+    names.forEach(function(k){
+      if (!MODES[k]) return;
+      var short = k.replace('模式', '');
+      if (text.indexOf(short) !== -1) addRef(out, {path: MODES[k], name: '源码 · ' + k, page: 0});
+    });
+    return out.slice(0, 3);
+  }
+
+  var TOPIC_DEF = {
+    '③': [['notes3', '三色笔记 P101 数据结构', 101], ['notes1', '学霸笔记① P13 数据结构', 13]],
+    '④': [['notes3', '三色笔记 P15 程序设计语言', 15], ['notes1', '学霸笔记① P11 编译原理', 11]],
+    '⑥': [['notes3', '三色笔记 P37 面向对象与 UML', 37], ['notes1', '学霸笔记① P51 面向对象', 51]],
+    '⑧': [['notes3', '三色笔记 P23 数据库', 23], ['notes1', '学霸笔记① P125 数据库', 125]],
+    '⑨': [['notes3', '三色笔记 P92 计算机网络', 92], ['notes1', '学霸笔记① P132 计算机网络', 132]],
+    '⑩': [['notes3', '三色笔记 P97 信息安全与多媒体', 97], ['notes2', '学霸笔记② P93 网络与信息安全', 93]],
+    '⑪': [['notes3', '三色笔记 P19 标准化与知识产权', 19], ['notes1', '学霸笔记① P140 知识产权', 140]],
+    '⑫': [['english', '专业英语词汇', 1]]
+  };
+
+  function topicByCode(code, text){
+    var out = [];
+    text = text || '';
+    if (code === '①'){
+      var basic = /进制|编码|数据表示|浮点|校验|码制/.test(text) && !/CPU|指令|存储|Cache|总线|中断|流水线|可靠性|寻址/.test(text);
+      addRef(out, refObj('notes3', basic ? '三色笔记 P1 数据表示' : '三色笔记 P7 体系结构', basic ? 1 : 7));
+      addRef(out, refObj('notes1', basic ? '学霸笔记① P2 数据表示' : '学霸笔记① P4 存储与体系结构', basic ? 2 : 4));
+    } else if (code === '②'){
+      var io = /内存|存储|文件|IO|设备|磁盘/.test(text) && !/进程|线程|同步|互斥|死锁|PV/.test(text);
+      addRef(out, refObj('notes3', '三色笔记 P61 操作系统', 61));
+      addRef(out, refObj('notes1', io ? '学霸笔记① P18 存储管理' : '学霸笔记① P14 进程与死锁', io ? 18 : 14));
+    } else if (code === '⑤'){
+      var pg = /需求/.test(text) ? 74 : (/测试/.test(text) ? 77 : (/维护|配置|项目管理|质量/.test(text) ? 86 : 81));
+      addRef(out, refObj('notes3', '三色笔记 P' + pg + ' 软件工程', pg));
+      addRef(out, refObj('notes2', '学霸笔记② P11 软件工程', 11));
+    } else if (code === '⑦'){
+      if (/创建型|工厂|单例|生成器|原型/.test(text)){
+        addRef(out, refObj('notes3', '三色笔记 P44 创建型模式', 44));
+        addRef(out, refObj('notes1', '学霸笔记① P65 创建型模式', 65));
+      } else if (/结构型|适配器|装饰|代理|组合|桥接|享元|外观/.test(text)){
+        addRef(out, refObj('notes3', '三色笔记 P47 结构型模式', 47));
+        addRef(out, refObj('notes1', '学霸笔记① P77 结构型模式', 77));
+      } else if (/行为型|观察者|策略|状态|责任链|命令|模板方法/.test(text)){
+        addRef(out, refObj('notes3', '三色笔记 P53 行为型模式', 53));
+        addRef(out, refObj('notes1', '学霸笔记① P91 行为型模式', 91));
+      } else {
+        addRef(out, refObj('notes3', '三色笔记 P43 设计模式', 43));
+        addRef(out, refObj('notes1', '学霸笔记① P64 设计模式', 64));
+      }
+    } else {
+      (TOPIC_DEF[code] || []).forEach(function(d){ addRef(out, refObj(d[0], d[1], d[2])); });
+    }
+    return out;
+  }
+
+  function topicRefs(text){
+    var out = [];
+    text = text || '';
+    CIRCLED.forEach(function(c){
+      if (text.indexOf(c) !== -1) addRefs(out, topicByCode(c, text));
+    });
+    if (!out.length){
+      var rules = [
+        [/计算机组成|CPU|进制|数据表示|浮点|校验码|流水线|Cache|总线/, '①'],
+        [/操作系统|进程|线程|死锁|信号量|PV操作|文件系统|存储管理/, '②'],
+        [/数据结构|线性表|栈|队列|二叉树|排序|查找|哈希|贪心|动态规划|回溯|复杂度/, '③'],
+        [/程序设计语言|编译|文法|自动机|正规式/, '④'],
+        [/软件工程|开发模型|软件测试|需求分析|配置管理|项目管理/, '⑤'],
+        [/面向对象|UML|用例图|类图|状态图|时序图/, '⑥'],
+        [/设计模式/, '⑦'],
+        [/数据库|SQL|关系代数|范式|事务/, '⑧'],
+        [/计算机网络|TCP|IP|OSI|子网|网络协议/, '⑨'],
+        [/信息安全|加密|多媒体|新技术/, '⑩'],
+        [/知识产权|标准化/, '⑪'],
+        [/专业英语|英语词汇/, '⑫']
+      ];
+      for (var i = 0; i < rules.length; i++){
+        if (rules[i][0].test(text)){ addRefs(out, topicByCode(rules[i][1], text)); break; }
+      }
+    }
+    return out.slice(0, 3);
+  }
+
+  function examRefs(text, mode){
+    var out = [];
+    text = text || '';
+    var table = [
+      {re: /2020\s*(?:年)?\s*(?:11\s*月|下半年|下)/, k: '2020下', a: 'p2020a', b: 'p2020b'},
+      {re: /2021\s*(?:年)?\s*(?:05\s*月|5\s*月|上半年|上)/, k: '2021上', a: 'p2021a', b: 'p2021b'},
+      {re: /2021\s*(?:年)?\s*(?:11\s*月|下半年|下)/, k: '2021下', a: 'p2021nA', b: 'p2021nB'},
+      {re: /2022\s*(?:年)?\s*(?:05\s*月|5\s*月|上半年|上)/, k: '2022上', a: 'p2022a', b: 'p2022b'},
+      {re: /2022\s*(?:年)?\s*(?:11\s*月|下半年|下)/, k: '2022下', a: 'p2022nA', b: 'p2022nB'},
+      {re: /2023\s*(?:年)?\s*(?:上半年|上)/, k: '2023上', a: 'p2023a', b: 'p2023b'},
+      {re: /2024\s*(?:年)?\s*(?:上半年|上)/, k: '2024上', a: 'p2024blankA', b: 'p2024blankB'}
+    ];
+    table.forEach(function(t){
+      if (!t.re.test(text)) return;
+      if (mode !== 'afternoon' && t.a) addRef(out, refObj(t.a, t.k + ' 上午真题'));
+      if (t.k === '2024上' && mode !== 'afternoon' && RES.p2024ansA) addRef(out, refObj('p2024ansA', '2024上 综合知识答案解析'));
+      if (mode !== 'morning' && t.b) addRef(out, refObj(t.b, t.k + ' 下午真题'));
+    });
+    return out;
+  }
+
+  function caseRefs(text){
+    var out = [];
+    if (/DFD|数据流图/.test(text)){
+      addRef(out, refObj('notes3', '三色笔记 P118 DFD 下午题', 118));
+      addRef(out, refObj('notes1', '学霸笔记① P140 DFD', 140));
+    }
+    if (/数据库设计|E-R|关系模式|主键外键|3NF/.test(text)){
+      addRef(out, refObj('notes3', '三色笔记 P121 数据库设计', 121));
+      addRef(out, refObj('notes1', '学霸笔记① P131 数据库设计', 131));
+    }
+    if (/UML|用例图|类图|状态图|时序图/.test(text)){
+      addRef(out, refObj('notes3', '三色笔记 P123 UML 建模', 123));
+      addRef(out, refObj('notes2', '学霸笔记② P23 UML 图', 23));
+    }
+    if (/C\s*语言算法|C语言/.test(text)){
+      addRef(out, refObj('notes3', '三色笔记 P127 下午程序设计题', 127));
+      addRef(out, refObj('notes1', '学霸笔记① P13 数据结构', 13));
+    }
+    if (/设计模式/.test(text)){
+      if (/创建型|工厂|单例|生成器|原型/.test(text)) addRef(out, refObj('notes3', '三色笔记 P44 创建型模式', 44));
+      else if (/结构型|适配器|装饰|代理|组合|桥接|享元|外观/.test(text)) addRef(out, refObj('notes3', '三色笔记 P47 结构型模式', 47));
+      else if (/行为型|观察者|策略|状态|责任链|命令|模板方法/.test(text)) addRef(out, refObj('notes3', '三色笔记 P53 行为型模式', 53));
+      else addRef(out, refObj('notes3', '三色笔记 P43 设计模式', 43));
+      modeRefsFromText(text).forEach(function(m){ addRef(out, m); });
+    }
+    return out;
+  }
+
+  function pmRefs(text, w){
+    var out = [];
+    text = text || '';
+    if (/机考模拟|机考平台|机考模拟系统|官方机考模拟/.test(text)){
+      addRefs(out, [refObj('jikaoMock', '机考官方模拟练习'), refObj('jikaoDraw', '机考绘图指南'), refObj('jikaoNote', '机考系统说明')]);
+    }
+    if (/刷题平台|回忆版/.test(text)) addRef(out, refObj('readme11', '刷题平台说明'));
+    if (/报名|实名认证|缴费/.test(text)){
+      addRefs(out, [refObj('signupGuide', '软考报考流程指南'), refObj('realname', '实名认证操作流程'), refObj('signupChange', '报名方式调整说明')]);
+    }
+    if (/准考证/.test(text)) addRef(out, refObj('signupTime', '考试科目及时间介绍'));
+    if (/全真模拟卷|模拟卷/.test(text) && !/机考/.test(text)){
+      addRefs(out, [refObj('jikaoMock', '机考官方模拟练习'), refObj('jikaoNote', '机考系统说明')]);
+    }
+    if (/题型|案例|DFD|数据流图|UML|数据库设计|C\s*语言|Java 设计模式|程序设计|设计模式/.test(text)){
+      addRefs(out, caseRefs(text));
+    } else {
+      addRefs(out, topicRefs(text));
+    }
+    if (/软件工程|测试/.test(text)) addRef(out, refObj('notes3', /测试/.test(text) ? '三色笔记 P77 测试基础' : '三色笔记 P81 软件工程', /测试/.test(text) ? 77 : 81));
+    if (/案例题/.test(text) && !/DFD|数据流图|数据库设计|UML|C\s*语言|设计模式/.test(text)) addRef(out, refObj('notes3', '三色笔记 P118 下午题', 118));
+    if (/二轮|回补|补漏|错题|重做/.test(text)) addRef(out, refObj('chapterB', '章节题·无答案版'));
+    addRefs(out, examRefs(text, 'afternoon'));
+    if (!out.length) addRef(out, refObj('notes3', '三色笔记', 1));
+    return out.slice(0, 4);
+  }
+
+  function projectRefs(text){
+    var out = [];
+    text = text || '';
+    if (/DFD|数据流图|0\/1 层/.test(text)) addRef(out, refObj('notes3', '三色笔记 P118 DFD 下午题', 118));
+    if (/用例图|类图|状态图|时序图|UML/.test(text)) addRef(out, refObj('notes3', '三色笔记 P123 UML 建模', 123));
+    if (/E-R|3NF|表结构|建表|领域模型|数据库/.test(text)) addRef(out, refObj('notes3', '三色笔记 P121 数据库设计', 121));
+    if (/测试/.test(text)) addRef(out, refObj('notes3', '三色笔记 P77 测试基础', 77));
+    if (/需求/.test(text)) addRef(out, refObj('notes3', '三色笔记 P74 软件需求', 74));
+    if (/导出模块|审计日志|设计模式|策略|工厂|观察者/.test(text)){
+      addRefs(out, modeRefsFromText(text));
+      if (/工厂/.test(text) && !/简单工厂|工厂方法|抽象工厂/.test(text) && MODES['工厂方法模式']) addRef(out, {path: MODES['工厂方法模式'], name: '源码 · 工厂方法模式', page: 0});
+    }
+    if (!out.length) addRef(out, refObj('notes3', '三色笔记 P118 下午题', 118));
+    return out.slice(0, 2);
+  }
+
+  function sumHours(tasks){
+    var mins = 0;
+    (tasks || []).forEach(function(t){
+      var m = /^(\d+(?:\.\d+)?)\s*(h|m)$/.exec(t.h || '');
+      if (!m) return;
+      mins += m[2] === 'h' ? parseFloat(m[1]) * 60 : parseFloat(m[1]);
+    });
+    if (!mins) return '';
+    if (mins >= 60){
+      var h = Math.round(mins / 6) / 10;
+      return (String(h).replace(/\.0$/, '')) + 'h';
+    }
+    return Math.round(mins) + 'm';
+  }
+
+  function refsHTML(refs){
+    if (!refs || !refs.length) return '';
+    return '<div class="refs">' + refs.map(function(r){
+      return '<button class="ref-btn" type="button" data-path="' + esc(r.path) + '" data-page="' + (r.page || 0) + '" data-name="' + esc(r.name) + '">' + esc(r.name) + '</button>';
+    }).join('') + '</div>';
+  }
+  function dayTaskHTML(t){
+    return '<li class="tw-task"><span class="tt">' + esc(t.h) + '</span><div><p>' + esc(t.text) + '</p>' + refsHTML(t.refs) + '</div></li>';
+  }
+  function weekDaysHTML(w){
+    var days = buildWeekDays(w);
+    var today = todayIdx();
+    return '<ol class="day-list">' + days.map(function(d, idx){
+      var isToday = (w.w === curWeek) && (idx === today) && !examPassed();
+      var tasks = d.tasks.map(function(t){
+        return '<li class="day-task"><span class="dt">' + esc(t.h) + '</span><div><p>' + esc(t.text) + '</p>' + refsHTML(t.refs) + '</div></li>';
+      }).join('');
+      var sh = sumHours(d.tasks);
+      return '<li class="day-item' + (isToday ? ' is-today' : '') + '">' +
+        '<div class="day-head"><span class="day-name">' + d.label + (isToday ? ' · 今天' : '') + '</span><span class="day-date">' + d.date + '</span><span class="day-sum">' + (sh ? '约 ' + sh : d.tasks.length + ' 项') + '</span></div>' +
+        '<ul class="day-tasks">' + tasks + '</ul>' +
+      '</li>';
+    }).join('') + '</ol>';
+  }
+
+  function finalizeDays(w, raw){
+    return raw.map(function(tasks, idx){
+      return {label: DAYNAMES[idx], date: dayDate(w, idx), tasks: tasks.filter(function(t){ return t && t.text; })};
+    });
+  }
+
+  function buildWeekDays(w){
+    var raw;
+    if (w.w === 1) raw = week1Days();
+    else if (w.rest) raw = springDays();
+    else if (w.w >= 44) raw = finalDays(w);
+    else if (w.w >= 26) raw = boostSprintDays(w);
+    else if (w.w >= 8) raw = topicsDays(w);
+    else raw = startDays(w);
+    return finalizeDays(w, raw);
+  }
+
+  function week1Days(){
+    return [
+      [engTask(), mkTask('30m', '启动：通读学习计划，收藏刷题平台，了解 2027 下半年考试安排', [refObj('readme11', '刷题平台说明'), refObj('plan2026', '2026年软考安排（参考）')])],
+      [mkTask('2h', '摸底：2023 年上半年综合知识 75 题，限时 120 分钟', [refObj('p2023a', '2023上 上午真题及答案解析')]), mkTask('30m', '对答案，按模块统计正确率；建错题本（五类错因）', [refObj('p2023a', '2023上 上午真题及答案解析')])],
+      [mkTask('30m', '浏览 2023 上下午真题与参考答案，认识 5 大题型（不掐时间）', [refObj('p2023b', '2023上 下午真题及参考答案')]), mkTask('15m', '浏览官方考试大纲，了解科目结构', [refObj('outline', '官方考试大纲', 1)])],
+      [engTask(), mkTask('30m', '整理各模块正确率，确认薄弱优先级：① ② ⑨ ⑫', [])],
+      [mkTask('30m', '项目选题头脑风暴：知识库 / 书签 + 待办；准备 W3 用 Spring Initializr', []), mkTask('15m', '熟悉机考绘图工具说明', [refObj('jikaoDraw', '机考绘图指南')])],
+      [mkTask('2h', '学霸笔记① 第一章 计算机系统（P1–P10）+ 三色笔记 计算机组成 P1–P14', [refObj('notes1', '学霸笔记① P1 计算机系统', 1), refObj('notes3', '三色笔记 P1 计算机系统', 1)]), engTask()],
+      [mkTask('1.5h', '项目：写需求说明草稿（角色 / 场景 / 核心用例）', [refObj('notes3', '三色笔记 P74 软件需求', 74)]), mkTask('30m', '周复盘：更新错题本、勾选 W1 打卡、预习 W2', [])]
+    ];
+  }
+
+  function springDays(){
+    return [
+      [mkTask('20m', '春节周减量：翻错题本 10 页，不做新题；专业英语词汇 10 分钟', [refObj('english', '专业英语词汇', 1)])],
+      [mkTask('20m', '回看 W1–W6 错题本里标记最多的 10 题', [])],
+      [mkTask('20m', '专业英语词汇 1 组 + 翻三色笔记目录回忆框架', [refObj('english', '专业英语词汇', 1), refObj('notes3', '三色笔记', 1)])],
+      [mkTask('20m', '错题本二刷：只看仍不会的题', [])],
+      [mkTask('20m', '专业英语词汇 1 组', [refObj('english', '专业英语词汇', 1)])],
+      [mkTask('30m', '轻量回看：学霸笔记① 计算机系统 P1–P10', [refObj('notes1', '学霸笔记① P1 计算机系统', 1)])],
+      [mkTask('20m', '休息为主；勾选 W7 打卡，准备 W8 专题突破', [])]
+    ];
+  }
+
+  function startDays(w){
+    var am = w.am, pm = w.pm, pj = w.pj;
+    return [
+      [engTask(), mkTask('15m', '预习周二主线：先翻三色笔记对应章节，写下 2 个疑问', topicRefs(am).slice(0, 1))],
+      [mkTask('1.5h', '主线精读：' + am + '；做对应章节题 15 题，错题入本', combineRefs(topicRefs(am), refObj('chapterA', '章节题·有答案版')).slice(0, 4))],
+      [engTask(), mkTask('15m', '回看周二错题，按五类错因归档', [])],
+      [mkTask('1.5h', pm, pmRefs(pm, w))],
+      [engTask(), mkTask('15m', '整理本周笔记，列出周六二刷与周日项目清单', [])],
+      [mkTask('3h', am + '：二刷章节题（无答案版）+ 错题归类', combineRefs(topicRefs(am), refObj('chapterB', '章节题·无答案版')).slice(0, 4))],
+      [mkTask('2h', '项目：' + pj, projectRefs(pj)), mkTask('30m', '周复盘：更新错题本、背英语词汇、勾选本周打卡', [refObj('english', '专业英语词汇', 1)])]
+    ];
+  }
+
+  function topicsDays(w){
+    if (w.w === 25) return week25Days();
+    var am = w.am, pm = w.pm, pj = w.pj;
+    return [
+      [engTask(), mkTask('15m', '预习周二主线：翻三色笔记 / 学霸笔记对应页，圈出 2 个疑问', topicRefs(am).slice(0, 1))],
+      [mkTask('2h', '上午主线：' + am + '；精读笔记 + 章节题 25 题（有答案版），错题入本', combineRefs(topicRefs(am), refObj('chapterA', '章节题·有答案版')).slice(0, 4))],
+      [engTask(), mkTask('15m', '回看周二错题，补 1 个薄弱知识点', [])],
+      [mkTask('1.5h', '下午专项：' + pm, pmRefs(pm, w))],
+      [engTask(), mkTask('15m', '错题本归类，给周六二刷列清单', [])],
+      [mkTask('3h', '主线巩固：' + am + '；章节题二刷（无答案版）+ 错题归类', combineRefs(topicRefs(am), refObj('chapterB', '章节题·无答案版')).slice(0, 4))],
+      [mkTask('2h', '项目：' + pj, projectRefs(pj)), mkTask('1h', '周复盘：重做本周错题 + 背英语词汇 + 勾选打卡', [refObj('english', '专业英语词汇', 1)])]
+    ];
+  }
+
+  function week25Days(){
+    return [
+      [engTask(), mkTask('15m', '预习 M2 测试：翻三色笔记目录与错题本，列出薄弱模块', [refObj('notes3', '三色笔记', 1)])],
+      [mkTask('2h', 'M2 阶段测试：2023 年上半年综合知识限时 120 分钟 + 对答案统计', [refObj('p2023a', '2023上 上午真题及答案')])],
+      [engTask(), mkTask('15m', '整理 M2 综合错题，标记仍未掌握的模块', [])],
+      [mkTask('1.5h', 'M2：2023 年上半年案例分析限时 + 复盘', [refObj('p2023b', '2023上 下午真题及参考答案')])],
+      [engTask(), mkTask('15m', '列出 M2 未达标项与补漏顺序', [])],
+      [mkTask('3h', 'M2 补漏：①②⑨ 章节题错题重做 + 下午 5 题型答题模板整理', combineRefs(topicRefs('①②⑨'), refObj('chapterB', '章节题·无答案版')).slice(0, 4))],
+      [mkTask('2h', '项目：V0.5 验收（README + 文档汇编）', projectRefs('README + 文档汇编')), mkTask('1h', 'M2 复盘：更新里程碑、准备进入强化阶段、打卡', [])]
+    ];
+  }
+
+  function boostSprintDays(w){
+    var d = w.w;
+    if (d === 33 || d === 34 || d === 35) return milestone3Days(w);
+    if (d === 36) return week36Days(w);
+    if (d === 42) return week42Days(w);
+    if (d === 43) return week43Days(w);
+    if (d >= 37) return sprintPlatformDays(w);
+    return boostDays(w);
+  }
+
+  function boostDays(w){
+    var am = w.am, pm = w.pm, pj = w.pj;
+    var isPaper = /套题/.test(am);
+    var monNote = (w.w === 31) ? '核对阶段进度：本周应完成 2020下–2023上 六套；' : '';
+    return [
+      [engTask(), mkTask('15m', monNote + '预习本周任务：翻错题本里对应薄弱模块标题', [])],
+      [mkTask('2h', isPaper ? ('限时套题（上午）：' + am + '；对答案，按模块统计正确率') : (am + '：用无答案版限时二刷 + 对答案'), isPaper ? examRefs(am, 'morning') : [refObj('chapterB', '章节题·无答案版')])],
+      [engTask(), mkTask('15m', '周二错题入本，按五类错因归档', [])],
+      [mkTask('1.5h', pm, pmRefs(pm, w))],
+      [engTask(), mkTask('15m', '背公式 / 口诀卡片，整理周六错题清单', [])],
+      [mkTask('4h', isPaper ? ('套题复盘：' + am + ' 的下午案例限时完成；错题重做并回补笔记') : ('错题二刷：' + pm + '；章节题错题与错题本同步重做'), combineRefs(isPaper ? examRefs(am, 'afternoon') : [], pmRefs(pm, w), refObj('chapterB', '章节题·无答案版')).slice(0, 4))],
+      [mkTask('2.5h', '项目：' + pj + '；周复盘 + 打卡', combineRefs(projectRefs(pj), refObj('english', '专业英语词汇', 1)).slice(0, 3))]
+    ];
+  }
+
+  function milestone3Days(w){
+    var d = w.w;
+    if (d === 33){
+      return [
+        [engTask(), mkTask('15m', '参考往年准备报名材料：身份证、学历信息、证件照（以 2027 官方通知为准）', [refObj('signupGuide', '软考报考流程指南')])],
+        [mkTask('2h', '全真模拟卷（版本 1 试题 1）综合知识限时 + 对答案统计', [refObj('jikaoMock', '机考官方模拟练习'), refObj('jikaoNote', '机考系统说明')])],
+        [engTask(), mkTask('15m', '周二错题入本，按模块统计正确率', [])],
+        [mkTask('1.5h', '关注报名通知（预计 8 月）；看往年报名流程、实名认证与报名方式调整说明', [refObj('signupGuide', '软考报考流程指南'), refObj('realname', '实名认证操作流程'), refObj('signupChange', '报名方式调整说明')])],
+        [engTask(), mkTask('15m', '背公式 / 口诀卡片', [])],
+        [mkTask('4h', '全真模拟卷（版本 1 试题 1）案例分析限时 + 错题复盘', [refObj('jikaoMock', '机考官方模拟练习'), refObj('jikaoDraw', '机考绘图指南')])],
+        [mkTask('2h', '项目：V1.0 冻结准备（清理待办、补文档）', projectRefs(w.pj)), mkTask('30m', '周复盘 + 打卡', [])]
+      ];
+    }
+    if (d === 34){
+      return [
+        [engTask(), mkTask('15m', '准备报名信息：证件号、照片、学历信息（以官方入口为准）', [refObj('signupGuide', '软考报考流程指南')])],
+        [mkTask('2h', '全真模拟卷（版本 1 试题 2）综合知识限时 + 对答案统计', [refObj('jikaoMock', '机考官方模拟练习'), refObj('jikaoNote', '机考系统说明')])],
+        [engTask(), mkTask('15m', '周二错题入本，归类错因', [])],
+        [mkTask('1.5h', '报名：实名认证、信息填写、缴费（以官方入口为准）', [refObj('signupGuide', '软考报考流程指南'), refObj('realname', '实名认证操作流程'), refObj('signupChange', '报名方式调整说明')])],
+        [engTask(), mkTask('15m', '背公式 / 口诀卡片', [])],
+        [mkTask('4h', '全真模拟卷（版本 1 试题 2）案例分析限时 + 错题重做', [refObj('jikaoMock', '机考官方模拟练习'), refObj('jikaoDraw', '机考绘图指南')])],
+        [mkTask('2h', '项目：V1.0 冻结（打 tag / 归档）', projectRefs(w.pj)), mkTask('30m', '周复盘 + 核对报名信息', [])]
+      ];
+    }
+    return [
+      [engTask(), mkTask('15m', '翻 M3 错题本，列出仍不会的题', [])],
+      [mkTask('2h', 'M3 阶段测试：全真模拟卷（版本 1 试题 3）综合知识限时', [refObj('jikaoMock', '机考官方模拟练习'), refObj('jikaoNote', '机考系统说明')])],
+      [engTask(), mkTask('15m', '整理 M3 综合错题，按模块统计', [])],
+      [mkTask('1.5h', '阶段复盘：核对综合 ≥50、案例 ≥45；未达标列补漏计划', [refObj('notes3', '三色笔记', 1)])],
+      [engTask(), mkTask('15m', '背案例答题模板与公式卡片', [])],
+      [mkTask('4h', 'M3 模拟卷（版本 1 试题 3）案例分析限时 + 错题归类', [refObj('jikaoMock', '机考官方模拟练习'), refObj('jikaoDraw', '机考绘图指南')])],
+      [mkTask('1h', '项目 V1.0 代码自评 + 归档', projectRefs('V1.0 代码自评')), mkTask('1.5h', 'M3 复盘 + 周复盘 + 打卡', [])]
+    ];
+  }
+
+  function week36Days(w){
+    return [
+      [engTask(), mkTask('15m', '准备 2024 上半年空白试卷（综合 + 案例），按机考流程计时', [refObj('p2024blankA', '2024上 综合知识空白卷'), refObj('p2024blankB', '2024上 案例分析空白卷')])],
+      [mkTask('2h', '全真套题（2024 上 综合知识）：先做空白卷限时 120 分钟，再对答案解析', [refObj('p2024blankA', '2024上 综合知识空白卷'), refObj('p2024ansA', '2024上 综合知识答案解析')])],
+      [engTask(), mkTask('15m', '统计 2024 上综合各模块正确率', [refObj('p2024ansA', '2024上 综合知识答案解析')])],
+      [mkTask('1.5h', '对照解析总结上午采分点与答题格式', [refObj('p2024ansA', '2024上 综合知识答案解析')])],
+      [engTask(), mkTask('15m', '背案例答题模板', [])],
+      [mkTask('4h', '2024 上半年案例分析（空白卷）限时 + 对照参考答案复盘', [refObj('p2024blankB', '2024上 案例分析空白卷'), refObj('p2023b', '2023上 下午真题（参考题型）')])],
+      [mkTask('2h', '项目：维持 ≤1h/周（只修明显问题）', projectRefs(w.pj)), mkTask('30m', '周复盘：错题本 + 打卡', [])]
+    ];
+  }
+
+  function sprintPlatformDays(w){
+    var holiday = (w.w === 41) ? '国庆弹性：本周可减量 50%，未完成部分顺延到 W43。' : '';
+    return [
+      [engTask(), mkTask('15m', holiday + '看刷题平台说明；把上周错题标成「待重做」', [refObj('readme11', '刷题平台说明')])],
+      [mkTask('2h', '刷题平台限时：' + w.am + '；综合 + 案例各限时完成，晚上对答案解析', [refObj('readme11', '刷题平台说明')])],
+      [engTask(), mkTask('15m', '周二错题按五类错因归档', [])],
+      [mkTask('1.5h', w.pm, pmRefs(w.pm, w))],
+      [engTask(), mkTask('15m', '背公式 / 口诀卡片，列出周六重做清单', [])],
+      [mkTask('4h', '重做本周刷题平台错题 + 回补 ①②⑨ 薄弱章节 + 案例题手写 / 画图', [refObj('chapterB', '章节题·无答案版'), refObj('notes3', '三色笔记', 1), refObj('readme11', '刷题平台说明')])],
+      [mkTask('2h', '项目：' + w.pj, projectRefs(w.pj)), mkTask('30m', '周复盘 + 打卡', [refObj('english', '专业英语词汇', 1)])]
+    ];
+  }
+
+  function week42Days(w){
+    return [
+      [engTask(), mkTask('15m', '国庆弹性：本周保底 7h，按状态完成全真模拟卷（版本 2）', [refObj('jikaoMock', '机考官方模拟练习')])],
+      [mkTask('2h', '全真模拟卷（版本 2）综合知识限时 + 对答案统计', [refObj('jikaoMock', '机考官方模拟练习'), refObj('jikaoNote', '机考系统说明')])],
+      [engTask(), mkTask('15m', '按模块统计错题，标出 2 个最弱模块', [])],
+      [mkTask('1.5h', '看模拟卷错题解析，回补对应笔记；国庆可减量', [refObj('notes3', '三色笔记', 1)])],
+      [engTask(), mkTask('15m', '背公式 / 口诀卡片', [])],
+      [mkTask('3h', '全真模拟卷（版本 2）案例分析 + 全真复盘（机考流程）', [refObj('jikaoMock', '机考官方模拟练习'), refObj('jikaoDraw', '机考绘图指南')])],
+      [mkTask('2h', '错题本收口 + 国庆假期收尾；项目暂停', [refObj('chapterB', '章节题·无答案版')])]
+    ];
+  }
+
+  function week43Days(w){
+    return [
+      [engTask(), mkTask('15m', '列出 2020–2026 错题总清算清单', [])],
+      [mkTask('2h', '错题总清算（一）：2020下–2024上 套题错题二刷（无答案版）', [refObj('chapterB', '章节题·无答案版'), refObj('notes3', '三色笔记', 1)])],
+      [engTask(), mkTask('15m', '把仍错的题标红，回到对应笔记页补漏', [])],
+      [mkTask('1.5h', '官方机考模拟系统 1 次：熟悉绘图、标记功能', [refObj('jikaoMock', '机考官方模拟练习'), refObj('jikaoDraw', '机考绘图指南'), refObj('jikaoNote', '机考系统说明')])],
+      [engTask(), mkTask('15m', '背案例答题模板与公式卡片', [])],
+      [mkTask('4h', '错题总清算（二）：下午案例错题重做 + 2024 上案例二刷', [refObj('p2024blankB', '2024上 案例分析空白卷'), refObj('chapterB', '章节题·无答案版')])],
+      [mkTask('2.5h', '错题本收口 + M4 阶段复盘（目标综合 55–60+ / 案例 50–55+）+ 打卡', [])]
+    ];
+  }
+
+  function finalDays(w){
+    if (w.w === 46) return week46Days();
+    var am = w.am, pm = w.pm;
+    return [
+      [engTask(), mkTask('15m', '翻三色笔记目录，回忆各模块知识框架', [refObj('notes3', '三色笔记', 1)])],
+      [mkTask('1.5h', am, [refObj('notes3', '三色笔记', 1), refObj('notes1', '学霸笔记①', 1)])],
+      [engTask(), mkTask('15m', '错题本三刷：只看仍会错的题', [])],
+      [mkTask('1.5h', pm, pmRefs(pm, w))],
+      [engTask(), mkTask('15m', '背「考前几页纸」与答题模板；23:00 前睡', [])],
+      [mkTask('3h', '轻量保持手感：重做错题本 20 题 + 下午题答题模板回看', [refObj('notes3', '三色笔记 P118 起', 118)])],
+      [mkTask('2h', '周复盘：错题本收口、准备考试物品（准考证 / 证件）', [refObj('signupTime', '考试科目及时间介绍')])]
+    ];
+  }
+
+  function week46Days(){
+    return [
+      [engTask(), mkTask('45m', '翻错题本与答题模板，只看标记过的题', [refObj('notes3', '三色笔记', 1)])],
+      [mkTask('1.5h', '背「考前几页纸」：公式、口诀、设计模式对比、案例答题模板；三色笔记目录通览', [refObj('notes3', '三色笔记', 1), refObj('notes1', '学霸笔记①', 1)])],
+      [mkTask('30m', '只看错题本与公式卡片，不刷新题；准备准考证、身份证、笔', [refObj('signupTime', '考试科目及时间介绍')])],
+      [mkTask('45m', '回看答题模板与设计模式对比；22:30 前睡觉', [refObj('notes3', '三色笔记 P43 设计模式', 43)])],
+      [mkTask('30m', '考试前一天：核对准考证时间 / 考点路线，备齐证件，早睡', [refObj('signupTime', '考试科目及时间介绍')])],
+      [mkTask('考试日', '考试：软件设计师综合知识与案例分析（以准考证时间为准），提前 30 分钟到场，带齐证件', [refObj('signupTime', '考试科目及时间介绍'), refObj('outline', '官方考试大纲', 1)])],
+      [mkTask('—', '若分批考试按准考证执行；考完不复盘、不刷题，好好休息', [])]
+    ];
   }
 
   /* ---------------- init ---------------- */
