@@ -13,12 +13,12 @@ GitHub Pages：<https://ilikeskyfire.github.io/software-designer-study-plan/>
 - **46 周计划**：按阶段筛选，逐周打卡，进度保存在浏览器 `localStorage`
 - **里程碑 M1–M5**：每个阶段的验收标准
 - **贯穿项目**：Java Web 小项目的 10 个迭代与对应下午题型
-- **资料库**：本地 `资料/` 的 11 个目录索引（资料本体不随网站托管）
+- **资料库**：完整 `资料/`（68 个文件、471.6 MB）随仓库上线；点击文件夹展开目录，41 份 PDF 在页内弹层直接阅读，txt / md / png 也可页内查看
 - **术语与决策记录**：GLOSSARY 与 ADR 0001–0003
 
 ## 本地预览
 
-直接用浏览器打开 `index.html`，或启动静态服务器：
+启动静态服务器（页内 PDF 阅读依赖相对路径）：
 
 ```bash
 npx serve .
@@ -32,7 +32,9 @@ npx serve .
 
 ## 部署
 
-仓库 Settings → Pages → Build and deployment → Source 选择 `Deploy from a branch`，Branch 选 `main` / `(root)` 并保存。推送到 `main` 后 GitHub Pages 自动重新发布。
+仓库 Settings → Pages → Build and deployment → Source 选择 `Deploy from a branch`，Branch 选 `main` / `(root)` 并保存。推送到 `main` 后 GitHub Pages 自动重新发布；根目录 `.nojekyll` 用于跳过 Jekyll 处理大体积静态文件。
+
+> 仓库包含约 472 MB 的备考 PDF，首次 clone 较慢；公开仓库传播教材与真题请自行评估版权风险。
 
 ## 设计
 

@@ -367,12 +367,42 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.4vw,44px);lin
 }
 .mat-summary b{font-family:"Instrument Serif",var(--serif);font-size:23px;font-weight:400;color:var(--ink);margin-right:3px;vertical-align:-2px}
 .mat-summary code{font-family:var(--mono);font-size:11.5px;color:var(--ink);background:var(--paper-deep);padding:1px 6px;border-radius:4px}
-.mat-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px;border-top:1px solid var(--line-strong)}
-.mat-item{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:15px 2px;border-bottom:1px solid var(--line)}
+.mat-list{display:flex;flex-direction:column;border-top:1px solid var(--line-strong)}
+.mat-item{border-bottom:1px solid var(--line)}
+.mat-item summary{display:grid;grid-template-columns:30px minmax(0,1fr) 20px;gap:12px;align-items:baseline;padding:15px 2px;cursor:pointer;list-style:none;transition:background .2s}
+.mat-item summary::-webkit-details-marker{display:none}
+.mat-item summary:hover{background:rgba(251,248,241,.7)}
 .mat-no{font-family:var(--mono);font-size:11.5px;color:var(--accent);padding-top:3px;letter-spacing:.02em}
+.mat-name-row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;min-width:0}
 .mat-name{font-size:14.5px;font-weight:700;line-height:1.45}
-.mat-meta{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:3px;letter-spacing:.02em}
-.mat-desc{margin:5px 0 0;font-size:12.8px;color:var(--ink-2);line-height:1.65}
+.mat-meta{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.02em}
+.mat-chev{justify-self:end;font-family:var(--mono);font-size:15px;line-height:1;color:var(--ink-3);transition:transform .2s}
+.mat-chev::before{content:"+"}
+.mat-item[open] .mat-chev{transform:rotate(45deg)}
+.mat-body{padding:0 2px 14px 44px}
+.mat-desc{margin:0 0 10px;font-size:12.8px;color:var(--ink-2);line-height:1.65}
+.mat-files{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.mat-file{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 14px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line)}
+.mat-file:last-child{border-bottom:0;padding-bottom:2px}
+.mat-file-name{font-size:13px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+.mat-file-size{font-family:var(--mono);font-size:11px;color:var(--ink-3);white-space:nowrap}
+.mat-open{background:none;border:1px solid var(--line-strong);border-radius:999px;padding:4px 12px;font-size:11.5px;color:var(--ink);cursor:pointer;white-space:nowrap;transition:border-color .2s,color .2s}
+.mat-open:hover{border-color:var(--accent);color:var(--accent)}
+
+/* document viewer */
+body.modal-open{overflow:hidden}
+.viewer{position:fixed;inset:0;z-index:200;background:rgba(20,18,15,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px}
+.viewer[hidden]{display:none}
+.viewer-box{width:min(1120px,100%);height:min(92vh,980px);background:var(--surface);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 100px -30px rgba(0,0,0,.65)}
+.viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 18px;border-bottom:1px solid var(--line);flex:none;background:var(--surface)}
+.viewer-title{font-size:13.5px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viewer-actions{display:flex;align-items:center;gap:8px;flex:none}
+.viewer-actions a,.viewer-close{font-size:12px;border:1px solid var(--line-strong);border-radius:999px;padding:5px 12px;background:none;color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap;transition:border-color .2s,background .2s}
+.viewer-actions a:hover,.viewer-close:hover{border-color:var(--ink);background:var(--paper)}
+.viewer-body{flex:1;min-height:0;background:var(--paper-deep)}
+.viewer-body iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.viewer-body pre{margin:0;height:100%;overflow:auto;padding:22px 24px;font-family:var(--mono);font-size:12.5px;line-height:1.65;color:var(--ink);white-space:pre-wrap;word-break:break-word;background:var(--surface)}
+.viewer-body img{display:block;max-width:100%;max-height:100%;margin:0 auto;padding:16px;object-fit:contain}
 
 /* notes / glossary / adr */
 .notes-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:52px;align-items:start}
@@ -479,8 +509,18 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.4vw,44px);lin
   .ms-card:nth-child(n+4){margin-top:0;padding-top:16px}
   .iter-row{grid-template-columns:58px 74px minmax(0,1fr);gap:10px;font-size:13px}
   .iter-d{font-size:13px}
-  .mat-list{grid-template-columns:1fr}
   .mat-summary{padding:12px 14px;gap:6px 18px;font-size:12.5px}
+  .mat-item summary{padding:13px 2px;gap:10px}
+  .mat-body{padding:0 2px 12px 0}
+  .mat-file{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+  .mat-file-size{grid-column:1;grid-row:2}
+  .mat-open{grid-column:2;grid-row:1 / 3;align-self:center}
+  .viewer{padding:0}
+  .viewer-box{width:100%;height:100vh;height:100dvh;border-radius:0}
+  .viewer-bar{padding:10px 12px;gap:8px}
+  .viewer-title{font-size:12.5px}
+  .viewer-actions{gap:6px}
+  .viewer-actions a,.viewer-close{padding:4px 9px;font-size:11.5px}
   .term{grid-template-columns:1fr;gap:2px}
   .foot{margin-top:70px}
 }
@@ -829,31 +869,21 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.4vw,44px);lin
       <div class="sec-head reveal">
         <div>
           <div class="sec-eyebrow">05 / Library</div>
-          <h2>本地资料库，按用途取用</h2>
-          <p class="sec-lede">不整本通读教程：学霸笔记与章节题是主线，官方教程当字典，真题用来暴露缺口。</p>
+          <h2>资料库，按用途取用</h2>
+          <p class="sec-lede">不整本通读教程：学霸笔记与章节题是主线，官方教程当字典，真题用来暴露缺口。点击文件夹展开目录，PDF 直接在页内阅读。</p>
         </div>
-        <div class="sec-note">资料不随网站托管<br>保存在本地工作区</div>
+        <div class="sec-note">41 份 PDF 已上线<br>点击展开 · 页内阅读</div>
       </div>
 
-      <div class="mat-summary reveal">
-        <span><b>74</b> 个文件</span>
+      <div class="mat-summary">
+        <span><b>68</b> 个文件</span>
         <span><b>471.6</b> MB</span>
-        <span><b>41</b> 个 PDF 全部校验有效</span>
-        <span>路径 <code>e:/study/软件设计师/资料/</code></span>
+        <span><b>41</b> 份 PDF 可在线预览</span>
+        <span>完整资料在仓库 <code>资料/</code></span>
       </div>
 
-      <div class="mat-list reveal">
-        <div class="mat-item"><span class="mat-no">01</span><div><div class="mat-name">官方教材 + 教辅</div><div class="mat-meta">341.4 MB · 10 文件</div><p class="mat-desc">官方考试大纲、官方教程第 5 版（当字典）、32 小时通关、一本通、全程指导、课后习题、专业英语词汇。</p></div></div>
-        <div class="mat-item"><span class="mat-no">02</span><div><div class="mat-name">真题及解析（2020–2024）</div><div class="mat-meta">41.6 MB · 15 文件</div><p class="mat-desc">2020下–2024上 共 7 套真题与答案解析，含 2024 上空白卷与答案。</p></div></div>
-        <div class="mat-item"><span class="mat-no">03</span><div><div class="mat-name">视频（26 年 5 月更新中）</div><div class="mat-meta">README · 外部获取说明</div><p class="mat-desc">视频获取方式说明；只在卡壳章节看免费公开课，不整门跟课。</p></div></div>
-        <div class="mat-item"><span class="mat-no">04</span><div><div class="mat-name">章节练习题</div><div class="mat-meta">34.9 MB · 3 文件</div><p class="mat-desc">章节刷题题库有答案版 / 无答案版，日常练习主线；二刷用无答案版。</p></div></div>
-        <div class="mat-item"><span class="mat-no">05</span><div><div class="mat-name">软件设计师 学霸笔记</div><div class="mat-meta">25.8 MB · 4 文件</div><p class="mat-desc">学霸笔记 01–03、一本通三色笔记 130 页，知识点速查与回补。</p></div></div>
-        <div class="mat-item"><span class="mat-no">06</span><div><div class="mat-name">源代码</div><div class="mat-meta">20 文件</div><p class="mat-desc">24 种设计模式示例源码，配合下午 Java 题与贯穿项目。</p></div></div>
-        <div class="mat-item"><span class="mat-no">07</span><div><div class="mat-name">机考讲解及模拟</div><div class="mat-meta">14.0 MB · 5 文件</div><p class="mat-desc">官方机考绘图指南、机考模拟练习、在线模拟系统说明。</p></div></div>
-        <div class="mat-item"><span class="mat-no">08</span><div><div class="mat-name">考试报名流程</div><div class="mat-meta">7.9 MB · 4 文件</div><p class="mat-desc">报考流程指南、考试科目及时间介绍。</p></div></div>
-        <div class="mat-item"><span class="mat-no">09</span><div><div class="mat-name">学前必看</div><div class="mat-meta">1.5 MB · 2 文件</div><p class="mat-desc">2026 年软考安排、报考流程指南，了解年度节奏。</p></div></div>
-        <div class="mat-item"><span class="mat-no">10</span><div><div class="mat-name">2026 年软考实名认证</div><div class="mat-meta">4.5 MB · 2 文件</div><p class="mat-desc">实名认证操作流程、报名方式调整及常见问题说明。</p></div></div>
-        <div class="mat-item"><span class="mat-no">11</span><div><div class="mat-name">刷题软件</div><div class="mat-meta">README · 免费推荐</div><p class="mat-desc">ruankaodaren.com / 软考达人小程序，冲刺阶段刷 2024下之后的回忆版真题。</p></div></div>
+      <div class="mat-list" id="matLibrary">
+        <noscript><p class="mat-desc">需要启用 JavaScript 才能展开资料目录并阅读 PDF。</p></noscript>
       </div>
     </div>
   </section>
@@ -912,6 +942,20 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.4vw,44px);lin
   </div>
 </footer>
 
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+  <div class="viewer-box" role="document">
+    <div class="viewer-bar">
+      <div class="viewer-title" id="viewerTitle">资料预览</div>
+      <div class="viewer-actions">
+        <a id="viewerOpen" href="#" target="_blank" rel="noopener">新标签打开 ↗</a>
+        <button class="viewer-close" id="viewerClose" type="button">关闭 ✕</button>
+      </div>
+    </div>
+    <div class="viewer-body" id="viewerBody"></div>
+  </div>
+</div>
+
+<script src="materials-data.js"></script>
 <script>
 (function(){
   'use strict';
@@ -1200,7 +1244,113 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.4vw,44px);lin
     });
   }
 
+  /* ---------------- materials library & viewer ---------------- */
+  var LIB = window.MATERIAL_LIBRARY || [];
+  var matLibrary = document.getElementById('matLibrary');
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function fmtKB(kb){
+    if (kb >= 1024) return (kb / 1024).toFixed(1).replace(/\.0$/, '') + ' MB';
+    return Math.max(1, Math.round(kb)) + ' KB';
+  }
+  function fileURL(path){
+    return path.split('/').map(encodeURIComponent).join('/');
+  }
+  function renderLibrary(){
+    if (!matLibrary) return;
+    matLibrary.innerHTML = LIB.map(function(folder){
+      var files = folder.files.map(function(file, idx){
+        var label = file.kind === 'pdf' ? '阅读 PDF' : (file.kind === 'png' ? '查看图片' : '查看');
+        return '<li class="mat-file">' +
+          '<span class="mat-file-name">' + esc(file.name) + '</span>' +
+          '<span class="mat-file-size">' + fmtKB(file.kb) + '</span>' +
+          '<button class="mat-open" type="button" data-folder="' + esc(folder.no) + '" data-index="' + idx + '">' + label + '</button>' +
+        '</li>';
+      }).join('');
+      var open = folder.no === '02' ? ' open' : '';
+      return '<details class="mat-item" data-folder="' + esc(folder.no) + '"' + open + '>' +
+        '<summary><span class="mat-no">' + esc(folder.no) + '</span>' +
+        '<span class="mat-name-row"><span class="mat-name">' + esc(folder.title) + '</span>' +
+        '<span class="mat-meta">' + folder.files.length + ' 个文件 · ' + fmtKB(folder.kb) + '</span></span>' +
+        '<span class="mat-chev" aria-hidden="true"></span></summary>' +
+        '<div class="mat-body"><p class="mat-desc">' + esc(folder.desc) + '</p><ul class="mat-files">' + files + '</ul></div>' +
+      '</details>';
+    }).join('');
+  }
+
+  var viewer = document.getElementById('viewer');
+  var viewerTitle = document.getElementById('viewerTitle');
+  var viewerOpen = document.getElementById('viewerOpen');
+  var viewerBody = document.getElementById('viewerBody');
+  var viewerClose = document.getElementById('viewerClose');
+  var lastFocus = null;
+
+  function closeViewer(){
+    if (!viewer || viewer.hidden) return;
+    viewer.hidden = true;
+    document.body.classList.remove('modal-open');
+    viewerBody.innerHTML = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function openViewer(file){
+    if (!viewer) return;
+    lastFocus = document.activeElement;
+    var url = fileURL(file.path);
+    viewerTitle.textContent = file.name;
+    viewerOpen.href = url;
+    viewerBody.innerHTML = '';
+    if (file.kind === 'pdf'){
+      var ifr = document.createElement('iframe');
+      ifr.src = url;
+      ifr.title = file.name;
+      viewerBody.appendChild(ifr);
+    } else if (file.kind === 'png'){
+      var img = document.createElement('img');
+      img.src = url;
+      img.alt = file.name;
+      viewerBody.appendChild(img);
+    } else {
+      var pre = document.createElement('pre');
+      pre.textContent = '加载中…';
+      viewerBody.appendChild(pre);
+      fetch(url).then(function(r){
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function(t){
+        pre.textContent = t;
+      }).catch(function(err){
+        pre.textContent = '无法在页内加载该文本（' + err.message + '）。请点击右上角「新标签打开」。';
+      });
+    }
+    viewer.hidden = false;
+    document.body.classList.add('modal-open');
+    viewerClose.focus();
+  }
+
+  if (matLibrary){
+    matLibrary.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('.mat-open') : null;
+      if (!btn) return;
+      var no = btn.getAttribute('data-folder');
+      var folder = null;
+      for (var i = 0; i < LIB.length; i++){ if (LIB[i].no === no){ folder = LIB[i]; break; } }
+      if (!folder) return;
+      var file = folder.files[Number(btn.getAttribute('data-index'))];
+      if (file) openViewer(file);
+    });
+  }
+  if (viewer){
+    viewerClose.addEventListener('click', closeViewer);
+    viewer.addEventListener('click', function(e){ if (e.target === viewer) closeViewer(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeViewer(); });
+  }
+
   /* ---------------- init ---------------- */
+  renderLibrary();
   renderWeeks();
   renderTicks();
   renderThisWeek();
