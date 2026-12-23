@@ -69,7 +69,26 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
 .sec-head h2{margin:4px 0 0;font-family:var(--serif);font-size:34px;line-height:1.15;letter-spacing:-.01em}
 .sec-head p{margin:0;color:var(--ink-2);font-size:13.5px;max-width:36em}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.group-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 16px}
+.group-head h2{margin:4px 0 0;font-family:var(--serif);font-size:30px;line-height:1.15;letter-spacing:-.01em}
+.group-head p{margin:0;color:var(--ink-2);font-size:13px;max-width:34em}
+.group-head.more{margin-top:42px}
 .book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.scan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.scan-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 16px 36px -32px rgba(27,26,23,.45);transition:transform .2s,box-shadow .2s;cursor:pointer}
+.scan-card:hover{transform:translateY(-2px);box-shadow:0 22px 42px -32px rgba(27,26,23,.5)}
+.sc-cover{position:relative;display:block;width:100%;aspect-ratio:4/3;background:var(--paper-deep);overflow:hidden;border:0;padding:0;cursor:pointer}
+.sc-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .3s}
+.scan-card:hover .sc-cover img{transform:scale(1.025)}
+.sc-tag{position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:rgba(27,26,23,.82);color:var(--paper);backdrop-filter:blur(6px)}
+.sc-body{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px;flex:1;min-width:0}
+.sc-body h3{margin:0;font-family:var(--serif);font-size:20px;line-height:1.3;font-weight:700}
+.sc-body .book-desc{font-size:12.5px;line-height:1.65;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sc-body .book-meta{font-size:10.5px;gap:3px 10px}
+.sc-body .book-prog{margin-top:auto;padding-top:9px}
+.sc-body .bp-last{font-size:11.5px}
+.sc-body .book-actions{margin-top:2px}
+.sc-body .btn{padding:8px 12px;font-size:12.5px}
 .book-card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px 20px;box-shadow:0 18px 40px -34px rgba(27,26,23,.45);display:flex;flex-direction:column;gap:11px;transition:transform .2s,box-shadow .2s}
 .book-card:hover{transform:translateY(-2px);box-shadow:0 24px 46px -34px rgba(27,26,23,.5)}
 .bc-num{position:absolute;right:18px;top:2px;font-family:"Instrument Serif",var(--serif);font-size:92px;line-height:1;color:rgba(27,26,23,.055);pointer-events:none}
@@ -109,6 +128,7 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
 
 /* reader topbar */
 .reader-top{position:sticky;top:0;z-index:45;background:rgba(251,248,241,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.reader-top.is-scan .rt-search,.reader-top.is-scan .rt-font{display:none!important}
 .rt-inner{height:var(--topbar);width:var(--wrap);margin-inline:auto;display:flex;align-items:center;gap:10px}
 .icon-btn{width:34px;height:34px;flex:none;display:inline-grid;place-items:center;background:transparent;border:1px solid var(--line-strong);border-radius:9px;color:var(--ink);font-size:15px;line-height:1;transition:background .2s,border-color .2s}
 .icon-btn:hover{background:var(--surface);border-color:var(--ink)}
@@ -142,6 +162,13 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
 .toc-search:hover{border-color:var(--line-strong);color:var(--ink)}
 .toc-search span{display:flex;align-items:center;gap:7px}
 .toc-search kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;background:var(--surface);color:var(--ink-3)}
+.scan-jump{display:flex;align-items:center;gap:6px;margin:10px 12px 6px;flex:none}
+.scan-jump input{flex:1;min-width:0;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:0 10px;font-family:var(--mono);font-size:12px;color:var(--ink);outline:none}
+.scan-jump input:focus{border-color:var(--accent);background:var(--surface)}
+.scan-jump button{height:34px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:8px;padding:0 12px;font-size:12px;font-weight:600;flex:none}
+.scan-jump button:hover{background:var(--accent);border-color:var(--accent)}
+.toc-sec .pg-mini{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--ink-3);flex:none;padding-left:6px}
+.toc-sec.active .pg-mini{color:rgba(245,240,230,.72)}
 .toc-list{overflow:auto;padding:4px 8px 12px;flex:1;min-height:120px;scrollbar-width:thin}
 .toc-ch{margin-top:2px}
 .toc-ch-btn{width:100%;display:flex;align-items:center;gap:8px;background:none;border:0;text-align:left;padding:8px 8px;border-radius:8px;color:var(--ink);font-size:12.5px;font-weight:600;line-height:1.45}
@@ -199,6 +226,19 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
 .article .tut-code{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:var(--mono);font-size:.84em;line-height:1.7;overflow:auto;margin:1.1em 0}
 .article .search-hit{animation:hitflash 2.6s ease}
 @keyframes hitflash{0%{background:rgba(243,232,205,.95)}70%{background:rgba(243,232,205,.75)}100%{background:transparent}}
+.article.scan-article{max-width:none}
+.scan-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.scan-pos{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.scan-pos b{color:var(--ink);font-size:16px}
+.scan-stage{display:flex;justify-content:center;background:var(--paper-deep);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:320px}
+.scan-img-btn{display:block;border:0;padding:0;background:transparent;max-width:100%;cursor:zoom-in;line-height:0;border-radius:4px}
+.scan-img-btn img{display:block;width:auto;max-width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 20px 44px -32px rgba(27,26,23,.6)}
+.scan-footbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.scan-page-form{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11.5px;color:var(--ink-2)}
+.scan-page-form input{width:72px;height:32px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);font-family:var(--mono);font-size:12px;text-align:center;color:var(--ink);outline:none}
+.scan-page-form input:focus{border-color:var(--accent)}
+.scan-footbar .btn.small,.scan-toolbar .btn.small{padding:7px 11px}
+.scan-toolbar .btn:disabled,.scan-footbar .btn:disabled{opacity:.35;cursor:not-allowed}
 .pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line)}
 .pg{display:flex;flex-direction:column;gap:3px;padding:12px 15px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:left;transition:border-color .2s,transform .2s,box-shadow .2s}
 .pg:hover:not(:disabled){border-color:var(--line-strong);transform:translateY(-1px);box-shadow:0 14px 28px -26px rgba(27,26,23,.45)}
@@ -259,7 +299,14 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
   .rt-book{flex:1;max-width:none;min-width:0}
   .rt-search kbd{display:none}
   .book-grid{grid-template-columns:1fr}
+  .scan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tips{grid-template-columns:1fr}
+  .group-head{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media (max-width:560px){
+  .scan-grid{grid-template-columns:1fr}
+  .sc-cover{aspect-ratio:16/9}
+  .scan-footbar{justify-content:center}
 }
 @media (max-width:620px){
   :root{--wrap:calc(100% - 24px)}
@@ -322,7 +369,7 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
       <div class="wrap hero-inner">
         <span class="kicker">软考中级 · 软件设计师 · 官方教程 + 32 小时通关</span>
         <h1>把教程，<br>读成一页一页。</h1>
-        <p class="lede">和真题模考同一套技术：<strong>纯静态网页 + 本地数据</strong>。官方教程与 32 小时通关的章节、正文、图表、代码全部整理进网页：目录导航、全文搜索、阅读进度、字号调节，图表点开就能放大，随时可跳回<strong>原书 PDF 对应页</strong>对照。</p>
+        <p class="lede">和真题模考同一套技术：<strong>纯静态网页 + 本地数据</strong>。官方教程、32 小时通关、一本通与全程指导、新编辅导、精华知识点、学霸笔记、三色笔记等 <strong>11 本资料</strong>全部整理进网页：文字版可搜索可调字号，扫描版整页原貌翻阅；图表点开就能放大，随时可跳回<strong>原书 PDF 对应页</strong>对照。</p>
         <div class="hero-stats" id="heroStats"></div>
       </div>
     </div>
@@ -332,9 +379,24 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
           <span class="eyebrow">CHOOSE A BOOK</span>
           <h2>选一本，开始读。</h2>
         </div>
-        <p>两本书都做了正文重排与图表内嵌。阅读记录保存在当前浏览器，不登录、不上传。</p>
+        <p>官方教程、32 小时通关与一本通做了正文重排与图表内嵌；其余辅导书与速查笔记以整页扫描原貌收录。阅读记录保存在当前浏览器，不登录、不上传。</p>
+      </div>
+      <div class="group-head">
+        <div>
+          <span class="eyebrow">TEXT EDITIONS</span>
+          <h2>精读讲义 · 文字重排</h2>
+        </div>
+        <p>正文可搜索、可调字号，图表、表格、代码与公式从原页裁剪嵌入。</p>
       </div>
       <div class="book-grid" id="bookGrid"></div>
+      <div class="group-head more">
+        <div>
+          <span class="eyebrow">SCANNED LIBRARY</span>
+          <h2>更多教程 · 扫描原书</h2>
+        </div>
+        <p>整页高清扫描件，保留原书排版、图表与手写标注；支持目录/页码跳转与点击放大。</p>
+      </div>
+      <div class="scan-grid" id="scanGrid"></div>
       <div class="tips">
         <div class="tip"><b>图表内嵌 &amp; 点击放大</b><span>原书的示意图、表格、代码与文法片段从扫描页裁剪成高清图，点一下进入灯箱查看细节。</span></div>
         <div class="tip"><b>全文搜索 &amp; 进度记忆</b><span>按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 搜索当前全书关键词；读到哪一节自动记住，下次回来直接续读。</span></div>
@@ -342,7 +404,7 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
       </div>
       <div class="source-note">
         <b>关于内容来源与限制</b><br>
-        正文由原始扫描版 PDF 的文字层（OCR）整理并按段落重排，图表、表格与代码片段则直接从原页裁剪为图片嵌入；因此部分生僻符号、公式或英文单词可能出现识别偏差，页面已尽量校正明显噪声，但<strong>不能保证与纸质书逐字一致</strong>。遇到歧义请点文章上方的「原书 Px」或每节底部的原书链接查看扫描原页。PDF 版权归原作者与出版方所有，本页仅供个人备考学习使用。
+        官方教程、32 小时通关与一本通的正文由原始 PDF 文字层（含 OCR）整理并按段落重排，图表、表格、代码与公式则直接从原页裁剪为图片嵌入；因此部分生僻符号、公式或英文单词可能出现识别偏差，页面已尽量校正明显噪声，但<strong>不能保证与纸质书逐字一致</strong>。全程指导、新编辅导、精华知识点、学霸笔记、三色笔记与专业英语词汇没有可用文字层，因此采用<strong>整页高清扫描图阅读</strong>，完整保留原书排版与手写标注，可按目录/页码跳转与点击放大，但暂不支持全文搜索。遇到歧义请点「原书 Px」或原书链接查看扫描原页。PDF 版权归原作者与出版方所有，本页仅供个人备考学习使用。
       </div>
     </div>
   </section>
@@ -411,18 +473,25 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
   var searchModal = $('searchModal'), searchInput = $('searchInput'), smResults = $('smResults'), smBook = $('smBook');
   var lightbox = $('lightbox'), lbImg = $('lbImg'), lbCap = $('lbCap');
 
+  function bookType(b){ return b && b.type === 'scan' ? 'scan' : 'html'; }
   BOOKS.forEach(function(b){
     bookMap[b.id] = b;
     var flat = [];
+    var scanSecs = [];
     (b.chapters || []).forEach(function(ch, ci){
       (ch.sections || []).forEach(function(sec){
-        var idx = flat.length;
-        var node = { book:b, chapter:ch, chIndex:ci, sec:sec, idx:idx };
-        flat.push(node);
-        flatMap[b.id + '/' + sec.id] = node;
+        if (bookType(b) === 'scan') {
+          scanSecs.push({ book:b, chapter:ch, chIndex:ci, sec:sec, page: sec.page || 1 });
+        } else {
+          var idx = flat.length;
+          var node = { book:b, chapter:ch, chIndex:ci, sec:sec, idx:idx };
+          flat.push(node);
+          flatMap[b.id + '/' + sec.id] = node;
+        }
       });
     });
     b._flat = flat;
+    b._scanSecs = scanSecs.sort(function(x, y){ return x.page - y.page; });
   });
 
   function esc(s){
@@ -439,14 +508,27 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
     try { localStorage.setItem(PROG_KEY, JSON.stringify(progress)); } catch(e){}
   }
   function bookProgress(bookId){
-    if (!progress[bookId]) progress[bookId] = { last:null, visited:[] };
-    if (!Array.isArray(progress[bookId].visited)) progress[bookId].visited = [];
-    return progress[bookId];
+    if (!progress[bookId]) progress[bookId] = {};
+    var b = bookMap[bookId];
+    var p = progress[bookId];
+    if (b && bookType(b) === 'scan') {
+      if (!Array.isArray(p.visitedPages)) p.visitedPages = [];
+    } else {
+      if (!Array.isArray(p.visited)) p.visited = [];
+      if (p.last === undefined) p.last = null;
+    }
+    return p;
   }
   function markVisited(bookId, secId, last){
     var p = bookProgress(bookId);
     if (p.visited.indexOf(secId) < 0) p.visited.push(secId);
     if (last) p.last = secId;
+    saveProgress();
+  }
+  function markVisitedPage(bookId, page, last){
+    var p = bookProgress(bookId);
+    if (p.visitedPages.indexOf(page) < 0) p.visitedPages.push(page);
+    if (last) p.lastPage = page;
     saveProgress();
   }
   function applyFont(){
@@ -469,33 +551,44 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
     viewHome.hidden = false; viewReader.hidden = true;
     mainNav.hidden = false; readerTop.hidden = true;
     document.title = '教程精读 · 软件设计师';
-    var totalSecs = 0, totalFigs = 0, totalPages = 0, totalChars = 0;
+    var totalSecs = 0, totalFigs = 0, totalPages = 0, totalChars = 0, totalScanPages = 0, htmlBooks = [], scanBooks = [];
     BOOKS.forEach(function(b){
       totalPages += b.pages || 0;
-      (b.chapters || []).forEach(function(ch){
-        (ch.sections || []).forEach(function(s){
-          totalSecs++; totalFigs += s.imgs || 0; totalChars += s.chars || 0;
+      if (bookType(b) === 'scan') {
+        scanBooks.push(b);
+        totalScanPages += b.pages || 0;
+      } else {
+        htmlBooks.push(b);
+        (b.chapters || []).forEach(function(ch){
+          (ch.sections || []).forEach(function(s){
+            totalSecs++; totalFigs += s.imgs || 0; totalChars += s.chars || 0;
+          });
         });
-      });
+      }
     });
     $('heroStats').innerHTML =
-      '<div class="hs"><b>' + BOOKS.length + '</b><span>本原书</span></div>' +
+      '<div class="hs"><b>' + BOOKS.length + '</b><span>本资料</span></div>' +
       '<div class="hs"><b>' + totalPages.toLocaleString() + '</b><span>页原书</span></div>' +
-      '<div class="hs"><b>' + totalSecs + '</b><span>节 / 小时</span></div>' +
-      '<div class="hs"><b>' + totalFigs.toLocaleString() + '</b><span>幅图表 / 片段</span></div>' +
+      '<div class="hs"><b>' + totalSecs + '</b><span>节精读</span></div>' +
+      '<div class="hs"><b>' + (totalFigs + totalScanPages).toLocaleString() + '</b><span>图表 / 扫描页</span></div>' +
       '<div class="hs"><b>' + Math.round(totalChars / 1000) + 'k</b><span>字正文</span></div>';
 
     var html = '';
-    BOOKS.forEach(function(b, bi){
+    htmlBooks.forEach(function(b, bi){
       var flat = b._flat || [];
       var p = bookProgress(b.id);
       var visited = p.visited.filter(function(id){ return flat.some(function(n){ return n.sec.id === id; }); });
       var lastNode = p.last ? flatMap[b.id + '/' + p.last] : null;
       var pct = flat.length ? Math.round(visited.length / flat.length * 100) : 0;
       var chapterCount = (b.chapters || []).length;
-      var tags = b.id === 'official'
-        ? '<span class="paper-tag">官方教程</span><span class="badge green">第 5 版</span><span class="badge">' + chapterCount + ' 章 · ' + flat.length + ' 节</span>'
-        : '<span class="paper-tag">32 小时通关</span><span class="badge gold">应试讲义</span><span class="badge">' + chapterCount + ' 篇 · ' + flat.length + ' 小时</span>';
+      var tags;
+      if (b.id === 'official') {
+        tags = '<span class="paper-tag">官方教程</span><span class="badge green">第 5 版</span><span class="badge">' + chapterCount + ' 章 · ' + flat.length + ' 节</span>';
+      } else if (b.id === '32h') {
+        tags = '<span class="paper-tag">32 小时通关</span><span class="badge gold">应试讲义</span><span class="badge">' + chapterCount + ' 篇 · ' + flat.length + ' 小时</span>';
+      } else {
+        tags = '<span class="paper-tag">一本通</span><span class="badge red">文字重排</span><span class="badge">' + flat.length + ' 章 · ' + b.pages + ' 页</span>';
+      }
       html += '<article class="book-card">' +
         '<span class="bc-num" aria-hidden="true">0' + (bi + 1) + '</span>' +
         '<div class="bc-top">' + tags + '</div>' +
@@ -515,6 +608,32 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
       '</article>';
     });
     $('bookGrid').innerHTML = html;
+
+    var scanHtml = '';
+    scanBooks.forEach(function(b){
+      var p = bookProgress(b.id);
+      var visitedPages = p.visitedPages.filter(function(n){ return n >= 1 && n <= b.pages; });
+      var pct = b.pages ? Math.round(visitedPages.length / b.pages * 100) : 0;
+      var lastPage = p.lastPage && p.lastPage >= 1 && p.lastPage <= b.pages ? p.lastPage : 0;
+      var secCount = b._scanSecs.length;
+      scanHtml += '<article class="scan-card" data-open-book="' + b.id + '" data-resume="' + (lastPage ? '1' : '0') + '">' +
+        '<button class="sc-cover" type="button" data-open-book="' + b.id + '" data-resume="1" aria-label="打开 ' + esc(b.name) + '"><img src="' + esc(b.cover) + '" loading="lazy" alt=""><span class="sc-tag">' + esc(b.tag || '扫描原书') + '</span></button>' +
+        '<div class="sc-body">' +
+          '<h3>' + esc(b.name) + '</h3>' +
+          '<p class="book-desc">' + esc(b.desc) + '</p>' +
+          '<div class="book-meta"><span>' + b.pages + ' 页</span><span>扫描原书</span>' + (b.chapters && b.chapters.length > 1 ? '<span>' + secCount + ' 个目录节点</span>' : '<span>按页翻阅</span>') + '</div>' +
+          '<div class="book-prog">' +
+            '<div class="bp-row"><span>阅读进度</span><b>' + visitedPages.length + ' / ' + b.pages + ' 页 · ' + pct + '%</b></div>' +
+            '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+            '<div class="bp-last">' + (lastPage ? '上次读到：<b>第 ' + lastPage + ' 页</b>' : '整页扫描，保留原书排版与手写标注。') + '</div>' +
+          '</div>' +
+          '<div class="book-actions">' +
+            '<button class="btn green" type="button" data-open-book="' + b.id + '" data-resume="1">' + (lastPage ? '继续阅读 · P' + lastPage : '开始阅读') + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    });
+    $('scanGrid').innerHTML = scanHtml;
   }
 
   /* ---------- reader ---------- */
@@ -525,9 +644,12 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
   }
   function escTitle(t){ return esc(t); }
   function renderBookSelect(){
-    bookSelect.innerHTML = BOOKS.map(function(b){
-      return '<option value="' + b.id + '">' + esc(b.short || b.name) + '</option>';
-    }).join('');
+    var h = [], s = [];
+    BOOKS.forEach(function(b){
+      var opt = '<option value="' + b.id + '">' + esc(b.short || b.name) + '</option>';
+      if (bookType(b) === 'scan') s.push(opt); else h.push(opt);
+    });
+    bookSelect.innerHTML = '<optgroup label="文字重排">' + h.join('') + '</optgroup><optgroup label="扫描原书">' + s.join('') + '</optgroup>';
     bookSelect.value = state.bookId;
   }
   function renderToc(activeNode){
@@ -558,6 +680,7 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
     });
     html += '</div><div class="toc-figure"><span>原书</span><b>' + esc(b.short || '') + '</b><span>· ' + b.pages + ' 页</span><span style="margin-left:auto">图表 ' + flat.reduce(function(a, n){ return a + (n.sec.imgs || 0); }, 0) + '</span></div>';
     tocEl.innerHTML = html;
+    state.tocBook = b.id; state.tocKind = 'html';
     var active = tocEl.querySelector('.toc-sec.active');
     if (active && active.scrollIntoView) {
       try { active.scrollIntoView({block:'center'}); } catch(e){}
@@ -588,7 +711,10 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
   function renderSection(node, opts){
     opts = opts || {};
     var b = node.book, sec = node.sec, ch = node.chapter;
-    state.bookId = b.id; state.secId = sec.id;
+    state.bookId = b.id; state.secId = sec.id; state.page = null;
+    readerTop.classList.remove('is-scan');
+    articleEl.classList.remove('scan-article');
+    pagerEl.hidden = false;
     showReaderChrome();
     markVisited(b.id, sec.id, true);
     bookSelect.value = b.id;
@@ -629,9 +755,151 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
   }
   function openBook(bookId, resume){
     var b = bookMap[bookId]; if (!b) return;
+    if (bookType(b) === 'scan') {
+      var sp = bookProgress(bookId);
+      var page = resume && sp.lastPage ? sp.lastPage : 1;
+      openScan(bookId, page);
+      return;
+    }
     var p = bookProgress(bookId);
     var node = resume && p.last && flatMap[bookId + '/' + p.last] ? flatMap[bookId + '/' + p.last] : b._flat[0];
     openReader(bookId, node.sec.id);
+  }
+
+  /* ---------- scanned page reader ---------- */
+  function scanPageUrl(b, page){
+    return b.imgPattern.replace('%03d', String(page).padStart(3, '0'));
+  }
+  function activeScanSec(b, page){
+    var bestPage = -1, cur = null;
+    for (var i = 0; i < b._scanSecs.length; i++){
+      var st = b._scanSecs[i].page;
+      if (st <= page) {
+        if (st > bestPage) { bestPage = st; cur = b._scanSecs[i]; }
+      } else {
+        break;
+      }
+    }
+    return cur || b._scanSecs[0] || null;
+  }
+  function updateScanProgress(b){
+    var p = bookProgress(b.id);
+    var seen = p.visitedPages.filter(function(n){ return n >= 1 && n <= b.pages; });
+    var pct = b.pages ? Math.round(seen.length / b.pages * 100) : 0;
+    readBar.style.width = pct + '%';
+    readerProgress.textContent = '已读 ' + seen.length + ' / ' + b.pages + ' 页 · ' + pct + '%';
+  }
+  function syncScanTocProgress(b){
+    var p = bookProgress(b.id);
+    var seen = p.visitedPages.filter(function(n){ return n >= 1 && n <= b.pages; });
+    var pct = b.pages ? Math.round(seen.length / b.pages * 100) : 0;
+    var count = tocEl.querySelector('.th-count');
+    if (count) count.textContent = seen.length + ' / ' + b.pages + ' 页';
+    var bar = tocEl.querySelector('.toc-head .bar i');
+    if (bar) bar.style.width = pct + '%';
+    var last = tocEl.querySelector('.th-last');
+    if (last) last.textContent = p.lastPage ? '上次：P' + p.lastPage : '从第 1 页开始';
+  }
+  function renderScanToc(b, active, page){
+    var p = bookProgress(b.id);
+    var visitedPages = p.visitedPages || [];
+    var pct = b.pages ? Math.round(visitedPages.length / b.pages * 100) : 0;
+    var html = '<div class="toc-head">' +
+      '<div class="th-top"><span class="th-title">' + esc(b.short || b.name) + '</span><span class="th-count">' + visitedPages.length + ' / ' + b.pages + ' 页</span></div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="th-last">' + (p.lastPage ? '上次：P' + p.lastPage : '从第 1 页开始') + '</div>' +
+      '</div>' +
+      '<form class="scan-jump" id="scanJumpForm"><input id="scanJumpInput" type="number" min="1" max="' + b.pages + '" placeholder="页码 1–' + b.pages + '" aria-label="跳转页码"><button type="submit">跳转</button></form>' +
+      '<div class="toc-list">';
+    (b.chapters || []).forEach(function(ch, ci){
+      var open = active && ci === active.chIndex;
+      var chSecs = ch.sections || [];
+      html += '<div class="toc-ch' + (open ? ' open' : '') + '" data-ch="' + ci + '">' +
+        '<button class="toc-ch-btn" type="button" aria-expanded="' + (open ? 'true' : 'false') + '"><span class="tct">' + esc(ch.title) + '</span><span class="cnt">' + chSecs.length + '</span><span class="toc-chev" aria-hidden="true">›</span></button>' +
+        '<div class="toc-secs">';
+      chSecs.forEach(function(sec){
+        var isActive = active && sec.id === active.sec.id;
+        var isVisited = visitedPages.indexOf(sec.page) >= 0;
+        var cls = 'toc-sec' + (isActive ? ' active' : '') + (isVisited ? ' visited' : '');
+        html += '<button class="' + cls + '" type="button" data-sec="' + esc(sec.id) + '" data-page="' + sec.page + '"' + (isActive ? ' aria-current="true"' : '') + '><span class="dot" aria-hidden="true"></span><span class="st">' + esc(sec.title) + '</span><span class="pg-mini">P' + sec.page + '</span></button>';
+      });
+      html += '</div></div>';
+    });
+    html += '</div><div class="toc-figure"><span>原书</span><b>' + esc(b.short || '') + '</b><span>· ' + b.pages + ' 页</span><span style="margin-left:auto">扫描原貌</span></div>';
+    tocEl.innerHTML = html;
+    state.tocBook = b.id; state.tocKind = 'scan';
+  }
+  function updateScanTocActive(b, active, page){
+    var p = bookProgress(b.id);
+    var visitedPages = p.visitedPages || [];
+    var changed = false;
+    var secs = tocEl.querySelectorAll('.toc-sec');
+    for (var i = 0; i < secs.length; i++){
+      var btn = secs[i];
+      var isAct = active && btn.getAttribute('data-sec') === active.sec.id;
+      var isVis = visitedPages.indexOf(parseInt(btn.getAttribute('data-page'), 10)) >= 0;
+      if (btn.classList.contains('active') !== isAct) changed = changed || isAct;
+      btn.classList.toggle('active', isAct);
+      btn.classList.toggle('visited', isVis);
+      if (isAct) btn.setAttribute('aria-current', 'true'); else btn.removeAttribute('aria-current');
+    }
+    if (active) {
+      var chEl = tocEl.querySelector('.toc-ch[data-ch="' + active.chIndex + '"]');
+      if (chEl && !chEl.classList.contains('open')) {
+        chEl.classList.add('open');
+        var cb = chEl.querySelector('.toc-ch-btn');
+        if (cb) cb.setAttribute('aria-expanded', 'true');
+      }
+      if (changed) {
+        var actEl = tocEl.querySelector('.toc-sec.active');
+        if (actEl && actEl.scrollIntoView) { try { actEl.scrollIntoView({block:'center'}); } catch(e){} }
+      }
+    }
+    syncScanTocProgress(b);
+  }
+  function openScan(bookId, page, opts){
+    var b = bookMap[bookId];
+    if (!b || bookType(b) !== 'scan') return;
+    page = Math.max(1, Math.min(b.pages, parseInt(page, 10) || 1));
+    state.bookId = bookId; state.secId = 'p' + page; state.page = page;
+    showReaderChrome();
+    markVisitedPage(bookId, page, true);
+    bookSelect.value = bookId;
+    readerTop.classList.add('is-scan');
+    articleEl.classList.add('scan-article');
+    pagerEl.hidden = true; pagerEl.innerHTML = '';
+    readerNote.innerHTML = '<b>关于本资料的呈现方式</b><br>' + esc(b.note || '') + ' 点击页面可放大查看；如需文字版搜索，可切换文字重排的教程。';
+    var active = activeScanSec(b, page);
+    var chapter = active ? active.chapter : null;
+    var secTitle = active ? active.sec.title : ('第 ' + page + ' 页');
+    readerCrumb.innerHTML = '<b>' + esc(b.short || b.name) + '</b> · 第 ' + page + ' / ' + b.pages + ' 页';
+    origPdf.href = pdfHref(b, page);
+    origPdf.textContent = '原书 P' + page + ' ↗';
+    readerProgress.textContent = 'P' + page + ' / ' + b.pages;
+    articleHead.innerHTML =
+      '<div class="art-crumb"><span>' + esc(b.short || b.name) + '</span><span class="sep">/</span><span>' + esc(chapter ? chapter.title : '整页扫描') + '</span><span class="sep">/</span><span>第 ' + page + ' / ' + b.pages + ' 页</span></div>' +
+      '<h1>' + esc(secTitle) + '</h1>' +
+      '<div class="art-meta"><span>扫描原书</span><span>第 ' + page + ' 页</span><span>共 ' + b.pages + ' 页</span><a href="' + esc(pdfHref(b, page)) + '" target="_blank" rel="noopener">打开原书 P' + page + ' ↗</a></div>';
+    articleEl.innerHTML =
+      '<div class="scan-toolbar"><button class="btn ghost small" type="button" data-scan="prev"' + (page <= 1 ? ' disabled' : '') + '>← 上一页</button><div class="scan-pos"><b>' + page + '</b> / ' + b.pages + '</div><button class="btn ghost small" type="button" data-scan="next"' + (page >= b.pages ? ' disabled' : '') + '>下一页 →</button></div>' +
+      '<div class="scan-stage"><button type="button" class="scan-img-btn" data-action="zoom-page" aria-label="点击放大第 ' + page + ' 页"><img id="scanImg" src="' + esc(scanPageUrl(b, page)) + '" alt="' + esc(b.name + ' 第 ' + page + ' 页') + '" decoding="async"></button></div>' +
+      '<div class="scan-footbar"><button class="btn ghost small" type="button" data-scan="prev"' + (page <= 1 ? ' disabled' : '') + '>← 上一页</button>' +
+      '<form class="scan-page-form" id="scanPageForm"><span>跳至</span><input id="scanPageInput" type="number" min="1" max="' + b.pages + '" value="' + page + '" aria-label="跳转页码"><span>/ ' + b.pages + ' 页</span><button class="btn small" type="submit">跳转</button></form>' +
+      '<button class="btn ghost small" type="button" data-scan="next"' + (page >= b.pages ? ' disabled' : '') + '>下一页 →</button></div>';
+    updateScanProgress(b);
+    if (state.tocBook !== bookId || state.tocKind !== 'scan') {
+      renderScanToc(b, active, page);
+    } else {
+      updateScanTocActive(b, active, page);
+    }
+    closeTocDrawer();
+    try { history.replaceState(null, '', '#' + bookId + '/p' + page); } catch(e){}
+    document.title = '第 ' + page + ' 页 · ' + (b.short || b.name) + ' · 教程精读';
+    window.scrollTo(0, 0);
+    [-1, 1, 2].forEach(function(d){
+      var pg = page + d;
+      if (pg >= 1 && pg <= b.pages) { var pre = new Image(); pre.src = scanPageUrl(b, pg); }
+    });
   }
   function gotoSection(secId, highlight){
     var node = flatMap[state.bookId + '/' + secId];
@@ -701,6 +969,7 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
   }
   function openSearch(){
     if (state.view !== 'reader' || !state.bookId) return;
+    if (bookType(bookMap[state.bookId]) === 'scan') return;
     searchModal.hidden = false;
     smBook.innerHTML = '<span>当前搜索：<b>' + esc(bookMap[state.bookId].short || bookMap[state.bookId].name) + '</b></span><span>' + bookMap[state.bookId]._flat.length + ' 节</span>';
     searchInput.value = '';
@@ -781,7 +1050,8 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
   }
 
   /* ---------- events ---------- */
-  $('bookGrid').addEventListener('click', function(e){
+  viewHome.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('a')) return;
     var btn = e.target.closest ? e.target.closest('[data-open-book]') : null;
     if (!btn) return;
     openBook(btn.getAttribute('data-open-book'), btn.getAttribute('data-resume') === '1');
@@ -800,13 +1070,31 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
     var search = e.target.closest ? e.target.closest('[data-action="search"]') : null;
     if (search) { openSearch(); return; }
     var secBtn = e.target.closest ? e.target.closest('.toc-sec') : null;
-    if (secBtn) { gotoSection(secBtn.getAttribute('data-sec')); return; }
+    if (secBtn) {
+      var curBook = bookMap[state.bookId];
+      if (curBook && bookType(curBook) === 'scan') {
+        var pg = parseInt(secBtn.getAttribute('data-page'), 10);
+        openScan(curBook.id, isNaN(pg) ? 1 : pg);
+      } else {
+        gotoSection(secBtn.getAttribute('data-sec'));
+      }
+      return;
+    }
     var chBtn = e.target.closest ? e.target.closest('.toc-ch-btn') : null;
     if (chBtn) {
       var ch = chBtn.closest('.toc-ch');
       var isOpen = ch.classList.toggle('open');
       chBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
+  });
+  tocEl.addEventListener('submit', function(e){
+    if (!e.target || e.target.id !== 'scanJumpForm') return;
+    e.preventDefault();
+    var b = bookMap[state.bookId];
+    if (!b || bookType(b) !== 'scan') return;
+    var inp = document.getElementById('scanJumpInput');
+    var v = parseInt(inp && inp.value, 10);
+    if (!isNaN(v)) openScan(b.id, Math.max(1, Math.min(b.pages, v)));
   });
   pagerEl.addEventListener('click', function(e){
     var btn = e.target.closest ? e.target.closest('[data-nav]') : null;
@@ -815,11 +1103,35 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
     if (id) gotoSection(id);
   });
   articleEl.addEventListener('click', function(e){
+    if (state.view === 'reader') {
+      var sb = bookMap[state.bookId];
+      if (sb && bookType(sb) === 'scan') {
+        var nav = e.target.closest ? e.target.closest('[data-scan]') : null;
+        if (nav && !nav.disabled) {
+          openScan(sb.id, state.page + (nav.getAttribute('data-scan') === 'next' ? 1 : -1));
+          return;
+        }
+        if (e.target.closest && e.target.closest('[data-action="zoom-page"]')) {
+          openLightbox(scanPageUrl(sb, state.page), '第 ' + state.page + ' 页 · ' + (sb.short || sb.name));
+          return;
+        }
+        return;
+      }
+    }
     var zoom = e.target.closest ? e.target.closest('.fig-zoom') : null;
     if (!zoom) return;
     var img = zoom.querySelector('img');
     if (!img) return;
     openLightbox(img.currentSrc || img.src, zoom.getAttribute('data-cap') || '');
+  });
+  articleEl.addEventListener('submit', function(e){
+    if (!e.target || e.target.id !== 'scanPageForm') return;
+    e.preventDefault();
+    var b = bookMap[state.bookId];
+    if (!b || bookType(b) !== 'scan') return;
+    var inp = document.getElementById('scanPageInput');
+    var v = parseInt(inp && inp.value, 10);
+    if (!isNaN(v)) openScan(b.id, Math.max(1, Math.min(b.pages, v)));
   });
   $('openSearch').addEventListener('click', openSearch);
   $('searchClose').addEventListener('click', closeSearch);
@@ -837,7 +1149,7 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
       if (tocEl.classList.contains('open')) { closeTocDrawer(); return; }
     }
     if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) {
-      if (state.view === 'reader') {
+      if (state.view === 'reader' && bookType(bookMap[state.bookId]) !== 'scan') {
         e.preventDefault();
         if (searchModal.hidden) openSearch(); else closeSearch();
       }
@@ -848,6 +1160,11 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
     if (!searchModal.hidden || !lightbox.hidden) return;
     if (state.view === 'reader' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
       var b = bookMap[state.bookId]; if (!b) return;
+      if (bookType(b) === 'scan') {
+        var np = state.page + (e.key === 'ArrowRight' ? 1 : -1);
+        if (np >= 1 && np <= b.pages) { e.preventDefault(); openScan(b.id, np); }
+        return;
+      }
       var cur = flatMap[state.bookId + '/' + state.secId];
       if (!cur) return;
       var target = b._flat[cur.idx + (e.key === 'ArrowRight' ? 1 : -1)];
@@ -864,6 +1181,13 @@ h1{margin:14px 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(4
     var parts = h.split('/');
     var bookId = parts[0], secId = parts[1];
     if (bookMap[bookId]) {
+      var pb = bookMap[bookId];
+      if (bookType(pb) === 'scan') {
+        var m = secId && /^p(\d+)$/.exec(secId);
+        var pg = m ? parseInt(m[1], 10) : (bookProgress(bookId).lastPage || 1);
+        openScan(bookId, pg);
+        return true;
+      }
       if (secId && flatMap[bookId + '/' + secId]) {
         openReader(bookId, secId);
       } else {
